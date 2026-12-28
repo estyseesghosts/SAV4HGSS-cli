@@ -15,6 +15,14 @@ Total rows: 80
 
 Dropped (no longer in the registry): `legendary-rotom`
 
+> **Current-status warning.** These 80 rows are historical boot data from the
+> earlier HeartGold-heavy registry (78 HG, 2 SS). The current
+> `registry/hgss-us.scenes.json` holds 186 scenes (78 HG, 108 SS); the 106 new
+> or changed HG/SS scenes were **not boot-verified**. All 186 pass strict
+> `story scene apply`, `tools/registry_checks.py` and `tools/scene_actor_check.py`,
+> which do not prove live boot state. See [HG/SS coverage](hgss-coverage.md) and
+> [verification](verification.md).
+
 ## Gyms
 
 | scene | game | base | map | save tile | asserted tile | result |

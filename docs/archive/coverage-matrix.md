@@ -5,6 +5,12 @@ actually vary on: **game** (HG/SS), **hero** (Ethan/Lyra), **starter**
 (Totodile/Cyndaquil/Chikorita), **16 gyms pre/post**, **E4/Blue/Red
 pre/post**, **every legendary pre/post**, plus event movies.
 
+> **Current-status note (2026-12-28).** This matrix describes the historical
+> HG/SS fixture corpus only. The current program ships 186 HG/SS scenes from
+> 28 presets and also stages Platinum, Black and White through `timeline`
+> (187 scenes, 45 checkpoints). See [timeline.md](../timeline.md),
+> [hgss-coverage.md](../hgss-coverage.md) and [verification.md](../verification.md).
+
 ## Axis 1 — game and hero (covered, record don't repeat)
 
 | Base family | Game | Hero | Gender | Lineage position |

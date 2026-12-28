@@ -1,6 +1,6 @@
 # Findings index
 
-One row per finding, with the result in a sentence, the kind of evidence, and where the full account lives. The accounts themselves stay in their original files because the generated registry (`registry/hgss-us.scenes.json`) and other docs cite them by path and number (`docs/archive/state-log.md F14`, and so on). Read `docs/story-state-model.md` first for the connected explanation; use this file to find a specific result.
+One row per finding, with the result in a sentence, the kind of evidence, and where the full account lives. The accounts themselves stay in their original files because the generated registry (`registry/hgss-us.scenes.json`) and other docs cite them by path and number (`docs/archive/state-log.md F14`, and so on). Read `docs/story-state-model.md` first for the connected explanation; use this file to find a specific result. Sections A-E are HG/SS findings over the 29-save corpus; section F records the Platinum, Black and White timeline work, which uses different registries and checkpoints.
 
 Evidence labels: SOURCE (decomp lines), SAVE_DIFF (compared real saves), INTERVENTION (edited copy), RUNTIME (observed in melonDS), NEGATIVE (predicted change did not occur). See `docs/archive/hgss_save_state_research_plan.md` §2.
 
@@ -19,15 +19,15 @@ Status: **holds** (no later contradiction), **corrected** (a later entry changed
 | F6 | General-block areas the tool does not model, by offset cluster | SAVE_DIFF | open: `0x23B8-0x2740` and `0x4434-0x4510` unidentified |
 | F7 | Flag and variable deltas replay exactly across all 10 HG steps; 0 differing flags | INTERVENTION | holds |
 | F8 | Badges drive three layers: gym-script consequences, the `VAR_MIDGAME_BADGES` counter, scene machines | SOURCE, SAVE_DIFF | holds. Layers 1-2 implemented in `trainer badges set` |
-| F9 | All 17 presets (18 now) boot at the intended tile; a flag replay without badge consequences boots but is incoherent | RUNTIME | holds. Boot proves load and position only |
+| F9 | 17 presets booted at the intended tile in the 80-scene matrix; the collection now has 28 presets (20 played + 8 derived SS). A flag replay without badge consequences boots but is incoherent | RUNTIME | holds for the presets booted; later played and derived presets are checked by generator, forward validation and strict apply, not by that matrix |
 | F10 | The counter rule starts the Rocket takeover at runtime; leaving it at 3 does not | RUNTIME (A/B) | holds |
 | F11 | 315 cutscene triggers (187 coordinate, 128 frame) over 169 variables, shipped as a registry | SOURCE | holds. Coordinate triggers not automated |
 | F12 | HM01/02/03/08 flag and item always agree (29/29); field moves are badge-gated in `field_move.c` | SOURCE, SAVE_DIFF | holds. HM04-07 have no grant flag |
 | F13 | `story build`: preset base plus badge consequences; out-of-order badges get no scene variables or HM grants | INTERVENTION, RUNTIME | holds, limits stated |
 | F14 | No story guards on badge or HM award scripts; order lives in access and triggers | SOURCE (path walk) | holds. Supersedes the `needs` edges in `story-atoms-hg.json` |
 | F15 | Map reachability pipeline built; collision semantics not calibrated (521 components, joins between blocks missing) | SOURCE, SAVE_DIFF | open. `tile_path.py` deleted after six probes. Free spawns shipped instead (F19); collision only still blocks the per-gym field-move gate analysis and walkability checks |
-| F16 | 80 scenes composed from preset, badges, scene ops, warp; 80/80 reach their tile | RUNTIME | holds. Table of story battles corrected (see `docs/open-questions.md`) |
-| F17 | Map-init scripts decide actor visibility and can move the player; version locks for legendaries | SOURCE | holds. The `CheckBattleWon` over-report is fixed: the walker records the opcode and the negated fall-through guard |
+| F16 | 80 scenes composed from preset, badges, scene ops, warp; 80/80 reach their tile | RUNTIME | holds for the 80-scene HG registry; superseded in coverage by 186 scenes (78 HG, 108 SS), of which the new scenes have not all had a live boot. Table of story battles corrected (see `docs/open-questions.md`) |
+| F17 | Map-init scripts decide actor visibility and can move the player; version locks for legendaries | SOURCE | holds for the 80-scene decomp pass. The `CheckBattleWon` over-report is fixed, but `research/scene-actor-gates.json` was later regenerated for 186 scenes with empty gate arrays because the decomp checkout was absent |
 | F18 | Mt. Silver and Red are a five-write unlock chain | SOURCE, SAVE_DIFF (end state only) | holds. Scenes rewritten to carry it |
 | F19 | The dynamic warp can spawn on any tile: `warpId == -1` keeps stored x/y (`field_warp_tasks.c:206-209`) | SOURCE, RUNTIME (7 maps) | holds. Shipped as `location warp MAP -1 --x X --y Y`. Tile walkability unchecked |
 | F20 | Latios and Latias are gated on `VAR_UNK_4043 == 0x06F2`, the Mystery Gift Enigma Stone var; the item alone is silent | SOURCE, RUNTIME (both fought) | holds. Both scenes write `VAR_UNK_4043 = 1778` |
@@ -69,7 +69,7 @@ Status: **holds** (no later contradiction), **corrected** (a later entry changed
 | Result | Evidence |
 |---|---|
 | All 30 fixtures boot headless; Violet, Lugia and Kanto fixtures continue to the overworld and many assert the live spawn (`docs/archive/runtime-results.md`) | RUNTIME |
-| 80 of 80 scenes reach their tile on the correct ROM (78 HG, 2 SS) | RUNTIME (generated matrix; regenerated 2026-11-18 to include the Latios/Latias re-boot) |
+| 80 of 80 scenes reach their tile on the correct ROM (78 HG, 2 SS) | RUNTIME (historical 80-scene matrix, regenerated 2026-11-18 to include the Latios/Latias re-boot; stale for the current 186-scene registry) |
 | All 16 gym leaders fought from composed saves | RUNTIME (frame numbers, `docs/archive/runtime-results.md`) |
 | All 5 Elite Four rooms fought from composed saves | RUNTIME (frame numbers, `docs/archive/runtime-results.md`) |
 | Legendaries and Red fought from composed saves: Ho-Oh, Lugia, Kyogre, Groudon, Rayquaza, Suicune, Articuno, Zapdos, Moltres, Mewtwo, Latios, Latias, Red (13/13) | RUNTIME (frame numbers, `docs/archive/runtime-results.md`) |
@@ -264,4 +264,17 @@ game shows, not a write.
 ### Consequence in the CLI
 
 `src/HgssSave.PKHeX/Preflight.cs` now implements the game's tree, reports it as `blocks.load_status`, keeps `active_general` and `active_storage` equal, and refuses any image that is not `IS_GOOD` with the reason. `tests/HgssSave.Tests/SelectionTests.cs` covers the six loadable/unloadable shapes. Before this, `Preflight` compared the `-0x14` dword first and selected each block independently, so a split or damaged image could be read as a valid save.
+## F. Timeline staging (Platinum, Black and White)
+
+These results come from the declarative scene layer and raw-save checkpoints, not from the 29-save HG/SS corpus. `docs/timeline.md` is the connected account.
+
+| Result | Evidence | Status |
+|---|---|---|
+| 187 scenes build and check: 71 Pt (55 `platinum-scenes.json`, 16 `league-scenes.json`), 57 `bw-league-scenes.json` (31 gym, 16 Plasma, 8 League, 2 legendary), 59 `unova-scenes.json` (35 Plasma, 18 story, 6 special); 63 B and 53 W overall | SOURCE (registries, `TimelineScene.Validate`), CLI `timeline scenes` | holds |
+| 45 checkpoints: 23 recorded (4 Pt, 9 B, 10 W) and 22 derived (19 Pt, 3 B). Derived records carry `derivedFrom`, `derivation`, `previousSha256` chained to the parent's canonical `sourceSha256`; `--scene` loads derived bases, and `--next` follows unique `previousSha256` edges but exits 6 at the `pt-gym-8` branch | SOURCE (`tools/derive_checkpoints.py`, `tools/unova_league.py`, `tools/verify_timeline.py`) | holds |
+| Platinum has 8 gym victory rules (`GymVictory.Win`, `--win`), 1,213 named warp points over 498 maps (`--warp name,index`), and National Dex gating in `requireNationalDex` and the `dexUnlocks` region | SOURCE (`registry/platinum-us.badge-rules.json`, `registry/sinnoh.json`, `src/HgssSave.Core/Sinnoh.cs`) | holds |
+| BW placement uses the special `Location` at field `0x38..0x54`, direction 1 north by default, `height` or `height16`, flag `0x966`, and a `work[0x4041]` Continue guard; generators assert every gate and script op against both `extract` and `extract_white`, with `scriptId N -> entries[N-1]` | SOURCE (`src/HgssSave.Core/StoryState.cs`, `tools/unova_scenes.py`, `tools/unova_league.py`) | holds |
+| Modeled state across all three titles is badges, flags (0..2911), work (288 Pt, 318 BW), the checkpoint's raw regions and key-item pocket edits. Party, boxes, trainer identity, clock, running scripts, cutscene actors and active battles are inherited or out of scope | SOURCE (`src/HgssSave.PKHeX/TimelineSave.cs`, `src/HgssSave.Core/TimelineScene.cs`) | holds |
+| Two BW scenes are omitted: postgame Nuvema Looker (`work[133] = 2`, map 390; both postgame donors already have the value) and Opelucid eight-badge conversation (`work[184] = 1`, map 120, script 17; `black-04` has seven badges and `black-05` has `work[184] = 4`). `white-gym-trio-before` is absent for lack of a zero-badge White donor | SOURCE (`registry/bw-league-scenes.json`, `registry/timeline/*.json`) | holds |
+| Verification: 128/128 tests, 1129/0 registry checks, 187 timeline scenes build/check, 186 HG/SS strict apply, `verify_timeline.py` 23 recorded + 22 derived, portable publish `dist/hgss-save-linux-x64`; emulator boots sampled (27 Unova, 12 BW gym, 1 Pt) | CLI, CI checks, RUNTIME (sampled) | holds; per-scene live boot was not run for the full catalog |
 

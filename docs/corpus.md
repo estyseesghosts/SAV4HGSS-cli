@@ -1,6 +1,6 @@
-# The save corpus, presets, and coverage
+# The HG/SS save corpus, presets, and coverage
 
-All research findings rest on a small set of real saves. This file says what they are, what each covers, and what is missing. Raw saves are never committed and never modified; `tools/corpus_census.py` reads them through the CLI and writes `research/corpus-census.json`. The saves live in `3DS/hgss-saves` on the author's machine; each is identified in the census by SHA-256.
+All HG/SS research findings rest on a small set of real saves. This file says what they are, what each covers, and what is missing. Platinum, Black and White donors are tracked separately in `registry/platinum-sources.json` and `registry/unova-sources.json` and staged through `timeline` (see [timeline.md](timeline.md)). Raw saves are never committed and never modified; `tools/corpus_census.py` reads them through the CLI and writes `research/corpus-census.json`. The saves live in `3DS/hgss-saves` on the author's machine; each is identified in the census by SHA-256.
 
 ## What is in the folder
 
@@ -62,11 +62,13 @@ Fill methods, cheapest first: **pin** (assert observed values on a base already 
 | `hg-e4-gate` | HG | 255 | 0 | League entrance | 446 |
 | `hg-champion` | HG | 255 | 0 | Hall of Fame | 450 |
 | `hg-kanto-4` | HG | 255 | 60 | Pewter | 515 |
+| `ss-00-starter` | SS | 0 | 0 | New Bark (Elm's Lab) | 149 |
 | `ss-01-badges` | SS | 1 | 0 | Violet | 192 |
 | `ss-02-badges` | SS | 3 | 0 | Azalea | 215 |
 | `ss-04-badges` | SS | 15 | 0 | Ecruteak | 284 |
 | `ss-07-badges` | SS | 127 | 0 | Mahogany | 373 |
 | `ss-08-badges` | SS | 255 | 0 | Blackthorn | 438 |
+| `ss-champion` | SS | 255 | 0 | New Bark | 520 |
 | `ss-kanto-8` | SS | 255 | 255 | Route 38 gatehouse | 777 |
 
 The derived SS presets are `ss-derived-00-elms-chain`, `ss-derived-00-pokedex`,
@@ -76,7 +78,7 @@ save backs them: their `source_sha256` is the hash of their canonical patch
 JSON, and every flag, variable and badge write is checked forward-only against
 its parent and the next real SS milestone (`docs/hgss-coverage.md`).
 
-`hg-00-cherrygrove` carries a Pokédex of 493 from its donor save, not from play. Each preset applied to a clean base boots through Continue and puts the live Location on the preset's warp tile (17 of 17 at the time of F9; `hg-00` was added later).
+Those 20 rows are the played presets; the remaining 8 rows in `index.json` are derived SS presets. `hg-00-cherrygrove` carries a Pokédex of 493 from its donor save, not from play. `tools/preset_boot_check.py` applies presets to a clean base and asserts the live Location on the preset's warp tile in melonDS; 17 of 17 played presets current at F9 passed, and `hg-00` was added later.
 
 ## Scenes: a named story point
 
@@ -86,6 +88,10 @@ its parent and the next real SS milestone (`docs/hgss-coverage.md`).
 - Kanto gyms 9-16 are composed on `hg-champion` plus Kanto badge bits, because the corpus has no per-badge Kanto saves. The order (Boulder to Earth) is canonical, not enforced by the game.
 - Scenes are version-locked where the game is: Groudon and Latias are SS-only, Kyogre and Latios are HG-only, and shared scenes have both an HG and an SS entry against a same-version preset.
 - 78 scenes are HG and 108 are SS. The 80-scene boot matrix in `docs/scene-boot-matrix.md` covers the earlier HeartGold registry; the expanded set has strict `story scene apply` coverage and `tools/registry_checks.py` validation, but live boot for the new entries is not yet proven per scene (`docs/hgss-coverage.md`).
+
+## Other titles: timeline sources
+
+The timeline catalog is not part of the 29 HG/SS saves. `registry/timeline/` holds 45 checkpoints (23 recorded from raw Platinum, Black and White saves listed in `registry/platinum-sources.json` and `registry/unova-sources.json`, plus 22 derived forward by `tools/derive_checkpoints.py`). Scenes live in `platinum-scenes.json`, `league-scenes.json`, `bw-league-scenes.json` and `unova-scenes.json` (187 total: 71 Pt, 63 Black, 53 White). Recorded checkpoint hashes state what was observed in a donor save; they do not prove an entire file is glitchless or legal. See [timeline.md](timeline.md) for the modeled state and limitations.
 
 ## Fixtures
 

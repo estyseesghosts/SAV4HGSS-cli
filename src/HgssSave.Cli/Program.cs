@@ -283,7 +283,7 @@ internal static class Program
     {
         if (message is not null)
             Console.Error.WriteLine(message);
-        Console.Error.WriteLine("hgss-save: HGSS raw-save inspector and transactional patcher (PKHeX.Core engine).");
+        Console.Error.WriteLine("hgss-save: raw-save inspector, patcher and story-state staging tool for HeartGold, SoulSilver, Platinum, Black and White (PKHeX.Core engine).");
         Console.Error.WriteLine("Run 'hgss-save --help' for the full command reference (also docs/cli-reference.md).");
         return (int)ExitCode.BadArguments;
     }

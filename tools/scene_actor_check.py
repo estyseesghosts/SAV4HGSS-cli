@@ -278,7 +278,7 @@ def main() -> int:
           f"{len(rewriters)} whose map init writes a variable their own coord triggers test "
           f"({len(blockers)} of those writes set a value no coord trigger on the map tests, "
           f"{len(arms)} set one that a coord trigger does test, {len(unknown)} unknown) "
-          f"(each is gated; the boot matrix shows which gates fire)")
+          f"(each is gated; docs/scene-boot-matrix.md covers the earlier 80-scene registry, not all current scenes)")
     for r in identical:
         for w in r["writes"]:
             print(f"  {r['id']:26} {r['tag']:12} {w['entry']:6} {w['at']:5} {w['op']:9} {r['hide_flag']}")

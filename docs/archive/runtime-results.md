@@ -17,6 +17,15 @@ capturable, restorable artifacts with save-SHA provenance.
 
 Raw reports/PNGs/states live in `leveld-out/` (local, not committed).
 
+> **Current-status note (2026-12-28).** These are historical HG/SS fixture
+> and scene proofs from the 80-scene era. Current emulator boot coverage is
+> sampled: the 80 historical HG-matrix rows, the fixtures and fight proofs
+> below, 27 Unova scenes, 12 BW gym scenes, and 1 Platinum scene
+> (`pt-galactic-hq-cyrus`). The 106 new or changed HG/SS scenes and the rest of
+> the 187 timeline scenes have no boot row. See
+> [verification.md](../verification.md), [scene-boot-matrix.md](../scene-boot-matrix.md)
+> and [timeline.md](../timeline.md).
+
 ## Boot matrix (frame 700, all fixtures)
 
 Every fixture boots: emulator running, rendering (100+ distinct colors).

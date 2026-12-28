@@ -4,6 +4,13 @@
 
 **Status:** Implementation specification, not a claim that the described tool has already been built or tested.
 
+> **Current-status note (2026-12-28).** This is the original HG/SS design
+> specification. The shipped CLI also stages Platinum, Black and White through
+> `timeline`, with 186 HG/SS scenes, 28 presets, 187 timeline scenes and 45
+> checkpoints. See [cli-reference.md](../cli-reference.md),
+> [timeline.md](../timeline.md) and [verification.md](../verification.md) for
+> what is implemented and verified.
+
 **Research baseline:** 16 November 2026. PKHeX.Core **26.10.18** (NuGet, .NET 10), with the current PKHeX source APIs cross-checked against `SAV4HGSS`, `SAV4`, and `SaveFile`. The `pret/pokeheartgold` repository is an **unstable WIP disassembly**; pin an exact source commit before generating symbols. Source links and caveats are at the end.
 
 ---

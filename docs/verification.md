@@ -1,21 +1,122 @@
 # How saves are verified
 
-A save is checked at four levels. Passing the first three says nothing about whether the game accepts the state; only the fourth does. This file explains each level, how the headless runtime harness works, and the mistakes that cost time so they are not repeated.
+The current suite is reproducible for all five supported titles and passes:
+128/128 unit tests, 1129 registry checks with 0 failures, 0 scene-actor issues,
+all 186 HG/SS scenes under strict `story scene apply`, and all 187 timeline
+scenes under `timeline build` and `timeline check`. Passing the structural,
+invariant and semantic levels says nothing about whether the game accepts the
+state; only a boot does, and emulator boots were sampled rather than exhaustive.
+This file gives the commands to reproduce the suite, explains each level and
+the headless runtime harness, and records the mistakes that cost time so they
+are not repeated.
+
+HeartGold and SoulSilver use `story`, `preset`, `inspect` and the patch commands.
+Platinum, Black and White use `timeline`. Black 2, White 2, Diamond and Pearl
+are not supported; non-HG/SS raw saves are rejected with exit 3 by the HG/SS
+commands, and `timeline` rejects B2/W2. See [timeline staging](timeline.md)
+and [HG/SS coverage](hgss-coverage.md) for what each catalog contains.
+
+## Reproduce the current suite
+
+Run from the repository root with the portable Linux build in
+`dist/hgss-save-linux-x64` (or rebuild it with the publish command below). All
+commands write to fresh paths or need `--force`; a rejected write leaves the
+output untouched.
+
+```sh
+dotnet test HgssSave.slnx -c Debug --no-restore
+python tools/registry_checks.py
+python tools/scene_actor_check.py
+dotnet publish src/HgssSave.Cli -c Release -r linux-x64 -o dist/hgss-save-linux-x64 --no-restore
+```
+
+The measured results are 128/128 tests, `1129 checks, 0 failures` (badge rules,
+28 presets, 186 HG/SS scenes, warp spawns, symbol id uniqueness, research JSON,
+and compilation of every tool in `tools/`), plus 0 issues from
+`scene_actor_check.py` over all 186 scenes. `dotnet test` includes
+`TimelineSceneTests.AllShippedTimelineScenesValidateAndStageFromTheirBase`,
+which validates and stages all 187 timeline scenes from their base checkpoints,
+plus `DerivedCheckpointsDeclareProvenanceAndChainForward` for the 45
+checkpoints.
+
+Current catalog counts, all confirmed against `registry/` and the CLI:
+
+* HG/SS: 186 scenes (78 HG, 108 SS; 64 gym, 21 Elite Four/champion, 22
+  legendary/Red, 79 events) and 28 presets (20 played milestones plus 8
+  SoulSilver checkpoints derived forward by `tools/make_scenes.py`).
+* Timeline: 187 scenes (71 Pt = 55 in `platinum-scenes.json` + 16 in
+  `league-scenes.json`; 116 BW1 = 57 in `bw-league-scenes.json` + 59 in
+  `unova-scenes.json`; 63 B, 53 W) and 45 checkpoints (23 recorded from raw
+  donors in `registry/platinum-sources.json` and `registry/unova-sources.json`,
+  plus 22 derived by `tools/derive_checkpoints.py` with `derivedFrom`,
+  `derivation` and `previousSha256` provenance).
+
+For HG/SS, stage a blank save of each game and sweep every scene with strict
+checks:
+
+```sh
+hgss-save blank --game HG --out blank-hg.sav
+hgss-save blank --game SS --out blank-ss.sav
+hgss-save story scene apply ID INPUT --out OUT \
+  --presets registry/presets --badge-rules registry/hgss-us.badge-rules.json
+```
+
+All 186 scenes pass from a blank save of their own game with 0 failures; the
+same is true of `preset apply` on all 28 presets with `story check --strict`. A
+scene's own audit checks the badge bytes, the saved warp, every expected flag,
+variable and item, and the badge rules; exit 6 means a check failed and nothing
+was written. `hgss-save story scene list` and `hgss-save preset list` print the
+shipped sets.
+
+For timeline, `hgss-save timeline scenes` validates every shipped scene file
+and rejects duplicate ids. With the local raw donors named in
+`registry/platinum-sources.json` and `registry/unova-sources.json`, every one
+of the 187 scenes passes both of these:
+
+```sh
+hgss-save timeline build BASE.sav --scene ID --out staged.sav
+hgss-save timeline check staged.sav --scene ID
+```
+
+`tools/verify_timeline.py <cli> <bases>` exercises the 23 recorded and 22
+derived checkpoints against those same raw donors, including `--id`, `--next`,
+`--current`, `--badges`, `--dry-run`, damaged-CRC rejection and exact
+`timeline check` matches; it prints `23 recorded + 22 derived checkpoints verified,
+including selection, CRC and dry-run checks`. Pass `--sinjoh-run DIR`
+to also compare the eight derived Platinum gym victories against recorded
+Sinjoh `pt-gym-*/end.sav` traces.
+
+What Level D actually covers today: 80 historical scene-boot rows (plus earlier
+HG/SS fixture and fight proofs, listed below), 27 sampled Unova scene boots,
+12 sampled BW gym scene boots, and 1 Platinum scene boot
+(`pt-galactic-hq-cyrus`). The 106 new or changed HG/SS scenes, the remaining
+timeline scenes, and full event playback in Platinum, Black and White are not
+boot-verified per scene. See [the scene boot matrix](scene-boot-matrix.md) and
+[HG/SS coverage](hgss-coverage.md).
+
+Genuine limits that the suite does not model: distribution events, the
+in-game clock and clock-gated encounters, roaming beasts, Rocket-disguise
+avatar bits (`VAR_SCENE_ROCKET_TAKEOVER = 3`), Rotom appliance state, Battle
+Frontier, active battles and running cutscenes, regular-item pockets in BW and
+the Platinum Pokétch outside the staged regions. Two BW scenes are deliberately
+omitted, the postgame Nuvema Looker reveal and the Opelucid eight-badge
+conversation, and `white-gym-trio-before` is absent because White has no
+zero-badge donor.
 
 ## The four levels (`docs/archive/hgss_save_cli_engineering_design.md` §9)
 
+The four-level framing came from the HG/SS design. Level A and B apply to the timeline too, with different per-title regions and checksums.
+
 | Level | Question | How | Where |
 |---|---|---|---|
-| A, structural | Is it a valid HG/SS save? | exact size, game identity, CRCs, intact active general and storage copies, edited Pokémon checksums | `validate`, strict open on every command |
-| B, invariants | Did the edit stay inside the rules? | base SHA-256 and expected-value preconditions, coordinate mirrors, pouch limits, registry classification (no temp or special ids), byte audit: every changed byte is a requested write, a measured PKHeX bookkeeping byte or a recomputed CRC | `patch`, every writing command |
-| C, story semantics | Do the flags, variables, items and badges agree with the game's scripts? | `story check`, badge rules, scene audits | `story check`, `story scene apply` |
+| A, structural | Is it a valid save for its title? | exact size, game identity, CRCs, intact active general and storage copies (HG/SS), edited Pokémon checksums | `validate`, strict open on every command |
+| B, invariants | Did the edit stay inside the rules? | base SHA-256 and expected-value preconditions, coordinate mirrors, pouch limits, registry classification (no temp or special ids), byte audit: every changed byte is a requested write, a measured PKHeX bookkeeping byte or a recomputed CRC; for timeline, modeled regions round-tripped and audited against an unedited export | `patch`, `timeline build`, every writing command |
+| C, story semantics | Do the flags, variables, items and badges agree with the game's scripts? | `story check`, badge rules, scene audits; for timeline, scene prerequisites, staged state audit and exact checkpoint match | `story check`, `story scene apply`, `timeline build --scene`, `timeline check --scene` |
 | D, runtime | Does the game load it, spawn correctly and run the event? | boot in melonDS, assert the live location, drive inputs | `tools/leveld_run.py` |
 
 `validate` reports `"semantic": "not-evaluated"`. A CRC-valid save is not a story-valid one.
 
-`story check` reports violations of the badge rules (effects, the midgame counter, HM grants) and lists locked field moves for information. It finds 0 violations on the 29 corpus saves and on every applied preset. It does not model world prerequisites such as scene machines for out-of-order badge sets; for those, use a preset or scene.
-
-A scene's own audit (exit 6 on failure) checks the badge bytes, the saved warp, every expected flag, variable and item, and the badge rules.
+`story check` reports violations of the badge rules (effects, the midgame counter, HM grants) and lists locked field moves for information. It finds 0 violations on the 29 corpus saves and on all 28 applied presets. It does not model world prerequisites such as scene machines for out-of-order badge sets; for those, use a preset or scene.
 
 ## Level D: the headless runtime harness
 
@@ -42,10 +143,10 @@ Facts established about the harness:
 
 ### What counts as proof at each rung
 
-1. **Boots, correct spawn.** The save loads and the live location equals the intended tile. 80 of 80 scenes do (`docs/scene-boot-matrix.md`).
+1. **Boots, correct spawn.** The save loads and the live location equals the intended tile. 80 of 80 rows in the historical HG/SS matrix do (`docs/scene-boot-matrix.md`), plus 27 sampled Unova, 12 sampled BW gym and 1 Platinum (`pt-galactic-hq-cyrus`) timeline boots. The 106 new or changed HG/SS scenes have strict `story scene apply` coverage but no boot row.
 2. **Reaches the overworld.** Continue-to-overworld with screenshots. Violet, Lugia and Kanto fixtures, and the scene proofs.
 3. **Encounter fought.** The player walks to the actor, presses A and the battle begins. Done for all 16 gym leaders, all 5 Elite Four rooms, Ho-Oh, Lugia, Kyogre, Groudon, Rayquaza, Suicune, Articuno, Zapdos, Moltres, Mewtwo, Latios, Latias and Red (13/13), and the Mt. Moon, Azalea, Goldenrod Tunnel, Petrel (Radio Tower and Rocket HQ), Archer, Kimono chain, Burned Tower, Victory Road 3F and Indigo Plateau entrance story battles (`docs/archive/runtime-results.md`). Each row carries a frame number and the enemy or trainer string that was on screen.
-4. **Not done**: nothing at the story-battle level. One scene cannot arm in this harness: `event-league-gate-rival` arms its coord trigger only for `GetWeekday` 1 or 3 (`scr_seq_0819_T10R0101.s:34-47`), and the headless clock is fixed at 2000-01-01 with week byte 6 (`VAR_TEMP_x4000 = 6`, read from the live vars array), so the entry script clears `VAR_UNK_4119` every time. The fight was proved through the `VAR_UNK_40FC = 1` shortcut described in `docs/archive/runtime-results.md`. A scene's gate logic comes from source, so a boot row is evidence the state loads, not that the event plays.
+4. **Not done exhaustively**: no per-scene story-battle or event-playback proof for the expanded HG/SS set or for the Platinum/Black/White timeline. One HG/SS scene cannot arm in this harness: `event-league-gate-rival` arms its coord trigger only for `GetWeekday` 1 or 3 (`scr_seq_0819_T10R0101.s:34-47`), and the headless clock is fixed at 2000-01-01 with week byte 6 (`VAR_TEMP_x4000 = 6`, read from the live vars array), so the entry script clears `VAR_UNK_4119` every time. The fight was proved through the `VAR_UNK_40FC = 1` shortcut described in `docs/archive/runtime-results.md`. A scene's gate logic comes from source, so a boot row is evidence the state loads, not that the event plays.
 
 Event movies are observed from screenshots, not asserted frame by frame.
 

@@ -1,12 +1,13 @@
 # Documentation index
 
-Use [timeline](timeline.md) for Platinum and the original Black and White. [HG/SS coverage](hgss-coverage.md) tracks the current HeartGold and SoulSilver scene registry. The historical research below describes the original HGSS engine.
+The CLI stages raw 512 KiB saves for five titles. HeartGold and SoulSilver use `story`, `preset`, `inspect` and `patch` (186 scenes, 28 presets). Platinum, Black and White use [timeline](timeline.md) (187 scenes, 45 checkpoints). Black 2/White 2, Pearl/Diamond and wrong sizes or identities are rejected. [HG/SS coverage](hgss-coverage.md) tracks the HG/SS scene registry; the historical research below describes the original HGSS engine.
 
 ## Start here
 
 | If you want to | Read |
 |---|---|
 | Understand the project in five minutes | this page, then `../README.md` |
+| Stage a Platinum, Black or White state | `timeline.md` |
 | Know how the save file is laid out | `save-format.md` |
 | Know what the flags, variables and badges mean and why a single edit is not enough | `story-state-model.md` |
 | Find a specific result (F5, F14, ...) | `findings.md` |
@@ -21,7 +22,7 @@ Use [timeline](timeline.md) for Platinum and the original Black and White. [HG/S
 
 1. `story-state-model.md` sections 1-4 for the shape of the problem.
 2. `save-format.md` sections 1-6 for where the data sits.
-3. `corpus.md` for what the conclusions are based on.
+3. `corpus.md` for what the conclusions are based on, and `timeline.md` for the Platinum, Black and White catalog.
 4. `findings.md`, then the entries in `archive/state-log.md` it points to.
 5. `verification.md` before touching the runtime tools.
 
@@ -35,7 +36,9 @@ Use [timeline](timeline.md) for Platinum and the original Black and White. [HG/S
 | `story-state-model.md` | How progress is stored and consumed: flags that clear, badge dependency layers, triggers, actor visibility, unlock chains, what the corpus can and cannot separate, the walkability problem |
 | `findings.md` | Index of every numbered finding with result, evidence kind and status |
 | `research-questions.md` | The plan's 98 question IDs with the answer or "not investigated" |
-| `corpus.md` | The 29 saves, 28 HG/SS presets (20 played, 8 derived), 186 HG/SS scenes, 30 fixtures, and coverage gaps |
+| `timeline.md` | Platinum, Black and White staging: 187 scenes, 45 checkpoints (23 recorded, 22 derived), modeled state, Platinum gyms and warps, BW placement, gaps |
+| `hgss-coverage.md` | HeartGold/SoulSilver scene coverage: 186 scenes (78 HG, 108 SS), 8 derived SS presets, exclusions and boot-matrix staleness |
+| `corpus.md` | The 29 HG/SS saves, 28 presets (20 played, 8 derived), 186 HG/SS scenes, 30 fixtures, and coverage gaps |
 | `artifacts-and-tools.md` | Every file in `registry/`, `research/`, `fixtures/` and every script in `tools/` |
 | `verification.md` | Four verification levels, the headless harness, hard-won lessons |
 | `open-questions.md` | Open work, deliberate refusals, corrections log |
@@ -44,7 +47,7 @@ Use [timeline](timeline.md) for Platinum and the original Black and White. [HG/S
 
 | File | Content |
 |---|---|
-| `cli-reference.md` | Every command, option, exit code, recipe operation. Same text as `hgss-save --help` |
+| `cli-reference.md` | Every command for all five titles, option, exit code, recipe operation. Kept in step with `hgss-save --help` |
 | `scene-boot-matrix.md` | Generated per-scene boot results. Regenerate with `tools/scene_boot_matrix.py`; do not edit by hand |
 | `../README.md` | Build, commands, safety model, symbol registry, patch recipes |
 | `../AGENTS.md` | Writing and commit rules for work in this repository |
@@ -86,7 +89,11 @@ New findings: add a row to `findings.md` with the full account under a new headi
 | Dynamic warp, flag `0x966` | Continue spawns the player on a warp tile when this flag is set |
 | Census | `research/corpus-census.json`, the decoded corpus |
 | Preset | A whole played milestone applied absolutely over a save |
-| Scene | A named story point: preset, badges with consequences, scene writes, warp |
+| Scene | A named story point: preset, badges with consequences, scene writes, warp (HG/SS; `registry/hgss-us.scenes.json`) |
+| Timeline scene | A map-entry script gate over a named Pt/B/W checkpoint: flags, work, key items, placement (`registry/*-scenes.json`, excluding `hgss-us.scenes.json`) |
+| Checkpoint | A recorded or derived Pt/B/W modeled state: badges, flags, work, regions, plus source hash (`registry/timeline/*.json`) |
+| Derived checkpoint | A synthetic checkpoint generated forward by `tools/derive_checkpoints.py`, chained to a parent with `derivedFrom`, `derivation` and `previousSha256` |
+| Special location | The BW Continue location struct at field `0x38..0x54`, written with flag `0x966` |
 | Fixture | A curated recipe from a played base save, with a manifest and runtime record |
 | Level A-D | Structural, invariant, story and runtime verification |
 | `.mcpr` | A melonDS savestate. Not a `.sav` |

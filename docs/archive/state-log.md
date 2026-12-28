@@ -2,6 +2,16 @@
 
 Running log of findings from diffing real saves against the decomp and PKHeX. Newest entries at the bottom. Each finding lists its evidence. Tools: `tools/corpus_census.py`, `tools/lineage_diff.py`, `tools/residual_diff.py`. Data: `research/`. Originals in `3DS/hgss-saves` are never modified; any edited save goes to a new path.
 
+> **Current-status note (2026-12-28).** F9's 17 presets, F16's 80-scene
+> registry, 71/71 boot count and 22-of-80 actor gates describe that historical
+> run. The current CLI ships 28 presets (20 played plus 8 derived SS) and 186
+> scenes (78 HG, 108 SS). The 80-row boot matrix in
+> [scene-boot-matrix.md](../scene-boot-matrix.md) was not regenerated for the
+> 106 new or changed scenes, and `tools/scene_actor_check.py` now reports 0
+> issues across all 186. Platinum, Black and White staging lives in
+> [timeline.md](../timeline.md) (187 scenes, 45 checkpoints), with sampled
+> emulator boots only. See [verification.md](../verification.md).
+
 ## 2026-11-17 corpus census
 
 `tools/corpus_census.py` over `3DS/hgss-saves` (output `research/corpus-census.json`):

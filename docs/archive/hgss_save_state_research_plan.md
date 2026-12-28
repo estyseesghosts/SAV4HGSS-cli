@@ -4,6 +4,12 @@
 
 **Status:** Research specification, not a claim that the questions below are already answered. **Prepared:** 2026-11-16. **Primary targets:** US HeartGold and SoulSilver (extend to other languages/regions after establishing a baseline).
 
+> **Current-status note (2026-12-28).** This is the original HG/SS research
+> plan, kept as history. The shipped CLI now covers HeartGold and SoulSilver
+> story staging plus Platinum, Black and White timelines; see
+> [hgss-coverage.md](../hgss-coverage.md), [timeline.md](../timeline.md) and
+> [verification.md](../verification.md).
+
 **Main deliverables:** (1) HGSS save-state atlas; (2) searchable script-to-save dependency graph; (3) machine-readable evidence and symbol registry; (4) verified pre-/post-event save corpus; (5) executable regression scenarios; (6) a reproducibility report that separates observed behavior from inference.
 
 ## Executive decisions

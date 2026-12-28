@@ -20,10 +20,10 @@ Writing commands never edit in place: --out must be a new path (or pass --force 
 and a patch that cannot fully apply exits non-zero without writing anything.
 Flag/var/item IDs accept a symbol name, decimal, or 0x-hex. All other numbers are decimal. Booleans are true|false|1|0.
 
-TIMELINE COMMANDS (Platinum, Black, White; raw 512 KiB saves)
-  timeline scenes                                        list 187 bundled scene definitions (validated, unique ids)
-  timeline maps                                          list Platinum warp map table for --warp NAME,INDEX
-  timeline gyms                                          list Platinum gym rules for --win LEADER
+TIMELINE COMMANDS (Platinum, Black, White; raw 512 KiB saves; Black 2/White 2, Pearl/Diamond rejected)
+  timeline scenes                                        list 187 bundled scene definitions (71 Pt, 63 B, 53 W; validated, unique ids)
+  timeline maps                                          list 498 Platinum maps and 1213 warp points for --warp NAME,INDEX
+  timeline gyms                                          list the 8 Platinum gym victory rules for --win LEADER
   timeline list [--game Pt|B|W] [--id ID] [--catalog DIR] [--badges MASK] [--flag N=0|1 ...] [--work N=VALUE ...]
   timeline inspect INPUT                                 print checkpoint summary, flags and work
   timeline capture INPUT --id ID --out OUT [--after PRIOR] [--force]
@@ -31,8 +31,10 @@ TIMELINE COMMANDS (Platinum, Black, White; raw 512 KiB saves)
   timeline build INPUT --out OUT [--id ID|--next|--current] [--scene ID] [--catalog DIR]
                  [--badges MASK] [--flag N=0|1 ...] [--work N=VALUE ...] [--experimental] [--win LEADER]
                  [--warp NAME,INDEX|MAP,X,Y,DIRECTION_OR_HEIGHT] [--dry-run] [--force]
-                                                         export one checkpoint or scene; --scene limits options to --out/--force/--dry-run;
-                                                         --next follows previousSha256; --warp requires --experimental
+                                                         export one checkpoint or scene (45 checkpoints: 23 recorded, 22 derived);
+                                                         --scene accepts recorded or derived bases and limits options to --out/--force/--dry-run;
+                                                         --next follows previousSha256 and is intentionally ambiguous at derived branches;
+                                                         --warp requires --experimental (BW uses direction 1 north and height/height16)
   timeline diff BEFORE AFTER                             badges, flags, work and region differences
   timeline check INPUT [--scene ID] [--id ID] [--catalog DIR]
                                                          exact checkpoint match; --scene also audits the staged scene
@@ -45,22 +47,25 @@ READ-ONLY COMMANDS
                                                          semantic and byte-range diff (defaults 200 and 40)
   flag get INPUT ID [--symbols PATH]                     ID: FLAG_* name or number
   var get INPUT ID [--symbols PATH]                      ID: VAR_* name or number
-  story check INPUT [--badge-rules PATH] [--strict]      audit badges against what the game sets for them (flags, vars, counters)
-  story build INPUT --johto MASK [--kanto MASK] --out OUT [--presets DIR] [--badge-rules PATH] [--strict]
+  story check INPUT [--badge-rules PATH] [--strict] [--symbols PATH]
+                                                         audit badges against what the game sets for them (flags, vars, counters)
+  story build INPUT --johto MASK [--kanto MASK] --out OUT [--presets DIR] [--badge-rules PATH]
+                 [--warp-spawns PATH] [--safe-spawns PATH] [--force] [--strict] [--use-input-as-base]
                                                        Base = the played-save preset with the most badges inside the request, then the
                                                        remaining badges with their consequences; audits and lists locked field moves
   story scene list [--kind gym|e4|legendary|event] [--scenes PATH]
-                                                       the scene registry: every scene's base preset, badges, map and warp
-  story scene apply ID INPUT --out OUT [--scenes PATH] [--presets DIR] [--badge-rules PATH] [--strict]
+                                                       186 scenes (78 HG, 108 SS): base preset, badges, map and warp
+  story scene apply ID INPUT --out OUT [--scenes PATH] [--presets DIR] [--badge-rules PATH]
                                                        compose one scene (base preset, badge consequences, its flag/item ops and warp),
                                                        then audit badges, warp tile, expected flags and story check; exits 6 if a check fails
   story triggers [--var NAME] [--map NAME|ID] [--scene-triggers PATH]
                                                          cutscene/scene triggers from the decomp: map, tiles, VAR == value, script, what it writes
-  preset list [--presets DIR]                            named story presets (JSON index)
+  preset list [--presets DIR]                            28 story presets (20 played, 8 forward-derived; JSON index)
   flags list INPUT [--limit N] [--symbols PATH]          all set persistent flags (default 5000)
   vars list INPUT [--limit N] [--symbols PATH]           all non-zero save variables (default 500)
   party export INPUT SLOT --out FILE.pk4 [--force]       SLOT 0..5
-  party create --species N --level N --out FILE.pk4 [--moves a,b,c,d] [--ot NAME] [--nickname NAME]
+  party create --species N --level N --out FILE.pk4 [--moves a,b,c,d] [--ot NAME] [--tid N] [--sid N]
+                 [--language N] [--nickname NAME]
                                                          build a staging .pk4 (no input save; level-up moves by default)
                                                          OT max 7 UTF-16 units, nickname max 10
   box export INPUT BOX SLOT --out FILE.pk4 [--force]     BOX 0..17, SLOT 0..29
@@ -81,8 +86,8 @@ WRITING COMMANDS (all require --out OUT.sav; all accept the common patch options
   location warp INPUT MAP WARP --out OUT [--direction 0..3] [--warp-spawns PATH]
                                                        teleport to warp event WARP of MAP (sets flag 0x966 and the
                                                        saved dynamic warp; Continue then spawns on that warp tile)
-  location warp INPUT MAP -1 --x X --y Y --out OUT     free spawn on any walkable tile: warp id -1 makes the game
-                                                       keep the stored coordinates (field_warp_tasks.c:206)
+  location warp INPUT MAP -1 --x X --y Y --out OUT     free spawn on an arbitrary tile (walkability not checked):
+                                                       warp id -1 makes the game keep the stored coordinates (field_warp_tasks.c:206)
   party import INPUT SLOT FILE.pk4 --out OUT [--expect-species N] [--no-dex]
   party clear INPUT SLOT --out OUT
   box import INPUT BOX SLOT FILE.pk4 --out OUT [--expect-species N] [--no-dex]
@@ -96,6 +101,7 @@ WRITING COMMANDS (all require --out OUT.sav; all accept the common patch options
     --max-ranges N        cap on byte ranges listed in the audit report (default 40)
     --safe-spawns PATH    safe-spawn list for location.set (or env HGSS_SAFE_SPAWNS)
     --warp-spawns PATH    warp table for location.warp (or env HGSS_WARP_SPAWNS)
+    --badge-rules PATH    badge consequence rules for trainer badges.set and recipes (or env HGSS_BADGE_RULES)
     --symbols PATH        symbol registry (or env HGSS_SYMBOLS)
     --expect VALUE        refuse unless the field currently holds VALUE (flag/var/bag/money)
 
@@ -119,9 +125,16 @@ CONTAINERS AND BLANK SAVES
   blank --game HG|SS --out OUT [--kind fresh-structure|erased-flash] [--trainer-name N] [--tid N] [--sid N]
         [--gender 0|1] [--language 1..8, default 2] [--force] [--symbols PATH]
 
-SYMBOL REGISTRY LOOKUP ORDER
+DATA FILES AND LOOKUP ORDER
   --symbols PATH, $HGSS_SYMBOLS, hgss-us.symbols.json beside the executable, ./hgss-us.symbols.json,
   ./registry/hgss-us.symbols.json. Without a registry numeric ids still work; names are unavailable.
+  HGSS data beside the exe: hgss-us.scenes.json (186), presets/ (28, index.json),
+  hgss-us.badge-rules.json, hgss-us.warp-spawns.json, safe-spawns.json,
+  hgss-us.scene-triggers.json, hgss-us.script-refs.json.
+  Timeline data beside the exe: <name>-scenes.json (187, excluding hgss-us.scenes.json),
+  timeline/*.json (45 checkpoints), sinnoh.json (Platinum warps and gym rules).
+  Env overrides: $HGSS_SCENES, $HGSS_PRESETS, $HGSS_BADGE_RULES, $HGSS_WARP_SPAWNS,
+  $HGSS_SAFE_SPAWNS, $HGSS_SCENE_TRIGGERS, $HGSS_SCRIPT_REFS. --catalog DIR replaces timeline/.
 
 See docs/cli-reference.md for details and examples.
 """;

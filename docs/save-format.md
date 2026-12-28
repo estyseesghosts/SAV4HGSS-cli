@@ -1,6 +1,6 @@
 # HGSS save file format
 
-Reference for the raw US HeartGold/SoulSilver save (`SAV4HGSS` in PKHeX). It describes what is in the file, where, and which parts the game treats as persistent story state. It replaces `docs/archive/SAV4HGSS.md` as the document to read; that file is the original walkthrough, has rendering damage (collapsed code blocks, favicon artifacts), and contains one error (the TM pouch size, see the end of this file).
+Reference for the raw US HeartGold/SoulSilver save (`SAV4HGSS` in PKHeX). It describes what is in the file, where, and which parts the game treats as persistent story state. `hgss-save timeline` also reads raw Platinum (`SAV4Pt`) and Black/White (`SAV5BW`, versions B and W) saves through the same PKHeX.Core 26.10.18 layer; section 11 lists what it copies. It replaces `docs/archive/SAV4HGSS.md` as the document to read; that file is the original walkthrough, has rendering damage (collapsed code blocks, favicon artifacts), and contains one error (the TM pouch size, see the end of this file).
 
 Sources, in order of authority: the game's own code (`pret/pokeheartgold` at `4e95633`), PKHeX.Core 26.10.18 (`SAV4HGSS.cs`, `SAV4.cs`, `SAV4BlockDetection.cs`, `BlockInfo4.cs`, `PlayerBag4HGSS.cs`), and measurements on the 29-save corpus (`docs/corpus.md`). Each claim names its source. Anything marked *unverified* is carried over from `docs/save-format.md` without an independent check.
 
@@ -121,7 +121,7 @@ Offsets are general-relative. Start offsets are from `SAV4HGSS.cs` unless anothe
 | `0xE558` | Apricorns |
 | `0xE5E0`, `0xE704` | Pokéwalker pairing, counters |
 
-Regions the CLI models: party, bag, variables, flags, trainer, location, Pokédex. Everything else is carried through unchanged. `tools/residual_diff.py` masks the modelled regions and diffs the rest between consecutive saves; the clusters it found are in section 9.
+Regions the HG/SS commands model: party, bag, variables, flags, trainer, location, Pokédex. Bag quantities, including HMs, TMs and key items (ids 428..468 in `include/items.h`), are written by `bag set`, presets and scenes; `--strict` on `story check` and `story build` turns badge-rule errors into exit 6. Everything else is carried through unchanged. `tools/residual_diff.py` masks the modelled regions and diffs the rest between consecutive saves; the clusters it found are in section 9. Section 11 covers the smaller region set used by `timeline` on Platinum, Black and White.
 
 ## 4. Trainer profile (`0x64`)
 
@@ -291,7 +291,18 @@ Only raw `0x80000` files are editable inputs. The corpus also contained:
 - **DeSmuME `.dsv`**: raw save plus a `0x7A`-byte footer ending `|-DESMUME SAVE-|`. `container unwrap` removes it with size and hash checks.
 - **NO$GBA `.SAV`**: a container whose data is RLE-compressed (u32 at `0x44` is 1 when compressed, packed size at `0x48`, unpacked size at `0x4C`; the files here declare packed `0x26CDA`, unpacked `0x80000`). It looked like garbage to a block scanner because the footer bytes were visible but no valid block existed at any offset. Decoded with `ndssc` (`docs/archive/story-state-field-knowledge.md` §4, §5 item 3). All 13 converted to byte-exact raws with valid checksums.
 
-Non-HGSS files (Diamond, Pearl, Platinum, White) are rejected with exit 3. `Pokémon HeartGold.sav` in the corpus is actually a SoulSilver save; trust the identity the CLI reports.
+The HG/SS commands reject non-HGSS files (Diamond, Pearl, Platinum, White) with exit 3 (`HgssFactory.cs:54-58`); `hgss-save timeline` accepts raw Platinum, Black and White and rejects Diamond, Pearl, Black 2 and White 2 with exit 3 (`TimelineSave.cs:20-29`). `Pokémon HeartGold.sav` in the corpus is actually a SoulSilver save; trust the identity the CLI reports.
+
+## 11. Platinum and Black/White in `timeline`
+
+`TimelineSave` requires a raw `0x80000` file recognized by PKHeX.Core 26.10.18 as `SAV4Pt` or `SAV5BW` with `GameVersion.B` or `W`, and rejects checksum failures. Black 2 and White 2 have different layouts and are refused. All three titles share the 2,912-event-flag space and a checkpoint state of badges, flags and work (288 slots for Platinum, 318 for BW), plus raw regions copied verbatim from the checkpoint:
+
+| Title | Copied regions (offset, length) |
+|---|---|
+| Pt | `progress` `0x85,1`; `dexUnlocks` `0x1640,4`; `bag` `0x630,0x774`; `poketch` `0x1160,35`; `field` `0x1280,0xA0`; `objects` `0x2858,64*0x50` |
+| B/W | `bag` `0x18400,0x9C0`; `field` `0x19500,0x9C`; `objects` `0x1E200,0x1400`; `gymTeams` `0x21258,0x60`; `boulders` `0x21000,0x168`; `gimmick` `0x20900,0x94` |
+
+Those offsets follow PKHeX's `SAV4Pt`, `PlayerBag4Pt` and `SaveBlockAccessor5BW`, and the Platinum [save table](https://github.com/pret/pokeplatinum/blob/458f65910f3e7a7dc0b3aca3b28c2086ca1b5b96/src/savedata/save_table.c). In Platinum the key-item pocket is `bag + 0x294` (50 slots) and the TM pocket `bag + 0x35C` (100 slots, `Sinnoh.cs:35 TryAwardTm`). In BW the key-item pocket is `bag + 0x4D8` through `0x624`. Placement sets flag `0x966` and writes a saved `Location` at Platinum field `0x3C` or a special `Location` at BW field `0x38`, with direction 1 north by default and a guard on `work[0x4041]` for BW Continue scripts. `docs/timeline.md` covers the scene catalog, checkpoints and derived provenance.
 
 ## Corrections to `docs/archive/SAV4HGSS.md`
 

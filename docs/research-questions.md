@@ -8,7 +8,7 @@ Status values:
 - **Partly**: some of the question is answered. The row says which part.
 - **Not investigated**: no work in the repository addresses it. The plan's wording still applies.
 
-A question marked Answered is answered for US HG/SS and the corpus in `docs/corpus.md`. Where only one playthrough or one version was checked, the row says so. The project was driven by a practical goal (generate verified saves for the Kohjoh port), so large parts of the plan's long tail (clock, Safari, Pokéathlon, Pokéwalker, hardware) were never started.
+A question marked Answered is answered for US HG/SS and the corpus in `docs/corpus.md`. Where only one playthrough or one version was checked, the row says so. The project was driven by a practical goal (generate verified saves for the Kohjoh port), so large parts of the plan's long tail (clock, Safari, Pokéathlon, Pokéwalker, hardware) were never started. These 98 IDs are HG/SS-specific. Platinum, Black and White staging uses separate registries and checkpoints; its provenance and limits are in `docs/timeline.md` and `docs/findings.md` §F.
 
 Tally at the end of the file.
 
@@ -40,8 +40,8 @@ Tally at the end of the file.
 |---|---|---|
 | MAP-01 | Answered | Position state is five `Location`s (current, entrance, previous, dynamic warp, special spawn), music, weather, blackout spawn and 64 saved map objects (F4). The minimum for a safe placement is a warp: flag `0x966` plus `dynamicWarp` (F5); `warpId == -1` keeps stored x/y, so the same path spawns on any tile (F19). Tile walkability is not verified. |
 | MAP-02 | Partly | Editing current M/X/Y alone leaves the other four locations and actors inconsistent (F4). The two Continue paths are documented from source (F5). 20 verified spawn tiles reload with matching live Location. Interior placement by `location.set` was found to need its own pattern work (`docs/archive/research-findings.md`). A camera/follower/object comparison against a real warp was not made. |
-| MAP-03 | Partly | Map header frame triggers fire on load; shown by F10 (takeover call plays on warp into Mahogany) and F17 (init scripts move the player in 22 of 80 scenes). Three entry paths for one map were not compared with a script log. |
-| MAP-04 | Partly | Actor visibility is flags (`FLAG_HIDE_*`), but map init can override them (F17). `SAVE_MAP_OBJECTS` is documented from source; the matching save bytes are not attributed (F6). |
+| MAP-03 | Partly | Map header frame triggers fire on load; shown by F10 (takeover call plays on warp into Mahogany) and F17 (init scripts moved the player in 22 of the historical 80 scenes; the current 186-scene registry has not had that gate pass regenerated). Three entry paths for one map were not compared with a script log. |
+| MAP-04 | Partly | Actor visibility is flags (`FLAG_HIDE_*`), but map init can override them (F17, historical 80-scene decomp pass; the committed `research/scene-actor-gates.json` now has 186 rows with empty gate arrays). `SAVE_MAP_OBJECTS` is documented from source; the matching save bytes are not attributed (F6). |
 | MAP-05 | Partly | Save Z is not facing (Z=4, 7 seen; directions are 0-3). Facing and elevation effects on events were not tested. |
 | MAP-06 to MAP-08 | Not investigated | |
 
@@ -140,8 +140,8 @@ The repository stages Lugia and Ho-Oh states and checks their gates. It does not
 
 Counted per ID (98 questions), since some rows cover a range:
 
-- Answered: FMT-01 to FMT-07 (7), MAP-01, STORY-02, STORY-03, STORY-04, STORY-08, SYM-01, COH-01 (14).
+- Answered: FMT-01 to FMT-08 (8), MAP-01, STORY-02, STORY-03, STORY-04, STORY-08, SYM-01, COH-01 (15).
 - Partly: LIFE-01 to LIFE-03 (3), MAP-02 to MAP-05 (4), STORY-01, STORY-05, STORY-06, STORY-07, STORY-10 (5), LUG-01, LUG-02, LUG-06, LUG-07, LUG-09, LUG-10 (6), SYM-02, SYM-03 (2), ITEM-01 to ITEM-04 (4), COH-02, COH-05, COH-07, COH-08 (4), TRACE-04, TRACE-05, TRACE-06 (3) = 30.
-- Not investigated: the remaining 54.
+- Not investigated: the remaining 53.
 
 The practical result: the project answered the questions that block generating verified saves at story points (badges, the Rocket takeover, Red, positions via warps) and none of the long-tail systems.

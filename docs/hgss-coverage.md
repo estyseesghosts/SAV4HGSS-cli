@@ -1,12 +1,15 @@
 # HG/SS story coverage
 
 `registry/hgss-us.scenes.json` now holds 186 scenes: 78 HeartGold and 108
-SoulSilver. By kind that is 64 gym, 21 Elite Four, 22 legendary, and 79 event
-scenes. SoulSilver has 32 gym, 14 Elite Four, 11 legendary, and 51 event scenes,
-up from 57. Every scene is generated deterministically by
-`tools/make_scenes.py` from decomp scripts, zone-event objects, badge rules,
-warp spawns, symbols, and played-save presets, plus eight synthetic SS
-checkpoints derived forward from those presets.
+SoulSilver. By kind that is 64 gym (32 before, 32 after), 21 Elite Four, 22
+legendary, and 79 event scenes. HeartGold has 32 gym, 7 Elite Four, 11 legendary
+and 28 event scenes; SoulSilver has 32 gym, 14 Elite Four, 11 legendary and 51
+event scenes, up from 57. `registry/presets/index.json` holds 28 presets: 20
+played (12 HG, 8 SS) and 8 synthetic SS checkpoints derived forward from those
+presets. Every scene is generated deterministically by `tools/make_scenes.py`
+from `pret/pokeheartgold@4e95633` decomp scripts, zone-event objects, badge
+rules, the 1,317 warp arrivals over 540 maps in
+`registry/hgss-us.warp-spawns.json`, symbols, and played-save presets.
 
 The SS ladder covers all 16 gyms before and after the badge: Johto 1-8 and
 Kanto 9-16. Missing Johto milestones are filled by derived presets that sit
@@ -123,12 +126,41 @@ Generated registry hashes: `registry/hgss-us.scenes.json` SHA-256
 `2236bbad84345b2c7f7ddeede2d28ca970f8786050aea5f248759ba26dbcc098`.
 `tools/make_scenes.py` run twice produces byte-identical outputs for both.
 All 135 pre-existing scene entries are unchanged. `SceneTests` passes in full.
-Strict `story scene apply` verification of all 186 scenes from a blank save of
-their own game, with `--presets registry/presets` and
-`--badge-rules registry/hgss-us.badge-rules.json --strict`, reports 0
-failures.
+`story scene apply` composes a scene from its base preset, badge consequences
+and ops, then audits the badge bytes, saved warp, expected flags, variables and
+items, and badge rules, refusing to write when a check fails. Applying all 186
+scenes from a blank save of their own game with `--presets registry/presets` and
+`--badge-rules registry/hgss-us.badge-rules.json`, followed by
+`story check --strict`, reports 0 failures. The suite is 128/128 tests and
+`tools/registry_checks.py` reports 1129 checks with 0 failures.
+
+## Modeled state and cost of the gaps
+
+HG/SS presets and scenes write persistent flags (0..2911), save variables (320
+writable slots `0x4030..0x416F`), badges, bag quantities including HMs, TMs
+and key items (428..468 in `include/items.h`), and the dynamic warp in
+`LocalFieldData`. Party, boxes, trainer identity, clock, running scripts,
+cutscene actors and active battles are inherited from the input save or out of
+scope. Actor visibility comes from `FLAG_HIDE_*` and the map's init scripts
+(`docs/story-state-model.md` §6); `location.warp` uses the decomp warp spawns
+table, and free placements through `location.set` stay allowlisted to the 20
+tiles in `fixtures/safe-spawns.json`. `--strict` is on `story check` and
+`story build`: it turns badge-rule errors into exit 6, while `story scene apply`
+runs its own audit and refuses to write on failure.
+
+The gaps stay honest. Distribution events, the clock, roaming beasts,
+Rocket-disguise avatar bits, Rotom appliance state, Battle Frontier, Cianwood's
+winch, Vermilion's cans, the Silph Co. Rotom room, active cutscenes and active
+battles are not staged (`docs/story-state-model.md` §6,
+`docs/open-questions.md`). Platinum, Black and White use the separate
+`timeline` layer described in `docs/timeline.md`; Diamond, Pearl, B2 and W2 are
+not supported.
 
 The headless boot matrix in `docs/scene-boot-matrix.md` was generated from an
-earlier 80-scene HeartGold registry and has not been regenerated for these
-scene entries. Generator, structural, `SceneTests`, and strict `story scene
-apply` coverage do not prove the live in-game boot state for every new scene.
+earlier 80-scene HeartGold registry (78 HG, 2 SS) and has not been regenerated
+for the 186-scene registry. `research/scene-actor-gates.json` now carries 186
+scene rows, but its gate arrays are empty because it was regenerated without
+the decomp checkout; the gate findings in `docs/story-state-model.md` §6 and
+`docs/findings.md` F17 are from the earlier 80-scene pass. Generator,
+structural, `SceneTests`, and strict `story scene apply` coverage do not prove
+the live in-game boot state for every new scene.

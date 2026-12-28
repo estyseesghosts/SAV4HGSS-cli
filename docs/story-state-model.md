@@ -1,6 +1,6 @@
 # How story state works in HeartGold/SoulSilver
 
-What the game stores for story progress, how its scripts read and write it, and what that means for generating a save at an arbitrary story point. `docs/save-format.md` covers the bytes; this file covers the meaning. Finding numbers (F1-F23) refer to `docs/archive/state-log.md`; the evidence behind each is listed in `docs/findings.md`.
+What the game stores for story progress, how its scripts read and write it, and what that means for generating a save at an arbitrary story point. This is the HG/SS story model, based on the 29-save US corpus. `docs/save-format.md` covers the bytes; this file covers the meaning. Finding numbers (F1-F23) refer to `docs/archive/state-log.md`; the evidence behind each is listed in `docs/findings.md`. Section 12 states what the separate `timeline` layer models for Platinum, Black and White.
 
 Evidence labels used throughout: **SOURCE** (decomp line), **SAVE_DIFF** (compared real saves), **RUNTIME** (observed in the emulator), **INTERVENTION** (edited copy against a control). The definitions are in `docs/archive/hgss_save_state_research_plan.md` §2.
 
@@ -58,7 +58,7 @@ To stage a cutscene: set its variable, put the player on its map. Frame triggers
 
 Worked example, the takeover chain: Mahogany's header sets `VAR_SCENE_ROCKET_TAKEOVER` to 2 when the counter is 4; stepping onto Goldenrod Tunnel B1F with the variable at 2 runs a script that sets 3 (`scr_seq_0094_D37R0102.s:695`); the Radio Tower 1F trigger at 3 sets 4 or 2 (`scr_seq_0029_D23R0101.s:457,463`).
 
-## 6. Actor visibility is decided by the map, not by the save alone (F17)
+## 6. Actor visibility is decided by the map, not by the save alone (F17, historical 80-scene pass)
 
 Clearing a `FLAG_HIDE_*` is necessary and not sufficient. A map's init table (`scr_seq_####_<TAG>_hdr.s`: `InitScriptEntry_OnLoad`, `OnTransition`, `OnFrameTable`) runs on entry and may set the flag again, gate the actor on a variable, or move the player. `tools/scene_actor_check.py` walks those scripts and records every write to an actor's hide flag with its path conditions (`research/scene-actor-gates.json`).
 
@@ -68,16 +68,16 @@ Findings:
 - The game itself clears most of the Kanto legendary hide flags in the post-League script (`scr_seq_0825_T10R0701.s:118-150`). Zapdos needs `BADGE_EARTH` and Suicune needs `VAR_SCENE_ROUTE_25 == 3`. This is why Kanto legendary scenes build on the 16-badge state.
 - Version locks: Kyogre is HG-only, Groudon SS-only, Latios in HG and Latias in SS (`include/config.h:9-10`, `scr_seq_0134_D52R0102.s:20-26`, `scr_seq_0133_D52R0101.s:20-26`, `scr_seq_0750_T03.s:238-245`). Rayquaza is shown while `VAR_SCENE_EMBEDDED_TOWER < 7`. The orb must be in the bag.
 - The Latis actor shows only for `VAR_UNK_4083` 2..4; base presets have 0, so scenes set 3.
-- 22 of 80 scenes have a map-init script that moves the player. Three fire: Lance's room (the player walks from (6,28) to (6,22)), Mt. Moon (4,4 to 5,4) and the Kimono Girls' theater (7,17 to 7,7). The save keeps the entry tile, which is what the warp needs; the scene records the post-load tile as `expect.spawn_after`.
+- In the earlier 80-scene registry, 22 scenes had a map-init script that moves the player. Three fire: Lance's room (the player walks from (6,28) to (6,22)), Mt. Moon (4,4 to 5,4) and the Kimono Girls' theater (7,17 to 7,7). The save keeps the entry tile, which is what the warp needs; the scene records the post-load tile as `expect.spawn_after`. These numbers are historical evidence from the 80-scene pass, not a regeneration for all 186 scenes.
 - Silph Co.'s Rotom room cannot be produced by flags: its script sets all appliance hide flags on every transition and clears only forms the player owns (`scr_seq_0838_T11R0702.s:17-34`). Rotom needs party data, so there is no Rotom scene.
-- Known limitation: the checker over-reports one write. It does not model `CheckBattleWon`, so Mt. Moon's post-battle `SetFlag FLAG_UNK_25C` is attributed to map init.
+- That over-report was fixed in the checker (`CheckBattleWon` and negated fall-through guards are modeled), but the committed `research/scene-actor-gates.json` was later regenerated with 186 scene rows and empty gate arrays because the `pokeheartgold` checkout was absent. The 80-scene gate figures above remain historical research evidence; they are not a current per-scene audit of the 186-scene registry.
 
 ## 7. Position and Continue
 
 See `docs/save-format.md` §6 for the structures. The behaviours that matter:
 
 - `location set` writes only `currentPosition`, and only to tiles in `fixtures/safe-spawns.json` (20 tiles seen in real saves). Walkability per tile is not decoded (section 11).
-- `location warp MAP WARP` sets flag `0x966` and the saved dynamic warp. On Continue the game resolves the warp to its event tile and builds actors from zone-event data (F5). RUNTIME: a hand-edited warp with deliberately wrong x/y landed on the table's tile; 6 of 6 random (map, warp) targets landed exactly; 80 scene spawns use it. The `registry/hgss-us.warp-spawns.json` table has 1,317 such tiles over 540 maps.
+- `location warp MAP WARP` sets flag `0x966` and the saved dynamic warp. On Continue the game resolves the warp to its event tile and builds actors from zone-event data (F5). RUNTIME: a hand-edited warp with deliberately wrong x/y landed on the table's tile; 6 of 6 random (map, warp) targets landed exactly; the generated HG/SS scenes use it (the historical 80-scene matrix booted 80 of 80). The `registry/hgss-us.warp-spawns.json` table has 1,317 such tiles over 540 maps.
 - `location warp MAP -1 --x=X --y=Y` sets the same warp with `warpId = -1`, so the game keeps the stored coordinates instead of replacing them from a warp event (`src/field_warp_tasks.c:206-209`; the game uses the same path for the Union Room exit, `:380-382`). This is a supported path, not a hack (F19). MAP must resolve to a map symbol. The tile is not checked for walkability, and the map's init script may still move the player.
 - In saves, flag `0x966` is set once (HG Master right after the Hall of Fame), with the New Bark player room as dynamic warp. The final SS save carries the same dynamic warp with the flag clear, as expected after one Continue.
 - In the live RAM struct the warp field depends on the map: outdoor Ecruteak shows `0xFFFFFFFF`, while Route 42, Mt. Mortar and interiors show warp ids such as 0 (`docs/archive/research-findings.md`, `docs/archive/session-log.md`).
@@ -133,3 +133,11 @@ The aim was to derive which field-move gates each map needs, since gym scripts d
 What checked out: row-major tile order, behaviour ids (`WATER_SEA` = `0x15`), and bit 15 as "blocked" (of 26 distinct played positions, 16 are on overworld tiles with bit 15 clear, 7 are interiors, 3 are entrance tiles).
 
 What fails: with doors, ledges and water all free, the tiles split into 521 components of at most 8,290 tiles. Cherrygrove and New Bark form one component, separate from Violet, Azalea, Goldenrod, Ecruteak and Cianwood. The Route 30 corridor dead-ends against a block of `0x8006` tiles that the zone events do not mention. The join between map blocks is not in the tile attributes as read. Candidates: script-driven matrix edits, the object/model section of the land-data member, or a loader detail not in `src/map_matrix.c`. Until the 26 played positions are reachable, no per-gym gate set is shipped, and `location set` stays allowlisted.
+
+## 12. What the timeline layer models for Platinum, Black and White
+
+`hgss-save timeline` replaces the HG/SS story model with a smaller, checkpoint-driven state for raw 512 KiB SAV4Pt and SAV5BW (B and W only) saves. The modeled fields are the badge byte, 2,912 persistent flags (0..2911), 288 work slots for Platinum or 318 for BW, and six raw regions copied from a checkpoint by `src/HgssSave.PKHeX/TimelineSave.cs`: Platinum `progress`, `dexUnlocks`, `bag`, `poketch`, `field` and `objects`; BW `bag`, `field`, `objects`, `gymTeams`, `boulders` and `gimmick`. Scenes add key-item pocket edits (`requireItems`, `grantItems`, `removeItems`, unique ids 1..65535) and placement. Platinum `--win` applies `GymVictory.Win` and awards one TM into the TM pocket. Everything else, including party, boxes, trainer identity, play time and clock, comes from the raw input save or stays out of scope.
+
+Placement uses the Continue-at-special-location path. Platinum writes a saved `Location` at field offset 60 plus flag `0x966`; BW writes the special `Location` at `0x38..0x54` (type 1, zone, exit -1, direction 1 north by default, fx32 x/height/y) plus `0x966`, and refuses when `work[0x4041]` would dispatch a Continue script. Collision and reachability are unverified on all three titles. Running scripts, cutscene actors and active battles cannot be stored in a battery save.
+
+Provenance is split between recorded checkpoints captured from raw saves and synthetic checkpoints derived forward with decomp citations. A derived record names `derivedFrom`, `derivation` and `previousSha256` chained to its parent's canonical `sourceSha256`. There are 23 recorded checkpoints (4 Pt, 9 B, 10 W) and 22 derived (19 Pt, 3 B bridging the missing Black 1-3 badge donors). The 187 scenes build and check against these states; `verify_timeline.py` exercises all 45. Sampled emulator boots covered 27 Unova, 12 BW gym and 1 Pt scene, not the full catalog. Full details and the list of omitted BW scenes are in `docs/timeline.md`.

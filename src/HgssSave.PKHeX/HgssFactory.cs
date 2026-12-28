@@ -104,11 +104,17 @@ public sealed class HgssFactory : ISaveFactory
         switch (kind)
         {
             case ContainerKind.Raw:
-                return File.ReadAllBytes(path);
+            {
+                var bytes = File.ReadAllBytes(path);
+                using var session = OpenBytes(bytes, path);
+                return bytes;
+            }
             case ContainerKind.DeSmuME:
             {
                 var file = File.ReadAllBytes(path);
-                return file[..HgssLayout.RawSize];
+                var bytes = file[..HgssLayout.RawSize];
+                using var session = OpenBytes(bytes, path);
+                return bytes;
             }
 
             default:

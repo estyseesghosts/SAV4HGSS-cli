@@ -1,0 +1,131 @@
+[
+  {
+    "id": "black-00",
+    "file": "black.sav",
+    "sha256": "36b0426c0b01ff6a2a90b6487289dbae66298fba27a12c79a2521b185288a3c7",
+    "source": "Unowa HW-C archive, Dec 27, 2026. Zero badges, one party member, map 390."
+  },
+  {
+    "id": "black-01",
+    "file": "1. Clay Pokemon - Black Version (USA, Europe) (NDSi Enhanced).sav",
+    "sha256": "9179c8eb8788407c615ebb47b3e06dbcfdb5ad2050bdbbd659a559a9c8e9db9d",
+    "source": "https://projectpokemon.org/home/files/file/5978-pokemon-black-sections-save-files/"
+  },
+  {
+    "id": "black-02",
+    "file": "2. Skyla Pokemon - Black Version (USA, Europe) (NDSi Enhanced).sav",
+    "sha256": "cc7ef1572922f0ea5b60a590a4fefbd7432dcab5d0937ecb23a50e2e56c8e4b2",
+    "source": "https://projectpokemon.org/home/files/file/5978-pokemon-black-sections-save-files/",
+    "after": "black-01"
+  },
+  {
+    "id": "black-03",
+    "file": "3. Brycen Pokemon - Black Version (USA, Europe) (NDSi Enhanced).sav",
+    "sha256": "b81d91244010f88f3b52705d7be6a0bf05ccf0df220e494dc0c3cdba71ad0404",
+    "source": "https://projectpokemon.org/home/files/file/5978-pokemon-black-sections-save-files/",
+    "after": "black-02"
+  },
+  {
+    "id": "black-04",
+    "file": "4. Drayden Pokemon - Black Version (USA, Europe) (NDSi Enhanced).sav",
+    "sha256": "02a75b95b7a9be4452592c4b53b8182e64e1362892b2147f151f5216c5f3bcc6",
+    "source": "https://projectpokemon.org/home/files/file/5978-pokemon-black-sections-save-files/",
+    "after": "black-03"
+  },
+  {
+    "id": "black-05",
+    "file": "5. Elite 4 Pokemon - Black Version (USA, Europe) (NDSi Enhanced).sav",
+    "sha256": "c10602ae7f375bce11cee078278a77b0099ce8f334ffaa9e85cc5eb33aee2d22",
+    "source": "https://projectpokemon.org/home/files/file/5978-pokemon-black-sections-save-files/",
+    "after": "black-04"
+  },
+  {
+    "id": "black-06",
+    "file": "6. After Elite 4 Pokemon - Black Version (USA, Europe) (NDSi Enhanced).sav",
+    "sha256": "a90735aa96fabb76b00efbc68646cac35d3db2ffaa80173066e03a96a88b5beb",
+    "source": "https://projectpokemon.org/home/files/file/5978-pokemon-black-sections-save-files/",
+    "after": "black-05"
+  },
+  {
+    "id": "black-07",
+    "file": "7. Reshiram Pokemon - Black Version (USA, Europe) (NDSi Enhanced).sav",
+    "sha256": "eb3842259ed12144a750b4eb8c995216975214fe1920c1ab91e5316fa8d150e5",
+    "source": "https://projectpokemon.org/home/files/file/5978-pokemon-black-sections-save-files/",
+    "after": "black-06"
+  },
+  {
+    "id": "black-08",
+    "file": "8. Postgame Pokemon - Black Version (USA, Europe) (NDSi Enhanced).sav",
+    "sha256": "d545015b17c9887385b94af55c329783de256b97e930285386c41b393e866f5b",
+    "source": "https://projectpokemon.org/home/files/file/5978-pokemon-black-sections-save-files/",
+    "after": "black-07"
+  },
+  {
+    "id": "white-01",
+    "file": "white-01-japan.sav",
+    "sha256": "8dce2326a4ac4d7019f310a4e5f6ae2fd55b4d8bc96a512c8b5605baf3f9bef0",
+    "source": "local-downloads:Pokemon_White_Save1gyn.zip (DeSmuME footer stripped; Japan White)"
+  },
+  {
+    "id": "white-02",
+    "file": "Pokemonwhite2gyn.sav",
+    "sha256": "70e57c1f5d95343ff23dad40fbf77d6278497f20b00aed4507cb11504b765dbc",
+    "source": "local-downloads:Pokemonwhite2gyn.sav"
+  },
+  {
+    "id": "white-03",
+    "file": "pokemonwhite3gyn.sav",
+    "sha256": "cfacff84863a895be822f5e5acb0d0b8f452e188377d50662ec0fd7364bcc6d0",
+    "source": "local-downloads:pokemonwhite3gyn.sav",
+    "after": "white-02"
+  },
+  {
+    "id": "white-04",
+    "file": "pokemonwhite4gyn.sav",
+    "sha256": "4e5495ddcc71b498cd699adfa79c77a73a9d60116563b5f6c6c302b769856930",
+    "source": "local-downloads:pokemonwhite4gyn.sav",
+    "after": "white-03"
+  },
+  {
+    "id": "white-05",
+    "file": "pokemonwhite5gyn.sav",
+    "sha256": "c532c6ed2d2194ff3ff8d5d5a62cd36cd97e891a2b950a225e81111fe4982497",
+    "source": "local-downloads:pokemonwhite5gyn.sav",
+    "after": "white-04"
+  },
+  {
+    "id": "white-06",
+    "file": "pokemonwhite6gyn.sav",
+    "sha256": "7de3fa33fbca91acbb35c5786e4d83bee8bea15a4de73d73aa2ee7225996bca2",
+    "source": "local-downloads:pokemonwhite6gyn.sav",
+    "after": "white-05"
+  },
+  {
+    "id": "white-07",
+    "file": "pokemonwhite7gyn.sav",
+    "sha256": "0bf34bdfb732506909688cd088d298dc3d220d6443f0eef0358feaf388cdccc0",
+    "source": "local-downloads:pokemonwhite7gyn.sav",
+    "after": "white-06"
+  },
+  {
+    "id": "white-08",
+    "file": "Pokemonwhite8gyn.sav",
+    "sha256": "e64ebf705408f1d33462bcb5c6e660c62dd35bc238edd8c45844020b4fe6aba6",
+    "source": "local-downloads:Pokemonwhite8gyn.sav",
+    "after": "white-07"
+  },
+  {
+    "id": "white-09",
+    "file": "PokemonwhiteE4.sav",
+    "sha256": "04723cba0a9a5325a78bedbb680e3f27b93965daf1919fcc7cb939dff102c6b9",
+    "source": "local-downloads:PokemonwhiteE4.sav",
+    "after": "white-08"
+  },
+  {
+    "id": "white-10",
+    "file": "Pokemonwhitepose4.sav",
+    "sha256": "b4aea79606efc2deb9a78c0784f71d5438d684747a2b9e10404e4fc6f2f42cd1",
+    "source": "local-downloads:Pokemonwhitepose4.sav",
+    "after": "white-09"
+  }
+]

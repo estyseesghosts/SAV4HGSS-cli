@@ -27,6 +27,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="../../registry/hgss-us.scenes.json" CopyToOutputDirectory="PreserveNewest" Link="hgss-us.scenes.json" />
+    <None Include="../../registry/*-scenes.json" Exclude="../../registry/hgss-us.scenes.json" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+    <None Include="../../registry/sinnoh.json" CopyToOutputDirectory="PreserveNewest" Link="sinnoh.json" />
+    <None Include="../../registry/timeline/*.json" CopyToOutputDirectory="PreserveNewest" Link="timeline/%(Filename)%(Extension)" />
     <None Include="..\..\registry\hgss-us.script-refs.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Link>hgss-us.script-refs.json</Link>

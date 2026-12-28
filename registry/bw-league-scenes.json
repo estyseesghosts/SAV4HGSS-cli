@@ -1,0 +1,2815 @@
+[
+  {
+    "id": "black-gym-trio-before",
+    "title": "Bianca and Cheren, before the Trio Badge",
+    "kind": "gym",
+    "base": "black-00",
+    "map": 6,
+    "x": 769,
+    "y": 587,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 0,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [],
+    "clear": [],
+    "work": {
+      "136": 1
+    },
+    "notes": "Arm work[136]=1 so the Nuvema scene script runs on Continue; badge 0 is still clear and the script advances work[136]=2, work[135]=1. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #6+0x370: 4088 0001 000e",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #12+0x4dc: 0028 4088 0002",
+      "a/0/5/7 #12+0x4e2: 0028 4087 0001",
+      "a/0/5/7 #12+0x18a: 00d5 8008 0000",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #11",
+      "black-00 -> black-trio: badge 0b00 to 0b01, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-trio-after",
+    "title": "Trio Badge settled on the road to Nacrene",
+    "kind": "gym",
+    "base": "black-trio",
+    "map": 10,
+    "x": 1,
+    "y": 4,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 1,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2482
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "One badge is owned; stage the observed trainer-defeated flag 2482 from white-02/black-01 after the opening Trio sequence. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #10+0xa8: 4086 0000 0001",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #20+0x92: 0028 4086 0001",
+      "a/0/5/7 #20+0x98: 0028 4094 0001",
+      "a/0/5/7 #18+0x8f: 00d5 8008 0000",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #15",
+      "black-trio -> black-virginia: badge 0b01 to 0b11, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-virginia-before",
+    "title": "Lenora, before the Virginia Badge",
+    "kind": "gym",
+    "base": "black-trio",
+    "map": 16,
+    "x": 641,
+    "y": 582,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 1,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": {
+      "146": 0
+    },
+    "set": [],
+    "clear": [],
+    "work": {
+      "146": 3
+    },
+    "notes": "Arm work[146]=3 for the Nacrene Museum script that sets flag 563 and advances work[146]=4; badge 1 is still clear. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #16+0x3ce: 4092 0003 0007",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #32+0x70d: 0028 4092 0004",
+      "a/0/5/7 #32+0x713: 0023 0233",
+      "a/0/5/7 #34+0x18d: 00d5 8008 0001",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #21",
+      "black-trio -> black-virginia: badge 0b01 to 0b11, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-virginia-after",
+    "title": "Virginia Badge settled at Nacrene Gym",
+    "kind": "gym",
+    "base": "black-virginia",
+    "map": 18,
+    "x": 12,
+    "y": 28,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 3,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2483
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Badge 1 owned; stage the trainer-defeated flag 2483 observed in white-03/black-01 after the Nacrene victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #18+0x2ec: 0003 0000 408a 0000 0000 0008 001d 0003 0001 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #36+0x2ee: 00d5 8008 0001",
+      "a/0/5/7 #36+0x134: 0028 8020 0000",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #23",
+      "black-virginia -> black-bug: badge 0b11 to 0b111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-burgh-before",
+    "title": "Burgh, before the Bug Badge",
+    "kind": "gym",
+    "base": "black-virginia",
+    "map": 31,
+    "x": 25,
+    "y": 52,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 3,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": {
+      "175": 0
+    },
+    "set": [],
+    "clear": [],
+    "work": {
+      "175": 4
+    },
+    "notes": "Arm work[175]=4 so the Castelia Gym scene script advances work[175]=5; badge 2 is still clear. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #31+0x278: 40af 0004 0003",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #62+0xa3: 0028 40af 0005",
+      "a/0/5/7 #58+0x16f: 00d5 8008 0002",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #36",
+      "black-virginia -> black-bug: badge 0b11 to 0b111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-burgh-after",
+    "title": "Bug Badge settled after the Castelia Gym",
+    "kind": "gym",
+    "base": "black-bug",
+    "map": 31,
+    "x": 24,
+    "y": 48,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 7,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2484
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Badge 2 owned; stage the trainer-defeated flag 2484 observed in white-04/black-01 after the Castelia victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #31+0x20c: 0004 0000 40af 0000 0000 0018 0030 0001 0001 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #62+0x1bb: 0028 40af 0001",
+      "a/0/5/7 #62+0x1c9: 0028 40d3 0001",
+      "a/0/5/7 #58+0x16f: 00d5 8008 0002",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #36",
+      "black-bug -> black-01: badge 0b111 to 0b1111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-elesa-before",
+    "title": "Elesa, before the Volt Badge",
+    "kind": "gym",
+    "base": "black-bug",
+    "map": 63,
+    "x": 16,
+    "y": 43,
+    "height16": 32,
+    "direction": 1,
+    "requireBadges": 7,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      116,
+      117
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Step-on gate in Nimbasa Gym checks badge 3; stage the observed forward Nimbasa flags 116/117 from black-01. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #63+0x148: 0003 0000 400b 0000 0000 001d 0021 0001 0001 0020 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #126+0x107: 00d5 8008 0003",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #68",
+      "black-bug -> black-01: badge 0b111 to 0b1111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-elesa-after",
+    "title": "Volt Badge settled on the way to Driftveil",
+    "kind": "gym",
+    "base": "black-01",
+    "map": 62,
+    "x": 395,
+    "y": 436,
+    "height16": 16,
+    "direction": 1,
+    "requireBadges": 15,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2487
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Four badges owned; stage the forward trainer-defeated flag 2487 observed in black-02/white-07 after the Nimbasa victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #62+0x3c2: 4089 0002 0014",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #124+0xb61: 00d5 8008 0003",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #67",
+      "black-01 -> black-02: badge 0b1111 to 0b11111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-clay-before",
+    "title": "Clay, before the Quake Badge",
+    "kind": "gym",
+    "base": "black-01",
+    "map": 96,
+    "x": 206,
+    "y": 404,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 15,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": {
+      "143": 3
+    },
+    "set": [],
+    "clear": [],
+    "work": {
+      "143": 4
+    },
+    "notes": "Arm work[143]=4 on the Driftveil trigger; script 9 checks badge 4 in Clay’s gym (zone 98) and advances work[143]=5. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #96+0x598: 0009 0002 408f 0000 0000 00ce 0194 0001 0004 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #192+0x444: 0028 408f 0003",
+      "a/0/5/7 #196+0x71: 00d5 8008 0004",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #101",
+      "black-01 -> black-02: badge 0b1111 to 0b11111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-clay-after",
+    "title": "Quake Badge settled at Driftveil Gym",
+    "kind": "gym",
+    "base": "black-02",
+    "map": 98,
+    "x": 4,
+    "y": 8,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 31,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2488
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Five badges owned; stage the forward trainer-defeated flag 2488 observed in black-03/white-08 after the Driftveil victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #96+0x598: 0009 0002 408f 0000 0000 00ce 0194 0001 0004 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #196+0x71: 00d5 8008 0004",
+      "a/0/5/7 #196+0x112: 00d5 8008 0004",
+      "a/0/5/7 #192+0x444: 0028 408f 0003",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #103",
+      "black-02 -> black-03: badge 0b11111 to 0b111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-skyla-before",
+    "title": "Skyla, before the Jet Badge",
+    "kind": "gym",
+    "base": "black-02",
+    "map": 107,
+    "x": 100,
+    "y": 295,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 31,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": {
+      "153": 1
+    },
+    "set": [],
+    "clear": [],
+    "work": {
+      "153": 2
+    },
+    "notes": "Arm work[153]=2 for the Mistralton frame script that stores work[153]=3 and sets flag 804; badge 5 is still clear. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #107+0x332: 4099 0002 000d",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #214+0x13d: 0028 4099 0003",
+      "a/0/5/7 #216+0xba: 00d5 8008 0005",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #112",
+      "black-02 -> black-03: badge 0b11111 to 0b111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-skyla-after",
+    "title": "Jet Badge settled at Mistralton Gym",
+    "kind": "gym",
+    "base": "black-03",
+    "map": 108,
+    "x": 13,
+    "y": 35,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 63,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2489
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Six badges owned; stage the forward trainer-defeated flag 2489 observed in black-04/white-09 after the Mistralton victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #107+0x332: 4099 0002 000d",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #216+0xba: 00d5 8008 0005",
+      "a/0/5/7 #216+0x163: 00d5 8008 0005",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #113",
+      "black-03 -> black-04: badge 0b111111 to 0b1111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-brycen-before",
+    "title": "Brycen, before the Ice Badge",
+    "kind": "gym",
+    "base": "black-03",
+    "map": 114,
+    "x": 23,
+    "y": 53,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 63,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      590,
+      602
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Icirrus Gym step-on gate checks badge 6; stage the observed forward flags 590/602 from black-04. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #114+0x2be: 0004 0000 400f 0000 0000 0017 0035 0001 0001 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #228+0x42: 00d5 8008 0006",
+      "a/0/5/7 #228+0x1e4: 00d5 8008 0006",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #119",
+      "black-03 -> black-04: badge 0b111111 to 0b1111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-brycen-after",
+    "title": "Ice Badge settled at Icirrus Gym",
+    "kind": "gym",
+    "base": "black-04",
+    "map": 114,
+    "x": 15,
+    "y": 60,
+    "height16": 48,
+    "direction": 1,
+    "requireBadges": 127,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2491
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Seven badges owned; stage the forward trainer-defeated flag 2491 observed in black-05 after the Icirrus victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #114+0x2a8: 0005 0000 400f 0000 0000 003b 0029 0001 0001 0030 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #228+0x1e4: 00d5 8008 0006",
+      "a/0/5/7 #228+0x285: 00d5 8008 0006",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #119",
+      "black-04 -> black-05: badge 0b1111111 to 0b11111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-legend-before",
+    "title": "Drayden, before the Legend Badge",
+    "kind": "gym",
+    "base": "black-04",
+    "map": 121,
+    "x": 25,
+    "y": 42,
+    "height16": 16,
+    "direction": 1,
+    "requireBadges": 127,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      136,
+      137
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Opelucid Gym gate and trainer 274 battle script; stage the observed forward flags 136/137 from black-05. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #121+0x1ea: 0003 0000 4000 0000 0000 0006 001d 0001 0001 0010 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #242+0x83: 00d5 8008 0007",
+      "a/0/5/7 #242+0x3c5: 0085 0112 0000 0000",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #126",
+      "black-04 -> black-05: badge 0b1111111 to 0b11111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-gym-legend-after",
+    "title": "Legend Badge settled before the League",
+    "kind": "gym",
+    "base": "black-05",
+    "map": 121,
+    "x": 29,
+    "y": 42,
+    "height16": 16,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2409
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Eight badges owned; no badge-8 donor exists below black-05, so the post-victory League-approach flag 2409 from black-06 is staged at the Opelucid Gym door. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #121+0x1d4: 0004 0000 4000 0000 0000 0012 001d 0001 0001 0010 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #242+0x4b2: 00d5 8008 0007",
+      "a/0/5/7 #242+0x55d: 00d5 8008 0007",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #126",
+      "black-05 -> black-06: badge 0b11111111 to 0b11111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-trio-after",
+    "title": "Trio Badge settled on the road to Nacrene",
+    "kind": "gym",
+    "base": "white-01",
+    "map": 10,
+    "x": 1,
+    "y": 4,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 1,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2483
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "One badge is owned; white-01 has no zero-badge White predecessor, so this is the post-Trio continuation toward Nacrene, staging the observed trainer-defeated flag 2483 from white-02. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #10+0xa8: 4086 0000 0001",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #20+0x92: 0028 4086 0001",
+      "a/0/5/7 #20+0x98: 0028 4094 0001",
+      "a/0/5/7 #18+0x8f: 00d5 8008 0000",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #15",
+      "white-01 -> white-02: badge 0b01 to 0b11, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-virginia-before",
+    "title": "Lenora, before the Virginia Badge",
+    "kind": "gym",
+    "base": "white-01",
+    "map": 16,
+    "x": 641,
+    "y": 582,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 1,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": {
+      "146": 0
+    },
+    "set": [],
+    "clear": [],
+    "work": {
+      "146": 3
+    },
+    "notes": "Arm work[146]=3 for the Nacrene Museum script that sets flag 563 and advances work[146]=4; badge 1 is still clear. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #16+0x3ce: 4092 0003 0007",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #32+0x70d: 0028 4092 0004",
+      "a/0/5/7 #32+0x713: 0023 0233",
+      "a/0/5/7 #34+0x18d: 00d5 8008 0001",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #21",
+      "white-01 -> white-02: badge 0b01 to 0b11, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-virginia-after",
+    "title": "Virginia Badge settled at Nacrene Gym",
+    "kind": "gym",
+    "base": "white-02",
+    "map": 18,
+    "x": 12,
+    "y": 28,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 3,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2484
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Badge 1 owned; stage the trainer-defeated flag 2484 observed in white-03 after the Nacrene victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #18+0x2ec: 0003 0000 408a 0000 0000 0008 001d 0003 0001 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #36+0x2ee: 00d5 8008 0001",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #23",
+      "white-02 -> white-03: badge 0b11 to 0b111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-burgh-before",
+    "title": "Burgh, before the Bug Badge",
+    "kind": "gym",
+    "base": "white-02",
+    "map": 31,
+    "x": 25,
+    "y": 52,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 3,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": {
+      "175": 0
+    },
+    "set": [],
+    "clear": [],
+    "work": {
+      "175": 4
+    },
+    "notes": "Arm work[175]=4 so the Castelia Gym scene script advances work[175]=5; badge 2 is still clear. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #31+0x278: 40af 0004 0003",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #62+0xa3: 0028 40af 0005",
+      "a/0/5/7 #58+0x16f: 00d5 8008 0002",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #36",
+      "white-02 -> white-03: badge 0b11 to 0b111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-burgh-after",
+    "title": "Bug Badge settled after the Castelia Gym",
+    "kind": "gym",
+    "base": "white-03",
+    "map": 31,
+    "x": 24,
+    "y": 48,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 7,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2485
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Badge 2 owned; stage the forward trainer-defeated flag 2485 observed in white-04 after the Castelia victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #31+0x20c: 0004 0000 40af 0000 0000 0018 0030 0001 0001 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #62+0x1bb: 0028 40af 0001",
+      "a/0/5/7 #58+0x16f: 00d5 8008 0002",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #36",
+      "white-03 -> white-04: badge 0b111 to 0b1111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-elesa-before",
+    "title": "Elesa, before the Volt Badge",
+    "kind": "gym",
+    "base": "white-03",
+    "map": 63,
+    "x": 16,
+    "y": 43,
+    "height16": 32,
+    "direction": 1,
+    "requireBadges": 7,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      116,
+      117
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Step-on gate in Nimbasa Gym checks badge 3; stage the observed forward flags 116/117 from white-04. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #63+0x148: 0003 0000 400b 0000 0000 001d 0021 0001 0001 0020 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #126+0x107: 00d5 8008 0003",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #68",
+      "white-03 -> white-04: badge 0b111 to 0b1111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-elesa-after",
+    "title": "Volt Badge settled on the way to Driftveil",
+    "kind": "gym",
+    "base": "white-04",
+    "map": 62,
+    "x": 395,
+    "y": 436,
+    "height16": 16,
+    "direction": 1,
+    "requireBadges": 15,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2486
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Four badges owned; stage the forward trainer-defeated flag 2486 observed in white-05 after the Nimbasa victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #62+0x3c2: 4089 0002 0014",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #124+0xb61: 00d5 8008 0003",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #67",
+      "white-04 -> white-05: badge 0b1111 to 0b11111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-clay-before",
+    "title": "Clay, before the Quake Badge",
+    "kind": "gym",
+    "base": "white-04",
+    "map": 96,
+    "x": 206,
+    "y": 404,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 15,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": {
+      "143": 0
+    },
+    "set": [],
+    "clear": [],
+    "work": {
+      "143": 2
+    },
+    "notes": "Arm work[143]=2 on the Driftveil trigger; script 9 checks badge 4 in Clay’s gym (zone 98) and advances work[143]=3. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #96+0x598: 0009 0002 408f 0000 0000 00ce 0194 0001 0004 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #192+0x444: 0028 408f 0003",
+      "a/0/5/7 #196+0x71: 00d5 8008 0004",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #101",
+      "white-04 -> white-05: badge 0b1111 to 0b11111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-clay-after",
+    "title": "Quake Badge settled at Driftveil Gym",
+    "kind": "gym",
+    "base": "white-05",
+    "map": 98,
+    "x": 4,
+    "y": 8,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 31,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2487
+    ],
+    "clear": [],
+    "work": {
+      "143": 5
+    },
+    "notes": "Five badges owned; stage the forward trainer-defeated flag 2487 observed in white-06 after the Driftveil victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #96+0x598: 0009 0002 408f 0000 0000 00ce 0194 0001 0004 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #196+0x71: 00d5 8008 0004",
+      "a/0/5/7 #196+0x112: 00d5 8008 0004",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #103",
+      "white-05 -> white-06: badge 0b11111 to 0b111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-skyla-before",
+    "title": "Skyla, before the Jet Badge",
+    "kind": "gym",
+    "base": "white-05",
+    "map": 107,
+    "x": 100,
+    "y": 295,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 31,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": {
+      "153": 0
+    },
+    "set": [],
+    "clear": [],
+    "work": {
+      "153": 2
+    },
+    "notes": "Arm work[153]=2 for the Mistralton frame script that stores work[153]=3 and sets flag 804; badge 5 is still clear. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #107+0x332: 4099 0002 000d",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #214+0x13d: 0028 4099 0003",
+      "a/0/5/7 #216+0xba: 00d5 8008 0005",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #112",
+      "white-05 -> white-06: badge 0b11111 to 0b111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-skyla-after",
+    "title": "Jet Badge settled at Mistralton Gym",
+    "kind": "gym",
+    "base": "white-06",
+    "map": 108,
+    "x": 13,
+    "y": 35,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 63,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2488
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Six badges owned; stage the forward trainer-defeated flag 2488 observed in white-07 after the Mistralton victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #107+0x332: 4099 0002 000d",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #216+0xba: 00d5 8008 0005",
+      "a/0/5/7 #216+0x163: 00d5 8008 0005",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #113",
+      "white-06 -> white-07: badge 0b111111 to 0b1111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-brycen-before",
+    "title": "Brycen, before the Ice Badge",
+    "kind": "gym",
+    "base": "white-06",
+    "map": 114,
+    "x": 23,
+    "y": 53,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 63,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      135,
+      181
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Icirrus Gym step-on gate checks badge 6; stage the observed forward flags 135/181 from white-07. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #114+0x2be: 0004 0000 400f 0000 0000 0017 0035 0001 0001 0000 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #228+0x42: 00d5 8008 0006",
+      "a/0/5/7 #228+0x1e4: 00d5 8008 0006",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #119",
+      "white-06 -> white-07: badge 0b111111 to 0b1111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-brycen-after",
+    "title": "Ice Badge settled at Icirrus Gym",
+    "kind": "gym",
+    "base": "white-07",
+    "map": 114,
+    "x": 15,
+    "y": 60,
+    "height16": 48,
+    "direction": 1,
+    "requireBadges": 127,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2489
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Seven badges owned; stage the forward trainer-defeated flag 2489 observed in white-08 after the Icirrus victory. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #114+0x2a8: 0005 0000 400f 0000 0000 003b 0029 0001 0001 0030 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #228+0x1e4: 00d5 8008 0006",
+      "a/0/5/7 #228+0x285: 00d5 8008 0006",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #119",
+      "white-07 -> white-08: badge 0b1111111 to 0b11111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-legend-before",
+    "title": "Iris, before the Legend Badge",
+    "kind": "gym",
+    "base": "white-07",
+    "map": 121,
+    "x": 25,
+    "y": 42,
+    "height16": 16,
+    "direction": 1,
+    "requireBadges": 127,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      125,
+      145
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Opelucid Gym gate and trainer 274 battle script; stage the observed forward flags 125/145 from white-08. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #121+0x1ea: 0003 0000 4000 0000 0000 0006 001d 0001 0001 0010 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #242+0x83: 00d5 8008 0007",
+      "a/0/5/7 #242+0x3c5: 0085 0112 0000 0000",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #126",
+      "white-07 -> white-08: badge 0b1111111 to 0b11111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "white-gym-legend-after",
+    "title": "Legend Badge settled before the League",
+    "kind": "gym",
+    "base": "white-08",
+    "map": 121,
+    "x": 29,
+    "y": 42,
+    "height16": 16,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireSet": null,
+    "requireClear": null,
+    "requireWork": null,
+    "set": [
+      2415
+    ],
+    "clear": [],
+    "work": {},
+    "notes": "Eight badges owned; white-09 is the first donor after the Opelucid victory, so its forward League-approach flag 2415 is staged at the Opelucid Gym door. Party, boxes and clock come from the base; Continue discards old actors and runs the armed gate.",
+    "sources": [
+      "a/1/2/5 #121+0x1d4: 0004 0000 4000 0000 0000 0012 001d 0001 0001 0010 0000",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "aletheia/src/game/ov010/eventdata_system.c:660/1163",
+      "a/0/5/7 #242+0x4b2: 00d5 8008 0007",
+      "a/0/5/7 #242+0x55d: 00d5 8008 0007",
+      "aletheia/src/game/ov010/script_work_cmd.c:423/432/520",
+      "aletheia/src/game/ov010/scrcmd_work.c:873/881",
+      "aletheia/src/game/ov010/event_trainer.c:90",
+      "aletheia/src/game/arm9/beacon.c:415",
+      "aletheia/src/game/ov020/event_mapchange.c:758/2040",
+      "a/0/0/3 #126",
+      "white-08 -> white-09: badge 0b11111111 to 0b11111111, forward flags/work"
+    ]
+  },
+  {
+    "id": "black-shauntal",
+    "title": "Shauntal as first Elite Four opponent",
+    "kind": "league",
+    "base": "black-05",
+    "map": 140,
+    "x": 15,
+    "y": 9,
+    "height16": 224,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1
+    },
+    "notes": "Talk to the opponent. All four victory flags start clear.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/1/2/5 #140, a/0/5/7 #280, a/0/0/3 #145"
+    ]
+  },
+  {
+    "id": "black-grimsley",
+    "title": "Grimsley as first Elite Four opponent",
+    "kind": "league",
+    "base": "black-05",
+    "map": 141,
+    "x": 15,
+    "y": 9,
+    "height16": 160,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1
+    },
+    "notes": "Talk to the opponent. All four victory flags start clear.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/1/2/5 #141, a/0/5/7 #282, a/0/0/3 #146"
+    ]
+  },
+  {
+    "id": "black-marshal",
+    "title": "Marshal as first Elite Four opponent",
+    "kind": "league",
+    "base": "black-05",
+    "map": 142,
+    "x": 15,
+    "y": 11,
+    "height16": 288,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1
+    },
+    "notes": "Talk to the opponent. All four victory flags start clear.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/1/2/5 #142, a/0/5/7 #284, a/0/0/3 #147"
+    ]
+  },
+  {
+    "id": "black-caitlin",
+    "title": "Caitlin as first Elite Four opponent",
+    "kind": "league",
+    "base": "black-05",
+    "map": 143,
+    "x": 15,
+    "y": 7,
+    "height16": 288,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1
+    },
+    "notes": "Talk to the opponent. All four victory flags start clear.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "a/1/2/5 #143, a/0/5/7 #286, a/0/0/3 #148"
+    ]
+  },
+  {
+    "id": "black-n-alder",
+    "title": "N defeats Alder",
+    "kind": "plasma",
+    "base": "black-05",
+    "map": 144,
+    "x": 16,
+    "y": 13,
+    "height16": 40,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1,
+      "162": 0
+    },
+    "notes": "Step north to the confrontation after all four victories.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/1/2/5 #144, a/0/5/7 #288, a/0/0/3 #149"
+    ]
+  },
+  {
+    "id": "black-sages",
+    "title": "Seven Sages and the Gym Leaders",
+    "kind": "plasma",
+    "base": "black-05",
+    "map": 264,
+    "x": 25,
+    "y": 19,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 0
+    },
+    "notes": "The castle entrance frame script begins on load.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/1/2/5 #264, a/0/5/7 #528, a/0/0/3 #287"
+    ]
+  },
+  {
+    "id": "black-castle-rest",
+    "title": "The Shadow Triad points out the rest room",
+    "kind": "plasma",
+    "base": "black-05",
+    "map": 265,
+    "x": 15,
+    "y": 15,
+    "height16": 0,
+    "direction": 4,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 0
+    },
+    "notes": "Step east into the corridor trigger.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/1/2/5 #265, a/0/5/7 #530, a/0/0/3 #288"
+    ]
+  },
+  {
+    "id": "black-castle-triad",
+    "title": "The Shadow Triad discusses N",
+    "kind": "plasma",
+    "base": "black-05",
+    "map": 269,
+    "x": 4,
+    "y": 14,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 0
+    },
+    "notes": "Step north to trigger the encounter.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/1/2/5 #269, a/0/5/7 #538, a/0/0/3 #292"
+    ]
+  },
+  {
+    "id": "black-n-room",
+    "title": "The Shadow Triad introduces N’s room",
+    "kind": "plasma",
+    "base": "black-05",
+    "map": 273,
+    "x": 7,
+    "y": 15,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 0
+    },
+    "notes": "The corridor frame script runs on entry.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/1/2/5 #273, a/0/5/7 #546, a/0/0/3 #296"
+    ]
+  },
+  {
+    "id": "black-ghetsis-welcome",
+    "title": "Ghetsis welcomes the stone holder",
+    "kind": "plasma",
+    "base": "black-05",
+    "map": 277,
+    "x": 24,
+    "y": 10,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 1,
+      "220": 0
+    },
+    "notes": "Step north toward the throne room.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/0/5/7 #546+0x16c: op 40 0x40d5 = 1",
+      "zone 277 trigger 1 requires 0x40dc=0 at 23,9",
+      "a/1/2/5 #277, a/0/5/7 #554, a/0/0/3 #300"
+    ]
+  },
+  {
+    "id": "black-n-throne",
+    "title": "N calls his dragon",
+    "kind": "plasma",
+    "base": "black-05",
+    "map": 278,
+    "x": 16,
+    "y": 48,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669,
+      803
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 1,
+      "220": 1,
+      "182": 0
+    },
+    "notes": "Step north to start the throne-room sequence.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/0/5/7 #546+0x16c: op 40 0x40d5 = 1",
+      "zone 277 trigger 1 requires 0x40dc=0 at 23,9",
+      "a/0/5/7 #554+0x1e: op 36 0x323",
+      "a/0/5/7 #554+0x251: op 40 0x40dc = 1",
+      "zone 278 trigger 2 requires 0x40b6=0 at 14,47",
+      "a/1/2/5 #278, a/0/5/7 #556, a/0/0/3 #301"
+    ]
+  },
+  {
+    "id": "black-stone",
+    "title": "The legendary stone awakens",
+    "kind": "plasma",
+    "base": "black-05",
+    "map": 278,
+    "x": 16,
+    "y": 43,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      660,
+      669,
+      803
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 1,
+      "220": 1,
+      "182": 1
+    },
+    "notes": "Step north. The version-specific stone is still in the bag.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/0/5/7 #546+0x16c: op 40 0x40d5 = 1",
+      "zone 277 trigger 1 requires 0x40dc=0 at 23,9",
+      "a/0/5/7 #554+0x1e: op 36 0x323",
+      "a/0/5/7 #554+0x251: op 40 0x40dc = 1",
+      "zone 278 trigger 2 requires 0x40b6=0 at 14,47",
+      "a/0/5/7 #556+0x2fd: op 40 0x40b6 = 1",
+      "a/0/5/7 #556+0x49a: op 36 0x294",
+      "zone 278 trigger 3 requires 0x40b6=1 at 14,42",
+      "a/1/2/5 #278, a/0/5/7 #556, a/0/0/3 #301"
+    ]
+  },
+  {
+    "id": "black-reshiram",
+    "title": "Face Reshiram before battling N",
+    "kind": "legendary",
+    "base": "black-05",
+    "map": 278,
+    "x": 16,
+    "y": 40,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      616
+    ],
+    "removeItems": [
+      616
+    ],
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      660,
+      661,
+      669,
+      803
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 1,
+      "220": 1,
+      "182": 2
+    },
+    "notes": "Interact with the dragon to begin the capture battle.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "black-05 to black-06: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/0/5/7 #546+0x16c: op 40 0x40d5 = 1",
+      "zone 277 trigger 1 requires 0x40dc=0 at 23,9",
+      "a/0/5/7 #554+0x1e: op 36 0x323",
+      "a/0/5/7 #554+0x251: op 40 0x40dc = 1",
+      "zone 278 trigger 2 requires 0x40b6=0 at 14,47",
+      "a/0/5/7 #556+0x2fd: op 40 0x40b6 = 1",
+      "a/0/5/7 #556+0x49a: op 36 0x294",
+      "zone 278 trigger 3 requires 0x40b6=1 at 14,42",
+      "a/0/5/7 #556+0x342: op 40 0x40b6 = 2",
+      "a/0/5/7 #556+0x65b: op 36 0x295",
+      "a/0/5/7 #556+0x604/0x618 removes item 617/616. black-07 confirms the position and removed stone.",
+      "a/1/2/5 #278, a/0/5/7 #556, a/0/0/3 #301"
+    ]
+  },
+  {
+    "id": "white-shauntal",
+    "title": "Shauntal as first Elite Four opponent",
+    "kind": "league",
+    "base": "white-09",
+    "map": 140,
+    "x": 15,
+    "y": 9,
+    "height16": 224,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1
+    },
+    "notes": "Talk to the opponent. All four victory flags start clear.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/1/2/5 #140, a/0/5/7 #280, a/0/0/3 #145"
+    ]
+  },
+  {
+    "id": "white-grimsley",
+    "title": "Grimsley as first Elite Four opponent",
+    "kind": "league",
+    "base": "white-09",
+    "map": 141,
+    "x": 15,
+    "y": 9,
+    "height16": 160,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1
+    },
+    "notes": "Talk to the opponent. All four victory flags start clear.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/1/2/5 #141, a/0/5/7 #282, a/0/0/3 #146"
+    ]
+  },
+  {
+    "id": "white-marshal",
+    "title": "Marshal as first Elite Four opponent",
+    "kind": "league",
+    "base": "white-09",
+    "map": 142,
+    "x": 15,
+    "y": 11,
+    "height16": 288,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1
+    },
+    "notes": "Talk to the opponent. All four victory flags start clear.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/1/2/5 #142, a/0/5/7 #284, a/0/0/3 #147"
+    ]
+  },
+  {
+    "id": "white-caitlin",
+    "title": "Caitlin as first Elite Four opponent",
+    "kind": "league",
+    "base": "white-09",
+    "map": 143,
+    "x": 15,
+    "y": 7,
+    "height16": 288,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1
+    },
+    "notes": "Talk to the opponent. All four victory flags start clear.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "a/1/2/5 #143, a/0/5/7 #286, a/0/0/3 #148"
+    ]
+  },
+  {
+    "id": "white-n-alder",
+    "title": "N defeats Alder",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 144,
+    "x": 16,
+    "y": 13,
+    "height16": 40,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "clear": [
+      357
+    ],
+    "work": {
+      "161": 1,
+      "162": 0
+    },
+    "notes": "Step north to the confrontation after all four victories.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/1/2/5 #144, a/0/5/7 #288, a/0/0/3 #149"
+    ]
+  },
+  {
+    "id": "white-sages",
+    "title": "Seven Sages and the Gym Leaders",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 264,
+    "x": 25,
+    "y": 19,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 0
+    },
+    "notes": "The castle entrance frame script begins on load.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/1/2/5 #264, a/0/5/7 #528, a/0/0/3 #287"
+    ]
+  },
+  {
+    "id": "white-castle-rest",
+    "title": "The Shadow Triad points out the rest room",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 265,
+    "x": 15,
+    "y": 15,
+    "height16": 0,
+    "direction": 4,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 0
+    },
+    "notes": "Step east into the corridor trigger.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/1/2/5 #265, a/0/5/7 #530, a/0/0/3 #288"
+    ]
+  },
+  {
+    "id": "white-castle-triad",
+    "title": "The Shadow Triad discusses N",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 269,
+    "x": 4,
+    "y": 14,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 0
+    },
+    "notes": "Step north to trigger the encounter.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/1/2/5 #269, a/0/5/7 #538, a/0/0/3 #292"
+    ]
+  },
+  {
+    "id": "white-n-room",
+    "title": "The Shadow Triad introduces N’s room",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 273,
+    "x": 7,
+    "y": 15,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 0
+    },
+    "notes": "The corridor frame script runs on entry.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/1/2/5 #273, a/0/5/7 #546, a/0/0/3 #296"
+    ]
+  },
+  {
+    "id": "white-ghetsis-welcome",
+    "title": "Ghetsis welcomes the stone holder",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 277,
+    "x": 24,
+    "y": 10,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 1,
+      "220": 0
+    },
+    "notes": "Step north toward the throne room.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/0/5/7 #546+0x16c: op 40 0x40d5 = 1",
+      "zone 277 trigger 1 requires 0x40dc=0 at 23,9",
+      "a/1/2/5 #277, a/0/5/7 #554, a/0/0/3 #300"
+    ]
+  },
+  {
+    "id": "white-n-throne",
+    "title": "N calls his dragon",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 278,
+    "x": 16,
+    "y": 48,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      669,
+      803
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 1,
+      "220": 1,
+      "182": 0
+    },
+    "notes": "Step north to start the throne-room sequence.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/0/5/7 #546+0x16c: op 40 0x40d5 = 1",
+      "zone 277 trigger 1 requires 0x40dc=0 at 23,9",
+      "a/0/5/7 #554+0x1e: op 36 0x323",
+      "a/0/5/7 #554+0x251: op 40 0x40dc = 1",
+      "zone 278 trigger 2 requires 0x40b6=0 at 14,47",
+      "a/1/2/5 #278, a/0/5/7 #556, a/0/0/3 #301"
+    ]
+  },
+  {
+    "id": "white-stone",
+    "title": "The legendary stone awakens",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 278,
+    "x": 16,
+    "y": 43,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": null,
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      660,
+      669,
+      803
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 1,
+      "220": 1,
+      "182": 1
+    },
+    "notes": "Step north. The version-specific stone is still in the bag.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/0/5/7 #546+0x16c: op 40 0x40d5 = 1",
+      "zone 277 trigger 1 requires 0x40dc=0 at 23,9",
+      "a/0/5/7 #554+0x1e: op 36 0x323",
+      "a/0/5/7 #554+0x251: op 40 0x40dc = 1",
+      "zone 278 trigger 2 requires 0x40b6=0 at 14,47",
+      "a/0/5/7 #556+0x2fd: op 40 0x40b6 = 1",
+      "a/0/5/7 #556+0x49a: op 36 0x294",
+      "zone 278 trigger 3 requires 0x40b6=1 at 14,42",
+      "a/1/2/5 #278, a/0/5/7 #556, a/0/0/3 #301"
+    ]
+  },
+  {
+    "id": "white-zekrom",
+    "title": "Face Zekrom before battling N",
+    "kind": "legendary",
+    "base": "white-09",
+    "map": 278,
+    "x": 16,
+    "y": 40,
+    "height16": 0,
+    "direction": 1,
+    "requireBadges": 255,
+    "requireClear": [
+      2400,
+      2409,
+      2410,
+      2411,
+      2412
+    ],
+    "requireWork": {
+      "161": 0,
+      "162": 0,
+      "182": 0
+    },
+    "requireItems": [
+      617
+    ],
+    "removeItems": [
+      617
+    ],
+    "set": [
+      185,
+      595,
+      2409,
+      2410,
+      2411,
+      2412,
+      2428
+    ],
+    "clear": [
+      357,
+      600,
+      601,
+      660,
+      661,
+      669,
+      803
+    ],
+    "work": {
+      "161": 1,
+      "162": 1,
+      "165": 1,
+      "166": 1,
+      "212": 1,
+      "213": 1,
+      "220": 1,
+      "182": 2
+    },
+    "notes": "Interact with the dragon to begin the capture battle.",
+    "sources": [
+      "a/0/5/7 #272+0x260, #274+0x49",
+      "white-09 to white-10: four win flags, flag 357 and work 0x40A1",
+      "a/0/5/7 #280+0xc8 sets win flag 2409",
+      "a/0/5/7 #282+0xd8 sets win flag 2410",
+      "a/0/5/7 #284+0xd8 sets win flag 2411",
+      "a/0/5/7 #286+0xca sets win flag 2412",
+      "zone 144 trigger 1 requires 0x40a2=0 at 15,12",
+      "a/0/5/7 #288+0x1a0: op 35 0x97c",
+      "a/0/5/7 #288+0x1fa: op 35 0x253",
+      "a/0/5/7 #288+0x1fe: op 36 0x258",
+      "a/0/5/7 #288+0x29d: op 40 0x40a2 = 1",
+      "a/0/5/7 #529 frame table: 0x40A5=0, script 1",
+      "a/0/5/7 #528+0x101: op 36 0x259",
+      "a/0/5/7 #528+0x3f9: op 40 0x40a5 = 1",
+      "a/0/5/7 #528+0x3ff: op 36 0x29d",
+      "a/0/5/7 #528+0x403: op 35 0xb9",
+      "zone 265 trigger 1 requires 0x40a6=0 at 16,13",
+      "a/0/5/7 #530+0x15a: op 40 0x40a6 = 1",
+      "zone 269 trigger 1 requires 0x40d4=0 at 3,13",
+      "a/0/5/7 #538+0xd6: op 40 0x40d4 = 1",
+      "a/0/5/7 #547 frame table: 0x40D5=0, script 1",
+      "a/0/5/7 #546+0x16c: op 40 0x40d5 = 1",
+      "zone 277 trigger 1 requires 0x40dc=0 at 23,9",
+      "a/0/5/7 #554+0x1e: op 36 0x323",
+      "a/0/5/7 #554+0x251: op 40 0x40dc = 1",
+      "zone 278 trigger 2 requires 0x40b6=0 at 14,47",
+      "a/0/5/7 #556+0x2fd: op 40 0x40b6 = 1",
+      "a/0/5/7 #556+0x49a: op 36 0x294",
+      "zone 278 trigger 3 requires 0x40b6=1 at 14,42",
+      "a/0/5/7 #556+0x342: op 40 0x40b6 = 2",
+      "a/0/5/7 #556+0x65b: op 36 0x295",
+      "a/0/5/7 #556+0x604/0x618 removes item 617/616. black-07 confirms the position and removed stone.",
+      "a/1/2/5 #278, a/0/5/7 #556, a/0/0/3 #301"
+    ]
+  }
+]

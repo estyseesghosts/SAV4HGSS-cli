@@ -109,6 +109,79 @@ public sealed class SceneTests
     }
 
     [Fact]
+    public void SoulSilverHasScenesAtEveryAvailablePlayedMilestone()
+    {
+        var scenes = Scenes().EnumerateArray().ToList();
+        var ss = scenes.Where(s => s.GetProperty("game").GetString() == "SS").ToList();
+        Assert.NotEmpty(ss);
+
+        foreach (var (gym, name) in new[]
+        {
+            (1, "zephyr"), (2, "hive"), (4, "fog"), (7, "glacier"), (8, "rising"),
+        })
+        {
+            Assert.Contains(ss, s => s.GetProperty("id").GetString() == $"gym-ss-{gym:00}-{name}-after");
+        }
+        Assert.Contains(ss, s => s.GetProperty("id").GetString() == "gym-ss-01-zephyr-before");
+
+        Assert.Contains(ss, s => s.GetProperty("id").GetString() == "gym-ss-16-earth-after");
+        for (var gym = 9; gym <= 16; gym++)
+        {
+            Assert.Contains(ss, s => s.GetProperty("id").GetString()!.StartsWith($"gym-ss-{gym:00}-")
+                && s.GetProperty("id").GetString()!.EndsWith("-before"));
+            Assert.Contains(ss, s => s.GetProperty("id").GetString()!.StartsWith($"gym-ss-{gym:00}-")
+                && s.GetProperty("id").GetString()!.EndsWith("-after"));
+        }
+
+        var e4Before = Assert.Single(ss, s => s.GetProperty("id").GetString() == "e4-ss-before");
+        Assert.Equal("ss-08-badges", e4Before.GetProperty("base_preset").GetString());
+        Assert.Contains("FLAG_GAME_CLEAR", e4Before.GetProperty("expect").GetProperty("flags_off")
+            .EnumerateArray().Select(f => f.GetString()));
+        var e4After = Assert.Single(ss, s => s.GetProperty("id").GetString() == "e4-ss-after");
+        Assert.Equal("ss-champion", e4After.GetProperty("base_preset").GetString());
+        Assert.Contains("FLAG_GAME_CLEAR", e4After.GetProperty("expect").GetProperty("flags_on")
+            .EnumerateArray().Select(f => f.GetString()));
+        Assert.Contains(ss, s => s.GetProperty("id").GetString() == "e4-ss-after");
+        Assert.Contains(ss, s => s.GetProperty("id").GetString() == "event-ss-hall-of-fame");
+        var route28 = Assert.Single(ss, s => s.GetProperty("id").GetString() == "event-ss-mt-silver");
+        Assert.Equal(255, route28.GetProperty("badges").GetProperty("kanto").GetInt32());
+        foreach (var id in new[]
+        {
+            "event-ss-sprout-tower", "event-ss-slowpoke-well", "event-ss-ilex-forest",
+            "event-ss-rival-azalea", "event-ss-ice-path", "event-ss-dragons-den-shrine",
+            "event-ss-dragons-den-test", "event-ss-rival-victory-road",
+        })
+            Assert.Contains(ss, s => s.GetProperty("id").GetString() == id);
+
+        var e4Flags = new[]
+        {
+            Array.Empty<string>(),
+            new[] { "FLAG_DEFEATED_WILL" },
+            new[] { "FLAG_DEFEATED_WILL", "FLAG_DEFEATED_KOGA" },
+            new[] { "FLAG_DEFEATED_WILL", "FLAG_DEFEATED_KOGA", "FLAG_DEFEATED_BRUNO" },
+            new[] { "FLAG_DEFEATED_WILL", "FLAG_DEFEATED_KOGA", "FLAG_DEFEATED_BRUNO", "FLAG_DEFEATED_KAREN" },
+        };
+        var e4Rooms = new[] { "will", "koga", "bruno", "karen", "lance" };
+        for (var room = 0; room < e4Rooms.Length; room++)
+        {
+            var id = $"e4-ss-{e4Rooms[room]}";
+            var scene = Assert.Single(ss, s => s.GetProperty("id").GetString() == id);
+            var actual = scene.GetProperty("expect").GetProperty("flags_on").EnumerateArray()
+                .Select(f => f.GetString()).ToArray();
+            Assert.Equal(e4Flags[room], actual);
+        }
+
+        // SS-only encounter species are paired with SS presets; HG-exclusive outcomes stay HG.
+        Assert.Contains(ss, s => s.GetProperty("id").GetString() == "legendary-groudon");
+        Assert.Contains(ss, s => s.GetProperty("id").GetString() == "legendary-latias");
+        Assert.Contains(ss, s => s.GetProperty("id").GetString() == "legendary-red-ss");
+        Assert.Equal("ss-champion", Assert.Single(ss, s => s.GetProperty("id").GetString() == "legendary-red-ss")
+            .GetProperty("base_preset").GetString());
+        Assert.DoesNotContain(ss, s => s.GetProperty("id").GetString() == "legendary-kyogre");
+        Assert.DoesNotContain(ss, s => s.GetProperty("id").GetString() == "legendary-latios");
+    }
+
+    [Fact]
     public void GymScenesNameTheLeaderObjectAndHideFlag()
     {
         foreach (var scene in Scenes().EnumerateArray())

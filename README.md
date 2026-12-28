@@ -2,9 +2,16 @@
 
 Documentation index: [docs/README.md](docs/README.md). File format: [docs/save-format.md](docs/save-format.md). How story state works: [docs/story-state-model.md](docs/story-state-model.md). Findings and open questions: [docs/findings.md](docs/findings.md), [docs/research-questions.md](docs/research-questions.md), [docs/open-questions.md](docs/open-questions.md).
 
-Headless read/write CLI for raw Pokémon HeartGold/SoulSilver saves (`SAV4HGSS`), built on PKHeX.Core. For Kohjoh regression testing: inspect saves, apply typed story/script/event-flag edits as atomic transactions, and diff saves.
+Stage raw Pokémon saves for regression testing. HeartGold and SoulSilver use the original story, preset, scene and patch commands. Platinum, Black and White use [timeline](docs/timeline.md) for checkpoint selection, recorded transitions, script-based Platinum gym victories and experimental edits. See [HG/SS coverage](docs/hgss-coverage.md) for version-specific gaps.
 
-Scope: HG/SS raw `0x80000` saves only. DPPt (`SAV4DPPt`) and the melonDS MCP server are out of scope. Party/box import/export, script-reference indexing, curated story fixtures, and headless Level D runtime validation through `tools/leveld_run.py` are implemented; the docs under `docs/` carry the field knowledge, issue log, coverage state, and continuation notes.
+```sh
+hgss-save timeline list --game W
+hgss-save timeline build white.sav --badges 15 --out four.sav
+hgss-save timeline build four.sav --next --out five.sav
+hgss-save timeline check five.sav
+```
+
+All titles require raw 512 KiB saves. Checkpoint staging uses a same-title base and preserves its party. Arbitrary edits can produce unreachable states. See the [catalog and limitations](docs/timeline.md#choose-a-state).
 
 ## Build and test
 
@@ -23,14 +30,14 @@ dotnet test HgssSave.slnx
 dotnet publish src/HgssSave.Cli -c Release -r win-x64 -o dist/hgss-save-win-x64
 ```
 
-Produces a self-contained single-file `hgss-save.exe` (no .NET install required; verified by running it from a copy with .NET removed from PATH) plus `hgss-us.symbols.json`, `hgss-us.script-refs.json` and `safe-spawns.json`, which the exe finds beside itself. Copy the whole folder. `dist/` is not committed. Other platforms: change `-r` (for example `linux-x64`); only win-x64 has been built and run.
+Produces a self-contained single-file `hgss-save.exe` (no .NET install required; verified by running it from a copy with .NET removed from PATH) plus `hgss-us.symbols.json`, `hgss-us.script-refs.json` and `safe-spawns.json`, which the exe finds beside itself. Copy the whole folder. `dist/` is not committed. Other platforms: change `-r` (for example `linux-x64`); linux-x64 has also been built and run.
 Pinned dependencies: PKHeX.Core 26.10.18 (Central Package Management), .NET 10 (`global.json`). Compiling against the NuGet package is the API-drift check.
 
 ## Commands
 
 Every command, argument, option, environment variable and exit code is documented in [docs/cli-reference.md](docs/cli-reference.md), and `hgss-save --help` prints the same reference. The list below is a quick overview.
 
-Stdout is always one deterministic JSON document (`schema: hgss-save.report/v1`). Diagnostics go to stderr. Exit codes follow the design doc: 0 success, 2 bad arguments, 3 unsupported save, 4 structural failure, 5 symbol failure, 6 precondition failure, 7 output conflict / I/O error, 8 unsafe operation, 9 internal error. A patch that cannot fully apply never exits 0 and never writes output.
+Timeline results use `hgss-save.timeline/v1`. HGSS reports and errors use `hgss-save.report/v1`. Diagnostics go to stderr. Exit codes follow the design doc: 0 success, 2 bad arguments, 3 unsupported save, 4 structural failure, 5 symbol failure, 6 precondition failure, 7 output conflict / I/O error, 8 unsafe operation, 9 internal error. A patch that cannot fully apply never exits 0 and never writes output.
 
 The symbol registry (`registry/hgss-us.symbols.json`) is found via `--symbols PATH`, `$HGSS_SYMBOLS`, the CLI directory, `./hgss-us.symbols.json`, or `./registry/hgss-us.symbols.json`. Without it, numeric ids still work and names degrade (`"named": false`, map symbols null).
 
@@ -52,6 +59,11 @@ hgss-save preset apply hg-04-fog INPUT.sav --out OUT.sav
 hgss-save story check INPUT.sav [--strict]
 hgss-save story scene list [--kind gym|e4|legendary|event]
 hgss-save story scene apply legendary-ho-oh INPUT.sav --out OUT.sav
+hgss-save timeline scenes
+hgss-save timeline list --game Pt --badges 63
+hgss-save timeline build INPUT.sav --scene pt-rotom-tv --out OUT.sav
+hgss-save timeline check OUT.sav --scene pt-rotom-tv
+hgss-save timeline diff BEFORE.sav AFTER.sav
 hgss-save party export INPUT.sav 0 --out slot0.pk4
 hgss-save party create --species 157 --level 100 --out lead.pk4 [--moves 53,247,89,7]
 hgss-save dex set INPUT.sav 25 --seen true --caught true --out OUT.sav
@@ -83,11 +95,11 @@ hgss-save blank --game HG|SS --out OUT.sav [--kind fresh-structure|erased-flash]
 
 Story progress is not one number. The badge bytes, the flags and variables the gym scripts set, a derived counter (`VAR_MIDGAME_BADGES`), scene variables that gate cutscenes, and NPC visibility flags all have to agree, and `docs/archive/state-log.md` F1 and F8 show which of them move together in played saves.
 
-- `preset apply NAME INPUT --out OUT` overwrites the whole story domain with a played milestone (18 presets: HeartGold from Cherrygrove before the first badge to Kanto, SoulSilver 1 to 8 badges and Kanto), spawning at a Pokemon Center door. Each preset boots headless in melonDS and spawns on the intended tile (`tools/preset_boot_check.py`).
+- `preset apply NAME INPUT --out OUT` overwrites the whole story domain with a story milestone (28 presets: 20 played HeartGold and SoulSilver milestones, plus 8 SoulSilver checkpoints derived forward from them to fill the missing 3, 5 and 6 badge gaps, pre-Rocket and postgame Kanto states), spawning at a Pokemon Center door. Each played preset boots headless in melonDS and spawns on the intended tile (`tools/preset_boot_check.py`).
 - `trainer badges set` changes the badge bytes and applies what the game sets for each newly gained badge (`registry/hgss-us.badge-rules.json`, from the gym scripts, checked against the saves).
 - `story build INPUT --johto M --kanto K --out OUT` builds a save with the requested badges: the played preset with the most badges inside the request is the base, the rest get their gym consequences, and the result is audited.
 - `story triggers --var V --map M` lists the cutscene and scene-machine triggers in the decomp (map, tiles, `VAR == value`, script, what it writes).
-- `story scene list` and `story scene apply ID INPUT --out OUT` name the story points instead of asking for badges: 80 scenes (32 gym before/after pairs, 7 Elite Four/champion, 13 legendary and Red, 28 events, including the rival and executive battles). A scene composes its base preset, its badge set with consequences, its own flag/variable/item writes and its warp, then audits the badge bytes, the saved warp, every expected flag/variable/item and the badge rules; exit 6 if a check fails. Actor visibility comes from the map's own init scripts (`docs/archive/state-log.md` F17), and each scene lists the file:line sources it rests on.
+- `story scene list` and `story scene apply ID INPUT --out OUT` name the story points instead of asking for badges: 186 scenes (78 HeartGold, 108 SoulSilver; 64 gym, 21 Elite Four/champion, 22 legendary and Red, 79 events including rival and executive battles). A scene composes its base preset, its badge set with consequences, its own flag/variable/item writes and its warp, then audits the badge bytes, the saved warp, every expected flag/variable/item and the badge rules; exit 6 if a check fails. Actor visibility comes from the map's own init scripts (`docs/archive/state-log.md` F17), and each scene lists the file:line sources it rests on. Remaining SoulSilver gaps are listed in `docs/hgss-coverage.md`.
 - `story check` reports where a save contradicts those rules. It finds nothing on the 29 played saves in the corpus and on every applied preset.
 
 Not covered: out-of-order badge sets do not model the world prerequisites (HM gates, scene machines such as `VAR_SCENE_ROCKET_TAKEOVER`); use a preset for a coherent state. Details and the open list are in `docs/archive/state-log.md`.

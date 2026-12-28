@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pt-00",
+    "file": "old.sav",
+    "sha256": "7257805efa01d6689f460ca470296ab59eafa4dbf162d68b84ad9844c89beb2d",
+    "source": "Local Sinjoh opening save, upstairs in Twinleaf Town before receiving a starter."
+  },
+  {
+    "id": "pt-starter",
+    "file": "end.sav",
+    "sha256": "af73ac9ae0e4daa14c1098f5818afa5e1ac50c5e602a850c4eb6cf6eebb41ac2",
+    "source": "Sinjoh clean pt-starter run 20261225-045554, saved after starter selection."
+  },
+  {
+    "id": "pt-01",
+    "file": "before snowpoint (1).sav",
+    "sha256": "a3635a83a02bfb41bad5b592fc8d32044487b8ce40a958a08b30c975006fdbee",
+    "source": "Local pre-Snowpoint save. Original author unknown."
+  },
+  {
+    "id": "pt-02",
+    "file": "Pokemon_Platinum_(U).sav",
+    "sha256": "9d7fc64f0f8ac48fa97f2679066791cc4591cefb51d4926eec1b6f605cea73a3",
+    "source": "Pokemon Platinum (U).SAV from Saves DS.zip, DeSmuME footer removed. Original author unknown."
+  }
+]

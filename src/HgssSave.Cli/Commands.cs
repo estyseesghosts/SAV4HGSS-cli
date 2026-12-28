@@ -8,7 +8,7 @@ using HgssSave.PKHeX;
 
 namespace HgssSave.Cli;
 
-internal static class Commands
+internal static partial class Commands
 {
     private static readonly HgssFactory Factory = new();
 

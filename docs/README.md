@@ -1,6 +1,6 @@
 # Documentation index
 
-Project: `hgss-save`, a CLI for reading and generating US Pokémon HeartGold/SoulSilver saves for regression testing the Kohjoh port. The research behind it answers one question: what does a save have to contain for the game to behave as if the player reached a given story point by play.
+Use [timeline](timeline.md) for Platinum and the original Black and White. [HG/SS coverage](hgss-coverage.md) tracks the current HeartGold and SoulSilver scene registry. The historical research below describes the original HGSS engine.
 
 ## Start here
 
@@ -11,7 +11,7 @@ Project: `hgss-save`, a CLI for reading and generating US Pokémon HeartGold/Sou
 | Know what the flags, variables and badges mean and why a single edit is not enough | `story-state-model.md` |
 | Find a specific result (F5, F14, ...) | `findings.md` |
 | See which of the original research questions are answered | `research-questions.md` |
-| Know what is in the corpus, the presets and the 80 scenes | `corpus.md` |
+| Know what is in the corpus, the presets and the 186 HG/SS scenes | `corpus.md` |
 | Know what each generated file and script is | `artifacts-and-tools.md` |
 | Know how a save is proven to work, and the pitfalls | `verification.md` |
 | See what is unfinished or was once claimed wrongly | `open-questions.md` |
@@ -35,7 +35,7 @@ Project: `hgss-save`, a CLI for reading and generating US Pokémon HeartGold/Sou
 | `story-state-model.md` | How progress is stored and consumed: flags that clear, badge dependency layers, triggers, actor visibility, unlock chains, what the corpus can and cannot separate, the walkability problem |
 | `findings.md` | Index of every numbered finding with result, evidence kind and status |
 | `research-questions.md` | The plan's 98 question IDs with the answer or "not investigated" |
-| `corpus.md` | The 29 saves, 18 presets, 80 scenes, 30 fixtures, and coverage gaps |
+| `corpus.md` | The 29 saves, 28 HG/SS presets (20 played, 8 derived), 186 HG/SS scenes, 30 fixtures, and coverage gaps |
 | `artifacts-and-tools.md` | Every file in `registry/`, `research/`, `fixtures/` and every script in `tools/` |
 | `verification.md` | Four verification levels, the headless harness, hard-won lessons |
 | `open-questions.md` | Open work, deliberate refusals, corrections log |

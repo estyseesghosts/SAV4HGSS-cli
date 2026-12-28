@@ -1,0 +1,1700 @@
+[
+  {
+    "id": "pt-twinleaf-rival-runs",
+    "title": "Twinleaf Town rival leaving home",
+    "kind": "story",
+    "base": "pt-00",
+    "map": 411,
+    "x": 108,
+    "y": 867,
+    "direction": 2,
+    "set": [],
+    "clear": [
+      372
+    ],
+    "work": {
+      "112": 1,
+      "230": 1
+    },
+    "sources": [
+      "twinleaf_town/scripts.s:14-24,39-41,394,423-424",
+      "twinleaf_town/events.json coord_events[0],object_events LOCALID_RIVAL"
+    ],
+    "notes": "Forward transition from the pre-starter checkpoint: the rival runs out of his house and VAR_TWINLEAF_TOWN_RIVAL_TRIGGER_STATE=1 plus VAR_TWINLEAF_TOWN_GUITARIST_TRIGGER_STATE=1 arm the guitarist blockade. Dialogue, actor movement and the starter selection are not modeled.",
+    "requireBadges": 0,
+    "requireWork": {
+      "230": 0,
+      "48": 0
+    }
+  },
+  {
+    "id": "pt-route201-rowan-briefcase",
+    "title": "Route 201 briefcase and Professor Rowan introduction",
+    "kind": "story",
+    "base": "pt-00",
+    "map": 342,
+    "x": 110,
+    "y": 857,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      376,
+      377,
+      381
+    ],
+    "work": {
+      "134": 1,
+      "164": 3
+    },
+    "sources": [
+      "route_201/scripts.s:122,208,224,270,278,301,334,340-361,401-407",
+      "route_201/events.json coord_events[0],object_events LOCALID_BRIEFCASE"
+    ],
+    "notes": "Forward transition staging the briefcase cutscene persistent state: Rowan, the counterpart and the briefcase are visible, VAR_FOLLOWER_RIVAL_STATE=1 and VAR_PLAYER_HOUSE_STATE=3 before the first rival battle. Party species, battle outcome and the warp home are not modeled.",
+    "requireBadges": 0,
+    "requireClear": [
+      144
+    ],
+    "requireWork": {
+      "48": 0
+    }
+  },
+  {
+    "id": "pt-sandgem-lab-pokedex",
+    "title": "Sandgem Lab Pokedex and starter handoff",
+    "kind": "story",
+    "base": "pt-00",
+    "map": 422,
+    "x": 7,
+    "y": 5,
+    "direction": 1,
+    "set": [
+      144,
+      2451
+    ],
+    "clear": [
+      409
+    ],
+    "work": {
+      "166": 1
+    },
+    "sources": [
+      "sandgem_town_pokemon_research_lab/scripts.s:231,251,308-313",
+      "sandgem_town_pokemon_research_lab/events.json object_events LOCALID_PROF_ROWAN"
+    ],
+    "notes": "Forward transition from the pre-starter checkpoint applying the persistent effects of receiving the Pokedex and the counterpart's first Pokemon: FLAG_HAS_POKEDEX, FLAG_ALT_MUSIC_ROWANS_LAB, VAR_SANDGEM_TOWN_LAB_STATE=1 and the Sandgem counterpart visible. The starter choice and party are not modeled; the recorded pt-starter checkpoint supplies VAR_PLAYER_STARTER=387.",
+    "requireBadges": 0,
+    "requireClear": [
+      144
+    ],
+    "requireWork": {
+      "166": 0
+    }
+  },
+  {
+    "id": "pt-poketch-received",
+    "title": "Jubilife Poketch Co. President giving the Poketch",
+    "kind": "story",
+    "base": "pt-starter",
+    "map": 3,
+    "x": 174,
+    "y": 771,
+    "direction": 0,
+    "set": [
+      243,
+      385
+    ],
+    "clear": [
+      502
+    ],
+    "work": {
+      "119": 2,
+      "231": 2
+    },
+    "sources": [
+      "jubilife_city/scripts.s:1402-1419,1429-1431,1464-1468",
+      "jubilife_city/events.json object_events LOCALID_POKETCH_CO_PRESIDENT",
+      "jubilife_city/events.json coord_events[4]"
+    ],
+    "notes": "Forward transition from the starter checkpoint applying the Poketch campaign finish: FLAG_RECEIVED_POKETCH, Looker hidden, Poketch Co. President visible in the Poketch Company and VAR_JUBILIFE_CITY_STATE=2. The three coupon items and the Poketch apps themselves are not modeled.",
+    "requireBadges": 0,
+    "requireClear": [
+      243
+    ],
+    "requireWork": {
+      "119": 0,
+      "48": 387
+    }
+  },
+  {
+    "id": "pt-oreburgh-gate-hm06",
+    "title": "Oreburgh Gate hiker giving HM06 Rock Smash",
+    "kind": "story",
+    "base": "pt-gym-1",
+    "map": 258,
+    "x": 7,
+    "y": 22,
+    "direction": 0,
+    "set": [
+      147,
+      2511
+    ],
+    "clear": [],
+    "work": {
+      "147": 2
+    },
+    "sources": [
+      "oreburgh_gate_1f/scripts.s:12,19-20,28-33,43-45",
+      "oreburgh_gate_1f/events.json coord_events[0]"
+    ],
+    "notes": "Forward transition after the Coal Badge: the hiker checks BADGE_ID_COAL and grants ITEM_HM06, setting FLAG_RECEIVED_HM06 and VAR_OREBURGH_GATE_1F_HIKER_STATE=2. HMs live in the regular TM/HM pocket, so the item award is cited but not staged.",
+    "requireBadges": 1,
+    "requireClear": [
+      147
+    ],
+    "requireWork": {
+      "147": 1
+    }
+  },
+  {
+    "id": "pt-pal-pad-looker",
+    "title": "Jubilife Looker giving the Pal Pad after the Galactic battle",
+    "kind": "story",
+    "base": "pt-gym-1",
+    "map": 3,
+    "x": 186,
+    "y": 756,
+    "direction": 2,
+    "set": [],
+    "clear": [
+      385
+    ],
+    "work": {
+      "118": 2
+    },
+    "sources": [
+      "jubilife_city/scripts.s:958-959,1625-1650",
+      "jubilife_city/events.json object_events LOCALID_LOOKER"
+    ],
+    "notes": "Forward transition applying the Pal Pad gift from Looker after the Jubilife Galactic confrontation: VAR_JUBILIFE_LOOKER_PAL_PAD_STATE=2, Looker visible and ITEM_PAL_PAD granted in the Key Items pocket. Friend codes and the Pal Pad menu are not modeled.",
+    "requireBadges": 1,
+    "requireClear": [
+      243
+    ],
+    "requireWork": {
+      "118": 1
+    },
+    "grantItems": [
+      437
+    ]
+  },
+  {
+    "id": "pt-valley-windworks-mars",
+    "title": "Valley Windworks Commander Mars approach",
+    "kind": "story",
+    "base": "pt-gym-1",
+    "map": 201,
+    "x": 20,
+    "y": 7,
+    "direction": 0,
+    "set": [
+      2499
+    ],
+    "clear": [],
+    "work": {
+      "207": 1
+    },
+    "sources": [
+      "valley_windworks_building/scripts.s:17,32-40,60-88",
+      "valley_windworks_building/events.json object_events LOCALID_MARS"
+    ],
+    "notes": "Gate arming after the Coal Badge: FLAG_FIRST_ARRIVAL_VALLEY_WINDWORKS and VAR_VALLEY_WINDWORKS_TEAM_GALACTIC_STATE=1 arm the Mars confrontation before the windworks are restored. The trainer battle, Drifloon daily flag and actor movement are not modeled.",
+    "requireBadges": 1,
+    "requireWork": {
+      "137": 0,
+      "207": 0
+    }
+  },
+  {
+    "id": "pt-eterna-galactic-looker",
+    "title": "Team Galactic Eterna Building Looker reveal",
+    "kind": "story",
+    "base": "pt-gym-1",
+    "map": 72,
+    "x": 14,
+    "y": 15,
+    "direction": 0,
+    "set": [
+      113,
+      450
+    ],
+    "clear": [
+      443
+    ],
+    "work": {
+      "285": 1
+    },
+    "sources": [
+      "team_galactic_eterna_building_1f/scripts.s:37-51",
+      "team_galactic_eterna_building_1f/events.json object_events LOCALID_LOOKER"
+    ],
+    "notes": "Forward transition after the Coal Badge: the Galactic grunt in disguise reveals himself as Looker (FLAG_HIDE_TEAM_GALACTIC_ETERNA_BUILDING_1F_LOOKER clear, FLAG_DUMMY_0x0071 set, VAR_TEAM_GALACTIC_ETERNA_BUILDING_1F_STATE=1). The Galactic building interiors and battles are not modeled.",
+    "requireBadges": 1,
+    "requireSet": [
+      443
+    ],
+    "requireWork": {
+      "285": 0
+    }
+  },
+  {
+    "id": "pt-gym-1-approach",
+    "title": "First-time Roark gym battle approach",
+    "kind": "gym",
+    "base": "pt-starter",
+    "map": 47,
+    "x": 5,
+    "y": 3,
+    "direction": 0,
+    "set": [
+      2511
+    ],
+    "clear": [],
+    "work": {
+      "121": 1,
+      "147": 2
+    },
+    "sources": [
+      "oreburgh_city_gym/scripts.s:10-18,28",
+      "oreburgh_gate_1f/scripts.s:28-45",
+      "oreburgh_city_gym/events.json object_events LOCALID_ROARK",
+      "registry/platinum-us.badge-rules.json badge 0"
+    ],
+    "notes": "First-time Coal Badge approach after entering Oreburgh through the gate. The badge branch at oreburgh_city_gym/scripts.s:14 is open because BADGE_ID_COAL is absent, and the trainer battle and victory effects are not modeled.",
+    "requireBadges": 0,
+    "requireClear": [
+      117
+    ]
+  },
+  {
+    "id": "pt-gym-2-approach",
+    "title": "First-time Gardenia gym battle approach",
+    "kind": "gym",
+    "base": "pt-gym-1",
+    "map": 67,
+    "x": 11,
+    "y": 3,
+    "direction": 0,
+    "set": [
+      227,
+      2490
+    ],
+    "clear": [],
+    "work": {
+      "177": 2
+    },
+    "sources": [
+      "eterna_city_gym/scripts.s:60-76",
+      "eterna_forest/scripts.s:206-213",
+      "eterna_city_gym/events.json object_events LOCALID_GARDENIA",
+      "registry/platinum-us.badge-rules.json badge 1"
+    ],
+    "notes": "First-time Forest Badge approach after traveling through Eterna Forest with Cheryl. The gym's feature initialization and the Gardenia battle are not modeled.",
+    "requireBadges": 1,
+    "requireClear": [
+      116
+    ]
+  },
+  {
+    "id": "pt-gym-3-approach",
+    "title": "First-time Maylene gym battle approach",
+    "kind": "gym",
+    "base": "pt-gym-2",
+    "map": 133,
+    "x": 12,
+    "y": 4,
+    "direction": 0,
+    "set": [
+      2493
+    ],
+    "clear": [],
+    "work": {
+      "125": 1,
+      "287": 2
+    },
+    "sources": [
+      "veilstone_city_gym/scripts.s:18-34",
+      "veilstone_city/scripts.s:1078-1082",
+      "veilstone_city_gym/events.json object_events LOCALID_MAYLENE",
+      "registry/platinum-us.badge-rules.json badge 2"
+    ],
+    "notes": "First-time Cobble Badge approach with the Galactic warehouse guards already fought. The warehouse key is a regular item and is not modeled; the Maylene battle is not represented.",
+    "requireBadges": 3,
+    "requireClear": [
+      157
+    ]
+  },
+  {
+    "id": "pt-gym-4-approach",
+    "title": "First-time Wake gym battle approach",
+    "kind": "gym",
+    "base": "pt-gym-3",
+    "map": 122,
+    "x": 13,
+    "y": 4,
+    "direction": 0,
+    "set": [
+      2492
+    ],
+    "clear": [],
+    "work": {
+      "124": 2
+    },
+    "sources": [
+      "pastoria_city_gym/scripts.s:52-58",
+      "pastoria_city/events.json object_events LOCALID_WAKE",
+      "registry/platinum-us.badge-rules.json badge 3"
+    ],
+    "notes": "First-time Fen Badge approach after the Pastoria Galactic incident. The Great Marsh Safari and water puzzles are not modeled.",
+    "requireBadges": 7,
+    "requireClear": [
+      156
+    ]
+  },
+  {
+    "id": "pt-gym-5-approach",
+    "title": "First-time Fantina gym battle approach",
+    "kind": "gym",
+    "base": "pt-gym-4",
+    "map": 91,
+    "x": 4,
+    "y": 10,
+    "direction": 0,
+    "set": [
+      2491
+    ],
+    "clear": [
+      519
+    ],
+    "work": {
+      "123": 0
+    },
+    "sources": [
+      "hearthome_city_gym_leader_room/scripts.s:65-71",
+      "route_209_gate_to_hearthome_city/scripts.s",
+      "hearthome_city_gym_leader_room/events.json object_events LOCALID_FANTINA",
+      "registry/platinum-us.badge-rules.json badge 4"
+    ],
+    "notes": "First-time Relic Badge approach with the Route 209 rival gate open. The Hearthome Gym elevator puzzle and the Fantina battle are not modeled.",
+    "requireBadges": 15,
+    "requireClear": [
+      125
+    ]
+  },
+  {
+    "id": "pt-gym-6-approach",
+    "title": "First-time Byron gym battle approach",
+    "kind": "gym",
+    "base": "pt-gym-5",
+    "map": 35,
+    "x": 16,
+    "y": 3,
+    "direction": 0,
+    "set": [
+      2488
+    ],
+    "clear": [],
+    "work": {
+      "120": 1
+    },
+    "sources": [
+      "canalave_city_gym/scripts.s:25-31",
+      "canalave_city/scripts.s:229-230",
+      "canalave_city_gym/events.json object_events LOCALID_BYRON",
+      "registry/platinum-us.badge-rules.json badge 5"
+    ],
+    "notes": "First-time Mine Badge approach before the Canalave Library events. The gym's switch puzzle and the Byron battle are not modeled.",
+    "requireBadges": 31,
+    "requireClear": [
+      146
+    ]
+  },
+  {
+    "id": "pt-gym-7-approach",
+    "title": "First-time Candice gym battle approach",
+    "kind": "gym",
+    "base": "pt-gym-6",
+    "map": 167,
+    "x": 11,
+    "y": 3,
+    "direction": 0,
+    "set": [
+      2495
+    ],
+    "clear": [],
+    "work": {
+      "127": 0
+    },
+    "sources": [
+      "snowpoint_city_gym/scripts.s:29-35",
+      "route_217/scripts.s:24-47",
+      "snowpoint_city_gym/events.json object_events LOCALID_CANDICE",
+      "registry/platinum-us.badge-rules.json badge 6"
+    ],
+    "notes": "First-time Icicle Badge approach, after the Route 217 Maylene cutscene and before the Lake Acuity confrontation. The ice puzzle and battle are not modeled.",
+    "requireBadges": 63,
+    "requireClear": [
+      158
+    ]
+  },
+  {
+    "id": "pt-gym-8-approach",
+    "title": "First-time Volkner gym battle approach",
+    "kind": "gym",
+    "base": "pt-gym-7",
+    "map": 156,
+    "x": 11,
+    "y": 3,
+    "direction": 0,
+    "set": [
+      354,
+      2494
+    ],
+    "clear": [],
+    "work": {
+      "126": 1
+    },
+    "sources": [
+      "sunyshore_city_gym_room_3/scripts.s:35-41",
+      "sunyshore_city/scripts.s:627",
+      "sunyshore_city_gym_room_3/events.json object_events LOCALID_VOLKNER",
+      "registry/platinum-us.badge-rules.json badge 7"
+    ],
+    "notes": "First-time Beacon Badge approach after Volkner returns to the gym. The gym's puzzle, the HM07 gift and the battle are not modeled.",
+    "requireBadges": 127,
+    "requireClear": [
+      182
+    ]
+  },
+  {
+    "id": "pt-jubilife-after-grunts",
+    "title": "Jubilife Galactic grunts defeated and Fashion Case gift",
+    "kind": "story",
+    "base": "pt-gym-1",
+    "map": 3,
+    "x": 173,
+    "y": 753,
+    "direction": 0,
+    "set": [
+      242,
+      412
+    ],
+    "clear": [
+      395,
+      408
+    ],
+    "work": {
+      "118": 2,
+      "119": 4,
+      "121": 3
+    },
+    "sources": [
+      "jubilife_city/scripts.s:888,954-986",
+      "jubilife_city/events.json object_events LOCALID_COLLECTOR"
+    ],
+    "notes": "Forward transition from the Coal Badge: applies the Jubilife Galactic battle aftermath (grunts hidden, Rowan and the counterpart leave, VAR_JUBILIFE_CITY_STATE=4, VAR_OREBURGH_CITY_STATE=3), then the collector's ITEM_FASHION_CASE gift. The double battle and accessory selection are not modeled.",
+    "requireBadges": 1,
+    "requireClear": [
+      412
+    ],
+    "requireWork": {
+      "119": 3
+    },
+    "grantItems": [
+      435
+    ]
+  },
+  {
+    "id": "pt-eterna-forest-cheryl-exit",
+    "title": "Eterna Forest Cheryl partnership complete",
+    "kind": "story",
+    "base": "pt-gym-2",
+    "map": 203,
+    "x": 28,
+    "y": 83,
+    "direction": 2,
+    "set": [
+      227
+    ],
+    "clear": [],
+    "work": {
+      "177": 2
+    },
+    "sources": [
+      "eterna_forest/scripts.s:206-213",
+      "eterna_forest/events.json object_events LOCALID_CHERYL"
+    ],
+    "notes": "Forward transition completing the Cheryl escort through Eterna Forest: FLAG_TRAVELED_WITH_CHERYL and VAR_ETERNA_FOREST_FOLLOWER_CHERYL_STATE=2 after the double battle. The follower system and healing are not modeled.",
+    "requireBadges": 3,
+    "requireClear": [
+      227
+    ],
+    "requireWork": {
+      "177": 0
+    }
+  },
+  {
+    "id": "pt-veilstone-warehouse-storage-key",
+    "title": "Veilstone Galactic warehouse Storage Key grunt",
+    "kind": "story",
+    "base": "pt-gym-3",
+    "map": 132,
+    "x": 692,
+    "y": 603,
+    "direction": 0,
+    "set": [
+      155,
+      341
+    ],
+    "clear": [
+      650
+    ],
+    "work": {
+      "287": 3
+    },
+    "sources": [
+      "veilstone_city/scripts.s:1078-1082,1139-1146",
+      "veilstone_city/events.json object_events"
+    ],
+    "notes": "Forward transition from the Cobble Badge: the warehouse grunt drops ITEM_STORAGE_KEY (FLAG_VEILSTONE_CITY_GRUNT_DROPPED_STORAGE_KEY) and Looker agrees to enter the hideout, setting warehouse state 3. ITEM_STORAGE_KEY is a regular item and is not modeled.",
+    "requireBadges": 7,
+    "requireClear": [
+      155,
+      341
+    ],
+    "requireWork": {
+      "287": 0
+    }
+  },
+  {
+    "id": "pt-lake-valor-saturn",
+    "title": "Lake Valor Commander Saturn after draining the lake",
+    "kind": "story",
+    "base": "pt-gym-4",
+    "map": 316,
+    "x": 14,
+    "y": 19,
+    "direction": 0,
+    "set": [
+      318,
+      2436
+    ],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "valor_cavern/scripts.s:14-15,82-89",
+      "valor_cavern/events.json object_events LOCALID_SATURN"
+    ],
+    "notes": "Forward transition after the Fen Badge: Saturn is defeated in Valor Cavern (FLAG_DEFEATED_COMMANDER_SATURN_VALOR_CAVERN, FLAG_ALT_MUSIC_LAKE_VALOR). The drained-lake warp persists until FLAG_GALACTIC_LEFT_LAKE_VALOR is set at the Distortion World exit [sendoff_spring/scripts.s:46]. The Azelf encounter and battle are not modeled.",
+    "requireBadges": 15,
+    "requireClear": [
+      318
+    ]
+  },
+  {
+    "id": "pt-lake-verity-mars",
+    "title": "Lake Verity Commander Mars and Lake Acuity lead",
+    "kind": "story",
+    "base": "pt-gym-5",
+    "map": 312,
+    "x": 55,
+    "y": 38,
+    "direction": 0,
+    "set": [
+      186,
+      666,
+      2446
+    ],
+    "clear": [
+      442
+    ],
+    "work": {
+      "151": 1,
+      "211": 1
+    },
+    "sources": [
+      "lake_verity/scripts.s:179,200-225",
+      "lake_verity/events.json object_events LOCALID_MARS"
+    ],
+    "notes": "Forward transition after the Relic Badge: Mars is defeated at Lake Verity, setting FLAG_ALT_MUSIC_LAKE_VERITY and FLAG_TEAM_GALACTIC_LEFT_LAKE_VERITY, revealing Jupiter at Lake Acuity and arming VAR_LAKE_ACUITY_STATE=1. The Mesprit roaming trigger and battle are not modeled.",
+    "requireBadges": 31,
+    "requireClear": [
+      186
+    ],
+    "requireWork": {
+      "211": 0
+    }
+  },
+  {
+    "id": "pt-canalave-library-rowan",
+    "title": "Canalave Library Professor Rowan after Byron",
+    "kind": "story",
+    "base": "pt-gym-6",
+    "map": 33,
+    "x": 38,
+    "y": 720,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      435
+    ],
+    "work": {
+      "120": 5,
+      "178": 2
+    },
+    "sources": [
+      "canalave_city/scripts.s:296-299",
+      "canalave_city/events.json object_events LOCALID_PROF_ROWAN"
+    ],
+    "notes": "Forward transition from the Mine Badge: Canalave City state 5 sends the counterpart, Rowan and the rival to Lake Verity, Acuity and Valor. The crossing to Lake Verity and the accompanying dialogue are not modeled.",
+    "requireBadges": 63,
+    "requireSet": [
+      435
+    ],
+    "requireWork": {
+      "120": 2
+    }
+  },
+  {
+    "id": "pt-sunyshore-flint",
+    "title": "Sunyshore City Flint rematch after the Icicle Badge",
+    "kind": "story",
+    "base": "pt-gym-7",
+    "map": 150,
+    "x": 845,
+    "y": 748,
+    "direction": 0,
+    "set": [
+      2494
+    ],
+    "clear": [
+      569
+    ],
+    "work": {
+      "126": 1
+    },
+    "sources": [
+      "sunyshore_city/scripts.s:480-486,575-645",
+      "sunyshore_city/events.json object_events LOCALID_FLINT"
+    ],
+    "notes": "Forward transition after the Icicle Badge: Flint appears at the Sunyshore gate (VAR_SUNYSHORE_CITY_STATE=1, FLINT visible), and defeating him clears the path to Volkner's gym. The trainer battle and HM07 Rock Climb award are not modeled.",
+    "requireBadges": 127,
+    "requireClear": [
+      569
+    ],
+    "requireWork": {
+      "126": 0
+    }
+  },
+  {
+    "id": "pt-victory-road-first-arrival",
+    "title": "Victory Road entrance after the Beacon Badge",
+    "kind": "story",
+    "base": "pt-gym-8",
+    "map": 244,
+    "x": 15,
+    "y": 78,
+    "direction": 0,
+    "set": [
+      2506
+    ],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "victory_road_1f/scripts.s:10-14",
+      "victory_road_1f/events.json warp_events WARP_POKEMON_LEAGUE_1"
+    ],
+    "notes": "Forward transition from the eight-badge base: Victory Road first arrival sets FLAG_FIRST_ARRIVAL_VICTORY_ROAD, with the collector still visible because FLAG_GAME_COMPLETED is unset at victory_road_1f/scripts.s:11. The cave navigation is not modeled.",
+    "requireBadges": 255,
+    "requireClear": [
+      2404,
+      2506
+    ]
+  },
+  {
+    "id": "pt-celestic-cave-painting",
+    "title": "Celestic Town cave painting and Cynthia",
+    "kind": "story",
+    "base": "pt-gym-5",
+    "map": 449,
+    "x": 9,
+    "y": 10,
+    "direction": 0,
+    "set": [
+      167,
+      428
+    ],
+    "clear": [
+      553
+    ],
+    "work": {
+      "116": 1
+    },
+    "sources": [
+      "celestic_town_cave/scripts.s:14-32,442-447",
+      "celestic_town_cave/events.json object_events LOCALID_CYNTHIA"
+    ],
+    "notes": "Gate arming on the six-badge base before Team Galactic's arrest: examining the painting sets FLAG_EXAMINED_CELESTIC_TOWN_CAVE_PAINTING and reveals the elder.Talking to Cynthia afterward is a separate postgame beat (pt-celestic-cave-cynthia-postgame). The Cyrus conversation is not modeled.",
+    "requireBadges": 31,
+    "requireClear": [
+      167,
+      214
+    ],
+    "requireWork": {
+      "116": 0
+    }
+  },
+  {
+    "id": "pt-celestic-cave-cyrus",
+    "title": "Celestic Town cave Cyrus first encounter",
+    "kind": "story",
+    "base": "pt-01",
+    "map": 449,
+    "x": 9,
+    "y": 3,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      428,
+      667
+    ],
+    "work": {
+      "116": 1
+    },
+    "sources": [
+      "celestic_town_cave/scripts.s:19,49-61",
+      "celestic_town_cave/events.json object_events LOCALID_CYRUS"
+    ],
+    "notes": "Gate arming after examining the cave painting: Cyrus becomes visible in the Celestic Town cave for the first conversation. The dialogue menu and battle are not modeled.",
+    "requireBadges": 63,
+    "requireSet": [
+      167
+    ],
+    "requireClear": [
+      214
+    ]
+  },
+  {
+    "id": "pt-valor-cavern-saturn",
+    "title": "Valor Cavern Saturn confrontation approach",
+    "kind": "story",
+    "base": "pt-gym-4",
+    "map": 316,
+    "x": 14,
+    "y": 19,
+    "direction": 0,
+    "set": [
+      2529
+    ],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "valor_cavern/scripts.s:14-15,70-89",
+      "valor_cavern/events.json object_events LOCALID_SATURN"
+    ],
+    "notes": "Gate arming after the Fen Badge: FLAG_GALACTIC_LEFT_LAKE_VALOR is clear so ValorCavern_OnTransition keeps the normal-lake warp, while Saturn's object is visible for the confrontation. The battle, FLAG_DEFEATED_COMMANDER_SATURN_VALOR_CAVERN and Azelf are not modeled.",
+    "requireBadges": 15,
+    "requireClear": [
+      318,
+      350,
+      444
+    ]
+  },
+  {
+    "id": "pt-veilstone-warehouse-looker-key",
+    "title": "Veilstone warehouse Looker with the Storage Key",
+    "kind": "story",
+    "base": "pt-candice",
+    "map": 143,
+    "x": 8,
+    "y": 8,
+    "direction": 0,
+    "set": [
+      155,
+      341
+    ],
+    "clear": [
+      650
+    ],
+    "work": {
+      "287": 3
+    },
+    "sources": [
+      "veilstone_city/scripts.s:1078-1082,1139-1146",
+      "veilstone_city_galactic_warehouse/scripts.s:138-172",
+      "veilstone_city_galactic_warehouse/events.json coord_events[0]"
+    ],
+    "notes": "Forward transition from the derived pt-candice base: the grunt drops ITEM_STORAGE_KEY (regular item, unmodeled), Looker reappears and agrees to open the Galactic HQ door, setting warehouse state 3. ITEM_STORAGE_KEY is not staged in the Key Items pocket.",
+    "requireBadges": 127,
+    "requireWork": {
+      "211": 1,
+      "287": 2
+    }
+  },
+  {
+    "id": "pt-galactic-hq-b2f-galactic-key",
+    "title": "Galactic HQ B2F Galactic Key pickup",
+    "kind": "story",
+    "base": "pt-candice",
+    "map": 310,
+    "x": 20,
+    "y": 5,
+    "direction": 0,
+    "set": [
+      270,
+      650,
+      1251
+    ],
+    "clear": [
+      567
+    ],
+    "work": {
+      "287": 4
+    },
+    "sources": [
+      "res/field/scripts/visible_items.s:1757-1761",
+      "galactic_hq_b2f/events.json object_events LOCALID_ITEM_GALACTIC_KEY",
+      "veilstone_city_galactic_warehouse/scripts.s:154-170"
+    ],
+    "notes": "Forward transition from the derived pt-candice base: Looker opens the Galactic HQ door with ITEM_STORAGE_KEY, the Team Galactic objects disappear from the HQ, and the B2F visible item grants ITEM_GALACTIC_KEY in the Key Items pocket. The HQ exploration and regular-item Storage Key are not modeled.",
+    "requireBadges": 127,
+    "requireClear": [
+      270,
+      1251
+    ],
+    "requireWork": {
+      "287": 2
+    },
+    "grantItems": [
+      440
+    ]
+  },
+  {
+    "id": "pt-uxie-acuity-cavern",
+    "title": "Acuity Cavern Uxie after Sandgem Lab reveal",
+    "kind": "legendary",
+    "base": "pt-sandgem-guardians",
+    "map": 319,
+    "x": 14,
+    "y": 10,
+    "direction": 0,
+    "set": [
+      2531
+    ],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "sandgem_town_pokemon_research_lab/scripts.s:105-117",
+      "acuity_cavern/scripts.s:12-39",
+      "acuity_cavern/events.json object_events LOCALID_UXIE"
+    ],
+    "notes": "Post-Distortion-World gate: Sandgem Lab clears FLAG_HIDE_ACUITY_CAVERN_UXIE and Uxie's hide flag stays clear on pt-sandgem-guardians, so the OnLoad and object checks leave the legendary encounter available. The battle, catch and capture flag are not modeled.",
+    "requireBadges": 255,
+    "requireClear": [
+      295,
+      481
+    ],
+    "requireWork": {
+      "166": 3,
+      "274": 1
+    }
+  },
+  {
+    "id": "pt-azelf-valor-cavern",
+    "title": "Valor Cavern Azelf after Sandgem Lab reveal",
+    "kind": "legendary",
+    "base": "pt-sandgem-guardians",
+    "map": 316,
+    "x": 16,
+    "y": 14,
+    "direction": 0,
+    "set": [
+      2529
+    ],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "sandgem_town_pokemon_research_lab/scripts.s:105-117",
+      "valor_cavern/scripts.s:27-53",
+      "valor_cavern/events.json object_events LOCALID_AZELF"
+    ],
+    "notes": "Post-Distortion-World gate: Sandgem Lab clears FLAG_HIDE_VALOR_CAVERN_AZELF and keeps FLAG_GALACTIC_LEFT_LAKE_VALOR set on pt-sandgem-guardians, so the drained-lake warp and Azelf's object are armed. The battle and capture are not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      350
+    ],
+    "requireClear": [
+      294,
+      480
+    ],
+    "requireWork": {
+      "166": 3
+    }
+  },
+  {
+    "id": "pt-mesprit-verity-cavern",
+    "title": "Verity Cavern Mesprit roaming trigger",
+    "kind": "legendary",
+    "base": "pt-sandgem-guardians",
+    "map": 313,
+    "x": 12,
+    "y": 13,
+    "direction": 0,
+    "set": [
+      479
+    ],
+    "clear": [],
+    "work": {
+      "89": 1
+    },
+    "sources": [
+      "sandgem_town_pokemon_research_lab/scripts.s:105-117",
+      "verity_cavern/scripts.s:10-47,105-108",
+      "verity_cavern/events.json object_events LOCALID_MESPRIT"
+    ],
+    "notes": "Forward transition from the Sandgem Lab reveal: talking to Mesprit sets FLAG_HIDE_VERITY_CAVERN_MESPRIT after ActivateRoamingPokemon and VAR_ROAMING_MESPRIT_STATE=1 (ROAMER_STATE_ROAMING). Rowan's entrance and the roaming encounter system are not modeled.",
+    "requireBadges": 255,
+    "requireClear": [
+      479
+    ],
+    "requireWork": {
+      "166": 3,
+      "89": 0
+    }
+  },
+  {
+    "id": "pt-giratina-turnback-cave",
+    "title": "Turnback Cave Giratina after Hall of Fame",
+    "kind": "legendary",
+    "base": "pt-postgame-national-dex",
+    "map": 270,
+    "x": 11,
+    "y": 14,
+    "direction": 0,
+    "set": [],
+    "clear": [],
+    "work": {
+      "268": 3
+    },
+    "sources": [
+      "pokemon_league_hall_of_fame/scripts.s:132,180-182",
+      "turnback_cave_giratina_room/scripts.s:17-46,66",
+      "turnback_cave_giratina_room/events.json object_events LOCALID_GIRATINA"
+    ],
+    "notes": "Postgame gate: Hall of Fame clears FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA when Giratina has not been caught, so the Turnback Cave encounter is armed. VAR_TURNBACK_CAVE_ROOMS_VISITED=3 governs the Reaper Cloth reward at line 66; the cave puzzles, battle and capture are not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      289,
+      592
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-regigigas-snowpoint-temple",
+    "title": "Snowpoint Temple B5F Regigigas awakening",
+    "kind": "legendary",
+    "base": "pt-02",
+    "map": 283,
+    "x": 11,
+    "y": 12,
+    "direction": 0,
+    "set": [
+      282
+    ],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "snowpoint_city/scripts.s:28-49,65-116",
+      "snowpoint_temple_b5f/scripts.s:20-35",
+      "snowpoint_temple_b5f/events.json object_events LOCALID_REGIGIGAS"
+    ],
+    "notes": "Postgame gate: after National Dex and game completion the guard opens the temple, and FLAG_AWAKENED_REGIGIGAS lets SnowpointTempleB5F_Regigigas skip the party check. CheckHasAllLegendaryTitansInParty (Regirock, Regice, Registeel in party) is not representable in flags/work/key items, so this scene stages the awakened gate and notes that party requirement.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      282,
+      283,
+      579
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-darkrai-newmoon-island",
+    "title": "Newmoon Island Forest Darkrai encounter approach",
+    "kind": "legendary",
+    "base": "pt-02",
+    "map": 321,
+    "x": 16,
+    "y": 13,
+    "direction": 0,
+    "set": [
+      577
+    ],
+    "clear": [],
+    "work": {
+      "248": 2
+    },
+    "sources": [
+      "newmoon_island_forest/scripts.s:12-25,37-58",
+      "newmoon_island_forest/events.json object_events LOCALID_DARKRAI"
+    ],
+    "notes": "Postgame gate: the National Dex, ITEM_MEMBER_CARD and the story Lunar Wing sequence gate Darkrai's appearance. The required distribution event DISTRIBUTION_EVENT_DARKRAI and the clock are not representable; this scene requires ITEM_MEMBER_CARD and stages VAR_DARKRAI_EVENT_STATE=2 plus the post-battle guide hide flag from line 52. ITEM_LUNAR_WING is a regular item in this script and is not staged.",
+    "requireBadges": 255,
+    "requireSet": [
+      293,
+      2404
+    ],
+    "requireClear": [
+      344,
+      577
+    ],
+    "requireNationalDex": true,
+    "requireItems": [
+      454
+    ]
+  },
+  {
+    "id": "pt-fight-area-palmer",
+    "title": "Fight Area Frontier Brain Palmer arrival",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 188,
+    "x": 655,
+    "y": 423,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      483
+    ],
+    "work": {},
+    "sources": [
+      "fight_area/scripts.s:132-133,170-187",
+      "fight_area/events.json object_events LOCALID_PALMER"
+    ],
+    "notes": "Postgame gate: with the National Dex enabled and the Fight Area blockade already lifted on pt-02, the rival battle aftermath clears FLAG_HIDE_FIGHT_AREA_PALMER so Palmer appears at the Battle Frontier gate. The Battle Tower challenges are not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      483,
+      660,
+      2404
+    ],
+    "requireWork": {
+      "129": 2
+    },
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-battle-frontier-gate",
+    "title": "Battle Frontier gate first arrival",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 560,
+    "x": 5,
+    "y": 17,
+    "direction": 0,
+    "set": [
+      656,
+      657,
+      2533
+    ],
+    "clear": [],
+    "work": {
+      "275": 1
+    },
+    "sources": [
+      "battle_frontier_gate_to_fight_area/scripts.s:21-28",
+      "battle_frontier_gate_to_fight_area/events.json"
+    ],
+    "notes": "Postgame gate: first arrival sets FLAG_FIRST_ARRIVAL_BATTLE_PARK, VAR_BATTLE_FRONTIER_GATE_TO_FIGHT_AREA_STATE=1 and hides the Jubilife TV ranking room workers. The seven Battle Frontier facilities and Battle Points are not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      2533
+    ],
+    "requireWork": {
+      "275": 0
+    },
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-pal-park-lobby",
+    "title": "Pal Park receptionist after National Dex",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 393,
+    "x": 7,
+    "y": 11,
+    "direction": 0,
+    "set": [
+      211
+    ],
+    "clear": [
+      2453
+    ],
+    "work": {
+      "243": 1
+    },
+    "sources": [
+      "pal_park_lobby/scripts.s:25-27,51-66",
+      "pal_park_lobby/events.json object_events"
+    ],
+    "notes": "Postgame gate: National Dex and game completion open Pal Park. Talking to the receptionist sets FLAG_TALKED_TO_PAL_PARK_LOBBY_RECEPTIONIST; the six-species catching show and transfer from GBA cartridges are not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      211
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-celestic-cave-cynthia-postgame",
+    "title": "Celestic Town cave Cynthia after Stark Mountain",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 449,
+    "x": 9,
+    "y": 10,
+    "direction": 0,
+    "set": [
+      292
+    ],
+    "clear": [
+      422
+    ],
+    "work": {},
+    "sources": [
+      "celestic_town_cave/scripts.s:14,442-447",
+      "pokemon_league_hall_of_fame/scripts.s:142",
+      "celestic_town_cave/events.json object_events LOCALID_CYNTHIA"
+    ],
+    "notes": "Postgame gate from Hall of Fame line 142 and the cave painting branch: with FLAG_ARRESTED_CHARON_STARK_MOUNTAIN set, Cynthia appears in the cave and FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA is set. The postgame dialogue is not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      214,
+      2404
+    ],
+    "requireClear": [
+      292
+    ]
+  },
+  {
+    "id": "pt-canalave-library-lucian-postgame",
+    "title": "Canalave Library Lucian after Hall of Fame",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 38,
+    "x": 16,
+    "y": 5,
+    "direction": 0,
+    "set": [],
+    "clear": [],
+    "work": {
+      "178": 2
+    },
+    "sources": [
+      "pokemon_league_hall_of_fame/scripts.s:141",
+      "canalave_library_1f/scripts.s:95-125",
+      "canalave_library_1f/events.json object_events LOCALID_LUCIAN"
+    ],
+    "notes": "Postgame gate: Hall of Fame clears FLAG_HIDE_CANALAVE_LIBRARY_1F_LUCIAN so Lucian appears in Canalave Library for the postgame battle. The dialogue and rematch are not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      390
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-veilstone-store-rowan",
+    "title": "Veilstone Store B1F Professor Rowan after Hall of Fame",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 566,
+    "x": 15,
+    "y": 4,
+    "direction": 0,
+    "set": [
+      185,
+      389
+    ],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "pokemon_league_hall_of_fame/scripts.s:140,206-208",
+      "veilstone_store_b1f/scripts.s:53-55",
+      "veilstone_store_b1f/events.json object_events LOCALID_PROF_ROWAN"
+    ],
+    "notes": "Postgame gate: Hall of Fame clears FLAG_HIDE_VEILSTONE_STORE_B1F_PROF_ROWAN so Rowan appears in the Veilstone Store basement; speaking to him sets FLAG_TALKED_TO_VEILSTONE_STORE_B1F_PROF_ROWAN and hides him. The dialogue is not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      185,
+      389
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-battle-frontier-reporter",
+    "title": "Battle Frontier reporter after National Dex",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 559,
+    "x": 25,
+    "y": 36,
+    "direction": 0,
+    "set": [
+      715
+    ],
+    "clear": [
+      707
+    ],
+    "work": {},
+    "sources": [
+      "battle_frontier/scripts.s:47-58",
+      "battle_frontier/events.json object_events LOCALID_REPORTER"
+    ],
+    "notes": "Postgame gate: with the National Dex enabled and postgame flag set, BattleFrontier_OnTransition clears FLAG_HIDE_BATTLE_FRONTIER_REPORTER and hides FLAG_HIDE_BATTLE_HALL_MAJOR_NPC. The reporter's random position and Battle Point rewards are not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      707
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-victory-road-collector-postgame",
+    "title": "Victory Road collector dialogue after National Dex",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 244,
+    "x": 45,
+    "y": 33,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      638
+    ],
+    "work": {},
+    "sources": [
+      "victory_road_1f/scripts.s:9-16,18-36",
+      "victory_road_1f/events.json object_events LOCALID_COLLECTOR"
+    ],
+    "notes": "Postgame gate: VictoryRoad_OnTransition checks both FLAG_GAME_COMPLETED and GetNationalDexEnabled before setting FLAG_HIDE_VICTORY_ROAD_1F_COLLECTOR; the recorded pt-02 base already has that hide flag, so the scene arms the collector's postgame dialogue branch at line 22 by revealing him. The dialogue itself is not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      638,
+      2404
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-valley-windworks-after-mars",
+    "title": "Valley Windworks restored after Commander Mars",
+    "kind": "story",
+    "base": "pt-gym-1",
+    "map": 201,
+    "x": 21,
+    "y": 3,
+    "direction": 1,
+    "set": [
+      418,
+      504,
+      2728
+    ],
+    "clear": [
+      383,
+      505
+    ],
+    "work": {
+      "137": 2,
+      "207": 2,
+      "286": 1
+    },
+    "sources": [
+      "valley_windworks_building/scripts.s:104-112,135-138,184-187",
+      "valley_windworks_building/events.json object_events LOCALID_SCIENTIST_PAPA"
+    ],
+    "notes": "Forward transition after the Mars battle: Galactic grunts hide, the Route 205 South Youngster reappears, VAR_VALLEY_WINDWORKS_STATE=2 and Looker's follow-up state is armed. The Drifloon daily encounter and the battle are not modeled.",
+    "requireBadges": 1,
+    "requireWork": {
+      "137": 0
+    }
+  },
+  {
+    "id": "pt-route209-gate-rival",
+    "title": "Route 209 Hearthome gate rival battle aftermath",
+    "kind": "story",
+    "base": "pt-gym-4",
+    "map": 110,
+    "x": 8,
+    "y": 7,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      519
+    ],
+    "work": {
+      "123": 2
+    },
+    "sources": [
+      "route_209_gate_to_hearthome_city/scripts.s:16-36,52-66",
+      "route_209_gate_to_hearthome_city/events.json object_events LOCALID_RIVAL"
+    ],
+    "notes": "Gate arming at the Hearthome gate: clearing the rival's hide flag brings him in for the scripted battle, after which VAR_ROUTE_209_GATE_TO_HEARTHOME_CITY_STATE=2 at line 66. The battle, party-dependent team and actor movement are not modeled.",
+    "requireBadges": 15,
+    "requireSet": [
+      519
+    ],
+    "requireWork": {
+      "123": 0
+    }
+  },
+  {
+    "id": "pt-mt-coronet-looker-black-flute",
+    "title": "Mt. Coronet 2F Looker Black Flute gift",
+    "kind": "story",
+    "base": "pt-01",
+    "map": 208,
+    "x": 11,
+    "y": 24,
+    "direction": 0,
+    "set": [
+      352
+    ],
+    "clear": [
+      671
+    ],
+    "work": {
+      "169": 2
+    },
+    "sources": [
+      "mt_coronet_2f/scripts.s:23-28,42-52,135-145",
+      "mt_coronet_2f/events.json coord_events[0]"
+    ],
+    "notes": "Forward transition on the six-badge base: Looker appears on Mt. Coronet 2F (VAR_MT_CORONET_2F_STATE=2) and gives ITEM_BLACK_FLUTE, setting FLAG_RECEIVED_MT_CORONET_2F_BLACK_FLUTE. The Black Flute is a regular item, so only its received flag is staged.",
+    "requireBadges": 63,
+    "requireSet": [
+      671
+    ],
+    "requireClear": [
+      352
+    ],
+    "requireWork": {
+      "169": 0
+    }
+  },
+  {
+    "id": "pt-galactic-hq-control-room-saturn",
+    "title": "Galactic HQ control room Commander Saturn",
+    "kind": "story",
+    "base": "pt-candice",
+    "map": 494,
+    "x": 8,
+    "y": 13,
+    "direction": 0,
+    "set": [
+      173
+    ],
+    "clear": [],
+    "work": {
+      "269": 1
+    },
+    "sources": [
+      "galactic_hq_control_room/scripts.s:39-47",
+      "galactic_hq_control_room/events.json coord_events[0]"
+    ],
+    "notes": "Forward transition from the derived pt-candice base: Saturn is defeated in the control room, setting FLAG_DEFEATED_GALACTIC_HQ_CONTROL_ROOM_SATURN and VAR_GALACTIC_HQ_CONTROL_ROOM_STATE=1. The button puzzle and battle are not modeled.",
+    "requireBadges": 127,
+    "requireClear": [
+      173,
+      2429
+    ],
+    "requireWork": {
+      "269": 0
+    }
+  },
+  {
+    "id": "pt-galactic-hq-lake-guardians-freed",
+    "title": "Galactic HQ control room lake guardians freed",
+    "kind": "story",
+    "base": "pt-candice",
+    "map": 494,
+    "x": 8,
+    "y": 5,
+    "direction": 0,
+    "set": [
+      565,
+      2429
+    ],
+    "clear": [
+      386,
+      566,
+      661
+    ],
+    "work": {
+      "169": 1,
+      "269": 0
+    },
+    "sources": [
+      "galactic_hq_control_room/scripts.s:176-190,216-219,249-254",
+      "galactic_hq_control_room/events.json bg_events GalacticHQControlRoom_Button"
+    ],
+    "notes": "Forward transition after pressing the control room button: FLAG_FREED_GALACTIC_HQ_POKEMON, the lake guardian visible flag is cleared, the Mt. Coronet 2F cave painting is hidden and its shards and VAR_MT_CORONET_2F_STATE=1 are set. The guardian release animation is not modeled.",
+    "requireBadges": 127,
+    "requireClear": [
+      2429
+    ]
+  },
+  {
+    "id": "pt-spiritomb-hallowed-tower",
+    "title": "Route 209 Hallowed Tower Odd Keystone placement",
+    "kind": "story",
+    "base": "pt-01",
+    "map": 356,
+    "x": 566,
+    "y": 713,
+    "direction": 0,
+    "set": [],
+    "clear": [],
+    "work": {
+      "138": 1
+    },
+    "sources": [
+      "route_209/scripts.s:45-61,63-83",
+      "route_209/events.json bg_events Route209_HallowedTower"
+    ],
+    "notes": "Forward transition placing ITEM_ODD_KEYSTONE in the Hallowed Tower, setting VAR_HALLOWED_TOWER_STATE=1. The 32 Spiritomb wisp counter (GetSpiritombCounter) and ITEM_ODD_KEYSTONE in the normal bag are not representable in flags/work/key items.",
+    "requireBadges": 63,
+    "requireWork": {
+      "138": 0
+    }
+  },
+  {
+    "id": "pt-sendoff-spring-cynthia",
+    "title": "Sendoff Spring Cynthia after the Distortion World",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 267,
+    "x": 31,
+    "y": 17,
+    "direction": 0,
+    "set": [
+      350,
+      655
+    ],
+    "clear": [
+      672
+    ],
+    "work": {
+      "170": 3
+    },
+    "sources": [
+      "sendoff_spring/scripts.s:25-49",
+      "sendoff_spring/events.json object_events LOCALID_CYNTHIA"
+    ],
+    "notes": "Postgame gate: Hall of Fame hides Cynthia at Sendoff Spring on pt-02; clearing that hide flag arms her postgame conversation and the Distortion World aftermath flags set at lines 37-47. The dialogue is not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      672,
+      2404
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-darkrai-harbor-inn",
+    "title": "Canalave Harbor Inn Lunar Wing and Newmoon Island warp",
+    "kind": "legendary",
+    "base": "pt-02",
+    "map": 43,
+    "x": 4,
+    "y": 7,
+    "direction": 0,
+    "set": [
+      316,
+      577
+    ],
+    "clear": [],
+    "work": {
+      "248": 2
+    },
+    "sources": [
+      "canalave_city_harbor_inn/scripts.s:12-42,53-75",
+      "canalave_city_harbor_inn/events.json object_events LOCALID_GYM_GUIDE"
+    ],
+    "notes": "Postgame gate: with ITEM_MEMBER_CARD in the Key Items pocket, VAR_DARKRAI_EVENT_STATE=2 and FLAG_TRAVELED_TO_NEWMOON_ISLAND arm the warp to Newmoon Island. DISTRIBUTION_EVENT_DARKRAI at line 27, the night clock and ITEM_LUNAR_WING (regular item) are not representable.",
+    "requireBadges": 255,
+    "requireSet": [
+      300,
+      2404
+    ],
+    "requireClear": [
+      344
+    ],
+    "requireWork": {
+      "248": 0
+    },
+    "requireNationalDex": true,
+    "requireItems": [
+      454
+    ]
+  },
+  {
+    "id": "pt-cresselia-fullmoon-forest",
+    "title": "Fullmoon Island Forest Cresselia roaming release",
+    "kind": "legendary",
+    "base": "pt-postgame-national-dex",
+    "map": 261,
+    "x": 16,
+    "y": 15,
+    "direction": 0,
+    "set": [
+      287,
+      591
+    ],
+    "clear": [
+      1106
+    ],
+    "work": {
+      "88": 1
+    },
+    "sources": [
+      "fullmoon_island_forest/scripts.s:13-42",
+      "fullmoon_island_forest/events.json object_events LOCALID_CRESSELIA"
+    ],
+    "notes": "Forward transition from the post-Hall-of-Fame National Dex base: interacting with Cresselia sets FLAG_MET_CRESSELIA and FLAG_HIDE_FULLMOON_ISLAND_FOREST_CRESSELIA, clears FLAG_OBTAINED_FULLMOON_ISLAND_FOREST_LUNAR_WING so the Lunar Wing item object spawns, and sets VAR_ROAMING_CRESSELIA_STATE=1. The roaming encounter system and the Lunar Wing item itself are not modeled.",
+    "requireBadges": 255,
+    "requireSet": [
+      1106,
+      2404
+    ],
+    "requireClear": [
+      287,
+      591
+    ],
+    "requireWork": {
+      "88": 0
+    },
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-shaymin-flower-paradise",
+    "title": "Flower Paradise Shaymin encounter",
+    "kind": "legendary",
+    "base": "pt-postgame-national-dex",
+    "map": 274,
+    "x": 911,
+    "y": 203,
+    "direction": 0,
+    "set": [
+      291,
+      593,
+      2517
+    ],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "flower_paradise/scripts.s:12-26,38-54",
+      "flower_paradise/events.json object_events LOCALID_SHAYMIN"
+    ],
+    "notes": "Forward transition from the post-Hall-of-Fame National Dex base: first arrival sets FLAG_FIRST_ARRIVAL_FLOWER_PARADISE, and the encounter sets FLAG_CAUGHT_SHAYMIN. DISTRIBUTION_EVENT_SHAYMIN and the ITEM_OAKS_LETTER gift are not representable on this modeled base.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      291,
+      593
+    ],
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-arceus-hall-of-origin",
+    "title": "Hall of Origin Arceus encounter",
+    "kind": "legendary",
+    "base": "pt-postgame-national-dex",
+    "map": 510,
+    "x": 30,
+    "y": 35,
+    "direction": 0,
+    "set": [
+      286,
+      590
+    ],
+    "clear": [],
+    "work": {
+      "280": 0,
+      "86": 1
+    },
+    "sources": [
+      "hall_of_origin/scripts.s:12-22,37-59",
+      "hall_of_origin/events.json coord_events[0]"
+    ],
+    "notes": "Forward transition from the post-Hall-of-Fame National Dex base: the Arceus encounter sets FLAG_CAUGHT_ARCEUS, hides the object and sets VAR_ARCEUS_EVENT_STATE=1. DISTRIBUTION_EVENT_ARCEUS and the ITEM_AZURE_FLUTE distribution item are not representable on this modeled base.",
+    "requireBadges": 255,
+    "requireSet": [
+      2404
+    ],
+    "requireClear": [
+      286,
+      590
+    ],
+    "requireWork": {
+      "86": 0
+    },
+    "requireNationalDex": true
+  },
+  {
+    "id": "pt-sandgem-lab-oak",
+    "title": "Sandgem Lab Professor Oak and National Dex upgrade",
+    "kind": "postgame",
+    "base": "pt-02",
+    "map": 422,
+    "x": 7,
+    "y": 14,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      554
+    ],
+    "work": {},
+    "sources": [
+      "sandgem_town_pokemon_research_lab/scripts.s:514-574",
+      "sandgem_town_pokemon_research_lab/events.json object_events LOCALID_PROF_OAK"
+    ],
+    "notes": "Postgame gate: Professor Oak appears in Sandgem Lab after game completion and the National Dex is enabled; clearing his hide flag arms the Poke Radar gift and Pal Park introduction. ITEM_POKE_RADAR is already in pt-02's Key Items pocket and SetNationalDexEnabled is a C-side operation, so neither is restaged.",
+    "requireBadges": 255,
+    "requireSet": [
+      554,
+      2404
+    ],
+    "requireNationalDex": true,
+    "requireItems": [
+      431
+    ]
+  }
+]

@@ -1,0 +1,592 @@
+[
+  {
+    "id": "pt-league-door-guard-first",
+    "title": "Pokemon League door guard inspecting eight badges",
+    "kind": "league",
+    "base": "pt-league-first",
+    "map": 175,
+    "x": 11,
+    "y": 3,
+    "direction": 0,
+    "set": [
+      175
+    ],
+    "clear": [
+      642,
+      643,
+      644,
+      645,
+      176,
+      177,
+      178,
+      179
+    ],
+    "work": {},
+    "requireBadges": 255,
+    "requireSet": [
+      2548
+    ],
+    "requireClear": [
+      175
+    ],
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-31,37-73",
+      "pokemon_league_north_pokecenter_1f/events.json object_events LOCALID_LEAGUE_NORTH_DOOR_GUARD"
+    ],
+    "notes": "Show all eight badges to the guard to open the Elite Four door. The guard's movement animation and badge fanfare are not modeled."
+  },
+  {
+    "id": "pt-league-elevator-first",
+    "title": "Pokemon League platform lift to Aaron's room",
+    "kind": "league",
+    "base": "pt-league-guards-cleared",
+    "map": 176,
+    "x": 4,
+    "y": 11,
+    "direction": 0,
+    "set": [],
+    "clear": [],
+    "work": {
+      "0": 1
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      175
+    ],
+    "requireWork": {
+      "0": 0
+    },
+    "sources": [
+      "pokemon_league_elevator_to_aaron_room/scripts.s:9-23",
+      "pokemon_league_elevator_to_aaron_room/events.json coord_events[0]"
+    ],
+    "notes": "CheckPlatformLiftNotUsedWhenEnteredMap sets VAR_MAP_LOCAL_0x00=1 to disable the lift, or the coord event triggers the platform lift. The physical lift animation is not modeled."
+  },
+  {
+    "id": "pt-league-rival-first",
+    "title": "First-time Pokemon League rival battle aftermath",
+    "kind": "league",
+    "base": "pt-league-guards-cleared",
+    "map": 175,
+    "x": 10,
+    "y": 4,
+    "direction": 0,
+    "set": [
+      541
+    ],
+    "clear": [],
+    "work": {
+      "239": 1
+    },
+    "requireBadges": 255,
+    "requireWork": {
+      "239": 0
+    },
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:108-117,140-168,185-191",
+      "pokemon_league_north_pokecenter_1f/events.json coord_events[0]"
+    ],
+    "notes": "The coord event clears FLAG_HIDE_POKEMON_LEAGUE_NORTH_POKECENTER_1F_RIVAL to bring the rival in; after defeating him the hide flag is restored and VAR_RIVAL_BEAT_SUNYSHORE_GYM=1. Actor movement and the party-dependent rival team are not modeled."
+  },
+  {
+    "id": "pt-first-e4-aaron",
+    "title": "First-time Elite Four Aaron battle approach",
+    "kind": "league",
+    "base": "pt-league-guards-cleared",
+    "map": 177,
+    "x": 8,
+    "y": 11,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      642
+    ],
+    "work": {
+      "1": 1
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2548,
+      175
+    ],
+    "requireClear": [
+      214,
+      176
+    ],
+    "requireWork": {
+      "1": 0
+    },
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_aaron_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_AARON_ROOM",
+      "pokemon_league_aaron_room/init.s:4-11",
+      "pokemon_league_aaron_room/scripts.s:10-24,61-70"
+    ],
+    "notes": "OnFrame_EnterRoom clears the entrance-door hide flag and sets VAR_MAP_LOCAL_0x01=1. Talking to Aaron then starts the first-time trainer battle because FLAG_ARRESTED_CHARON_STARK_MOUNTAIN is unset at line 18. Actor movement and the battle are not modeled."
+  },
+  {
+    "id": "pt-first-e4-bertha",
+    "title": "First-time Elite Four Bertha battle approach",
+    "kind": "league",
+    "base": "pt-e4-bertha-first",
+    "map": 179,
+    "x": 8,
+    "y": 11,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      643
+    ],
+    "work": {
+      "1": 1
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2548,
+      175
+    ],
+    "requireClear": [
+      214,
+      177
+    ],
+    "requireWork": {
+      "1": 0
+    },
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_bertha_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_BERTHA_ROOM",
+      "pokemon_league_bertha_room/init.s:4-11",
+      "pokemon_league_bertha_room/scripts.s:10-24,61-70"
+    ],
+    "notes": "OnFrame_EnterRoom clears the entrance-door hide flag and sets VAR_MAP_LOCAL_0x01=1. Talking to Bertha then starts the first-time trainer battle because FLAG_ARRESTED_CHARON_STARK_MOUNTAIN is unset at line 18. Actor movement and the battle are not modeled."
+  },
+  {
+    "id": "pt-first-e4-flint",
+    "title": "First-time Elite Four Flint battle approach",
+    "kind": "league",
+    "base": "pt-e4-flint-first",
+    "map": 181,
+    "x": 8,
+    "y": 11,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      644
+    ],
+    "work": {
+      "1": 1
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2548,
+      175
+    ],
+    "requireClear": [
+      214,
+      178
+    ],
+    "requireWork": {
+      "1": 0
+    },
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_flint_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_FLINT_ROOM",
+      "pokemon_league_flint_room/init.s:4-11",
+      "pokemon_league_flint_room/scripts.s:10-24,61-70"
+    ],
+    "notes": "OnFrame_EnterRoom clears the entrance-door hide flag and sets VAR_MAP_LOCAL_0x01=1. Talking to Flint then starts the first-time trainer battle because FLAG_ARRESTED_CHARON_STARK_MOUNTAIN is unset at line 18. Actor movement and the battle are not modeled."
+  },
+  {
+    "id": "pt-first-e4-lucian",
+    "title": "First-time Elite Four Lucian battle approach",
+    "kind": "league",
+    "base": "pt-e4-lucian-first",
+    "map": 183,
+    "x": 8,
+    "y": 11,
+    "direction": 0,
+    "set": [],
+    "clear": [
+      645
+    ],
+    "work": {
+      "1": 1
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2548,
+      175
+    ],
+    "requireClear": [
+      214,
+      179
+    ],
+    "requireWork": {
+      "1": 0
+    },
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_lucian_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_LUCIAN_ROOM",
+      "pokemon_league_lucian_room/init.s:4-11",
+      "pokemon_league_lucian_room/scripts.s:10-24,61-70"
+    ],
+    "notes": "OnFrame_EnterRoom clears the entrance-door hide flag and sets VAR_MAP_LOCAL_0x01=1. Talking to Lucian then starts the first-time trainer battle because FLAG_ARRESTED_CHARON_STARK_MOUNTAIN is unset at line 18. Actor movement and the battle are not modeled."
+  },
+  {
+    "id": "pt-first-e4-cynthia",
+    "title": "First-time Champion Cynthia battle approach",
+    "kind": "league",
+    "base": "pt-e4-cynthia-first",
+    "map": 185,
+    "x": 8,
+    "y": 18,
+    "direction": 0,
+    "set": [
+      2443
+    ],
+    "clear": [],
+    "work": {
+      "3": 1
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2548,
+      175
+    ],
+    "requireClear": [
+      214,
+      180,
+      2404
+    ],
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_champion_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_CHAMPION_ROOM",
+      "pokemon_league_champion_room/init.s:4-11",
+      "pokemon_league_champion_room/scripts.s:14-25,62-63"
+    ],
+    "notes": "OnFrame_EnterRoom walks the player to Cynthia, sets FLAG_ALT_MUSIC_CHAMPION_ROOM and starts TRAINER_CHAMPION_CYNTHIA because FLAG_ARRESTED_CHARON_STARK_MOUNTAIN is unset. Platform lift movement and the battle are not modeled."
+  },
+  {
+    "id": "pt-first-hall-of-fame",
+    "title": "First Hall of Fame entry and postgame activation",
+    "kind": "league",
+    "base": "pt-hall-of-fame-first",
+    "map": 187,
+    "x": 8,
+    "y": 15,
+    "direction": 0,
+    "set": [
+      2434,
+      2404,
+      672
+    ],
+    "clear": [
+      465,
+      2443,
+      375,
+      390,
+      292
+    ],
+    "work": {
+      "271": 1,
+      "196": 0,
+      "197": 0,
+      "89": 0,
+      "88": 0
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      180
+    ],
+    "requireClear": [
+      2404
+    ],
+    "sources": [
+      "pokemon_league_hall_of_fame/scripts.s:10-19,39-62,123-144,146-208",
+      "src/system_flags.c:64-67",
+      "pokemon_league_hall_of_fame/events.json warp_events WARP_POKEMON_LEAGUE_HALLWAY_TO_HALL_OF_FAME"
+    ],
+    "notes": "GetLeagueVictories=0 selects the first-victory messages. FLAG_GAME_COMPLETED is set by SystemFlag_SetGameCompleted after the Hall of Fame recording; the postgame flag reset shows Cynthia, Rowan, Lucian and the guardians. The Hall of Fame animation and party healing are not modeled."
+  },
+  {
+    "id": "pt-rematch-aaron",
+    "title": "League rematch with Aaron",
+    "kind": "league",
+    "base": "pt-02",
+    "map": 177,
+    "x": 8,
+    "y": 11,
+    "direction": 0,
+    "set": [
+      642,
+      643,
+      644,
+      645
+    ],
+    "clear": [
+      176,
+      177,
+      178,
+      179,
+      646,
+      647,
+      648,
+      649
+    ],
+    "work": {
+      "1": 0
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2404,
+      214,
+      175
+    ],
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_aaron_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_AARON_ROOM",
+      "pokemon_league_aaron_room/init.s:4-11",
+      "pokemon_league_aaron_room/scripts.s:10-32"
+    ],
+    "notes": "The room entry script moves the player. Talk to Aaron to battle."
+  },
+  {
+    "id": "pt-rematch-bertha",
+    "title": "League rematch with Bertha",
+    "kind": "league",
+    "base": "pt-02",
+    "map": 179,
+    "x": 8,
+    "y": 11,
+    "direction": 0,
+    "set": [
+      176,
+      643,
+      644,
+      645,
+      646
+    ],
+    "clear": [
+      177,
+      178,
+      179,
+      642,
+      647,
+      648,
+      649
+    ],
+    "work": {
+      "1": 0
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2404,
+      214,
+      175
+    ],
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_bertha_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_BERTHA_ROOM",
+      "pokemon_league_bertha_room/init.s:4-11",
+      "pokemon_league_bertha_room/scripts.s:10-32",
+      "pokemon_league_aaron_room/scripts.s:10-28"
+    ],
+    "notes": "The room entry script moves the player. Talk to Bertha to battle."
+  },
+  {
+    "id": "pt-rematch-flint",
+    "title": "League rematch with Flint",
+    "kind": "league",
+    "base": "pt-02",
+    "map": 181,
+    "x": 8,
+    "y": 11,
+    "direction": 0,
+    "set": [
+      176,
+      177,
+      644,
+      645,
+      646,
+      647
+    ],
+    "clear": [
+      178,
+      179,
+      642,
+      643,
+      648,
+      649
+    ],
+    "work": {
+      "1": 0
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2404,
+      214,
+      175
+    ],
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_flint_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_FLINT_ROOM",
+      "pokemon_league_flint_room/init.s:4-11",
+      "pokemon_league_flint_room/scripts.s:10-32",
+      "pokemon_league_aaron_room/scripts.s:10-28",
+      "pokemon_league_bertha_room/scripts.s:10-28"
+    ],
+    "notes": "The room entry script moves the player. Talk to Flint to battle."
+  },
+  {
+    "id": "pt-rematch-lucian",
+    "title": "League rematch with Lucian",
+    "kind": "league",
+    "base": "pt-02",
+    "map": 183,
+    "x": 8,
+    "y": 11,
+    "direction": 0,
+    "set": [
+      176,
+      177,
+      178,
+      645,
+      646,
+      647,
+      648
+    ],
+    "clear": [
+      179,
+      642,
+      643,
+      644,
+      649
+    ],
+    "work": {
+      "1": 0
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2404,
+      214,
+      175
+    ],
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_lucian_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_LUCIAN_ROOM",
+      "pokemon_league_lucian_room/init.s:4-11",
+      "pokemon_league_lucian_room/scripts.s:10-32",
+      "pokemon_league_aaron_room/scripts.s:10-28",
+      "pokemon_league_bertha_room/scripts.s:10-28",
+      "pokemon_league_flint_room/scripts.s:10-28"
+    ],
+    "notes": "The room entry script moves the player. Talk to Lucian to battle."
+  },
+  {
+    "id": "pt-rematch-cynthia",
+    "title": "League rematch with Cynthia",
+    "kind": "league",
+    "base": "pt-02",
+    "map": 185,
+    "x": 8,
+    "y": 18,
+    "direction": 0,
+    "set": [
+      176,
+      177,
+      178,
+      179,
+      646,
+      647,
+      648,
+      649
+    ],
+    "clear": [
+      642,
+      643,
+      644,
+      645
+    ],
+    "work": {
+      "3": 0
+    },
+    "requireBadges": 255,
+    "requireSet": [
+      2404,
+      214,
+      175
+    ],
+    "sources": [
+      "pokemon_league_north_pokecenter_1f/scripts.s:16-30",
+      "pokemon_league_champion_room/events.json WARP_POKEMON_LEAGUE_ELEVATOR_TO_CHAMPION_ROOM",
+      "pokemon_league_champion_room/init.s:4-11",
+      "pokemon_league_champion_room/scripts.s:10-32",
+      "pokemon_league_aaron_room/scripts.s:10-28",
+      "pokemon_league_bertha_room/scripts.s:10-28",
+      "pokemon_league_flint_room/scripts.s:10-28",
+      "pokemon_league_lucian_room/scripts.s:10-28"
+    ],
+    "notes": "The room entry script moves the player. Cynthia starts automatically."
+  },
+  {
+    "id": "pt-heatran",
+    "title": "Heatran after Buck returns to the Battleground",
+    "kind": "legendary",
+    "base": "pt-02",
+    "map": 265,
+    "x": 7,
+    "y": 7,
+    "direction": 0,
+    "requireBadges": 255,
+    "requireNationalDex": true,
+    "requireSet": [
+      2404,
+      214,
+      293,
+      231
+    ],
+    "requireClear": [
+      288,
+      215
+    ],
+    "set": [
+      475
+    ],
+    "clear": [
+      477,
+      142
+    ],
+    "work": {
+      "158": 1
+    },
+    "sources": [
+      "battleground/scripts.s:114-127",
+      "stark_mountain_room_3/scripts.s:13-44,73-100",
+      "stark_mountain_room_3/events.json LOCALID_HEATRAN",
+      "stark_mountain_room_3/init.s:4-11"
+    ],
+    "notes": "Face north and interact. The map transition checks the National Dex, Buck, game completion and room state."
+  },
+  {
+    "id": "pt-rotom-tv",
+    "title": "Old Chateau TV before Rotom",
+    "kind": "encounter",
+    "base": "pt-01",
+    "map": 300,
+    "x": 11,
+    "y": 4,
+    "direction": 0,
+    "requireClear": [
+      329,
+      2736
+    ],
+    "set": [],
+    "clear": [],
+    "work": {},
+    "sources": [
+      "old_chateau_back_middle_west_room/scripts.s:8-29",
+      "old_chateau_back_middle_west_room/events.json bg_events[0]"
+    ],
+    "notes": "Requires night on the game clock. Interact with the TV and answer yes. Daytime takes the ordinary TV branch."
+  }
+]

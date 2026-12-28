@@ -1,10 +1,10 @@
 # hgss-save command reference
 
-Every command, argument, option, environment variable, and exit code. The same content is printed by `hgss-save --help`. Source of truth for parsing: `src/HgssSave.Cli/Program.cs` (`Args`) and `src/HgssSave.Cli/Commands.cs`.
+Every command, argument, option, environment variable, and exit code. The same content is printed by `hgss-save --help`. Source of truth for parsing: `src/HgssSave.Cli/Program.cs` (`Args`), `src/HgssSave.Cli/Commands.cs` and `src/HgssSave.Cli/Timeline.cs`.
 
 ## Conventions
 
-- Stdout is one JSON document, schema `hgss-save.report/v1`, except `script index` and `symbols build-registry`, which print a one-line summary. Diagnostics go to stderr. Errors also emit a JSON error document on stdout.
+- Stdout is one JSON document, schema `hgss-save.report/v1` for HG/SS commands and `hgss-save.timeline/v1` for `timeline` commands, except `script index` and `symbols build-registry`, which print a one-line summary. Diagnostics go to stderr. Errors also emit a JSON error document on stdout.
 - Options take `--name value` or `--name=value`. Options may appear anywhere after the command. `--help` / `-h` anywhere prints the reference and exits 0.
 - Options that take a value (parsing treats the next token as that value): `--recipe --out --outdir --bases --report --symbols --safe-spawns --seen --caught --script-refs --kind --kinds --limit --level --game --trainer-name --tid --sid --gender --language --headers --scripts --commit --registry-id --project --max-list --flags-limit --expect --expect-species --max-ranges --presets --badge-rules --var --map --scene-triggers --warp-spawns --direction --johto --kanto`. Everything else starting with `--` is a boolean switch: `--force --dry-run --require-symbols --no-dex --raw --strict --use-input-as-base`. Note: `--x` and `--y` (used only by the `location warp` free spawn) are read as value options by the command but are not in the parser's value-option set, so pass them with `=` (`--x=16 --y=38`); plain `--x 16 --y 38` leaves the bare numbers in the positional stream (harmless for this command, but do not rely on it elsewhere).
 - `ID` for flags, variables, and items accepts a symbol name (`FLAG_CAUGHT_LUGIA`), a decimal number, or `0x` hex. All other numeric arguments are decimal integers. Booleans accept `true|false|1|0`.
@@ -17,7 +17,7 @@ Every command, argument, option, environment variable, and exit code. The same c
 |---|---|---|
 | 0 | Success | |
 | 2 | BadArguments | Missing/invalid argument, unknown command or kind |
-| 3 | UnsupportedSave | Not a raw HG/SS save (Pearl/Platinum/White, wrong size, wrong identity) |
+| 3 | UnsupportedSave | Not a raw save of a title supported by the command (wrong game, wrong size, wrong identity) |
 | 4 | StructuralFailure | Checksum or block-integrity failure |
 | 5 | SymbolFailure | Name did not resolve, or registry missing where required |
 | 6 | PreconditionFailed | `--expect` mismatch, range error, base-sha/game mismatch, conflicting writes |
@@ -33,8 +33,11 @@ Every command, argument, option, environment variable, and exit code. The same c
 | `hgss-us.warp-spawns.json` | `--warp-spawns PATH`, `$HGSS_WARP_SPAWNS`, beside the exe, `./hgss-us.warp-spawns.json`, `./registry/hgss-us.warp-spawns.json` | `location warp`, `location.warp` recipes |
 | `safe-spawns.json` | `--safe-spawns PATH`, `$HGSS_SAFE_SPAWNS`, beside the exe (also `fixtures/` under it), `./safe-spawns.json`, `./fixtures/safe-spawns.json` | `location set`, `patch` recipes with `location.set`, `fixture build` |
 | `hgss-us.script-refs.json` | `--script-refs PATH`, `$HGSS_SCRIPT_REFS`, beside the exe, `./hgss-us.script-refs.json`, `./registry/hgss-us.script-refs.json` | `script references` |
+| `*-scenes.json` (except `hgss-us.scenes.json`) | beside the exe | `timeline scenes`, `timeline build` and `timeline check` with `--scene` |
+| `sinnoh.json` | beside the exe | `timeline maps`, `timeline gyms`, `timeline build --win` and Platinum `--warp` |
+| `timeline/*.json` | `--catalog DIR`, otherwise beside the exe under `timeline/` | `timeline list/build/check` and `--next` |
 
-Without a symbol registry, numeric ids still work and names degrade (`"named": false`). The portable build bundles all three files beside the exe.
+Without a symbol registry, numeric ids still work and names degrade (`"named": false`). The portable build bundles the HG/SS data files and the timeline scenes, catalog and `sinnoh.json` beside the exe.
 
 ## Read-only commands
 
@@ -116,13 +119,13 @@ Presets are patches, not replacements. Applying a low-badge preset to a late-gam
 The audit runs **before** the output is written, so a `--strict` build that fails exits 6 and leaves `--out` untouched; `--force` does not destroy an existing file when verification fails. The report names `base_preset`, `coherent`, `rewinds_input_badges`, `violations`, `written`, `locked_field_moves` and a note that scene variables, NPC flags and HM grants for badges beyond the base are not modelled. Output goes to `--out` (`--force` overwrites).
 
 ### `story scene apply ID INPUT --out OUT [--scenes PATH] [--presets DIR] [--badge-rules PATH] [--warp-spawns PATH] [--safe-spawns PATH] [--force] [--strict]`
-Composes one scene onto any save of the scene's game, in this order: the scene's base preset (a whole played milestone, `docs/archive/state-log.md` F9), the scene's badge set with consequences (F8/F13), the scene's own flag/variable/item operations, then its `location.warp` (F5). The result is audited **before** it is written: badge bytes, the saved dynamic warp (map, index, tile), every `flags_on`/`flags_off` expectation, every `vars` value, every `items` quantity, and `story check` against the badge rules. The report (`operation: story.scene.apply`) carries a `checks` array, `passed` and `written`; exit 6 if any check fails, and `sources`/`note` explain each scene. A failing scene writes nothing: OUT stays nonexistent or byte-identical, even with `--force`. 80 scenes ship: 32 gym before/after pairs (16 gyms), 7 Elite Four/champion, 13 legendary/Red, 28 events. Gym scenes clear the leader's own `FLAG_HIDE_*` for the "before" case, which is what the gym's init script does, then warp to the gym's entrance tile. The event scenes include the six rival sites, the Radio Tower and Rocket HQ executives, the five Kimono Girl battles and Elder Li; each carries the variable or hide flag its own script tests (F16). Two scenes are SoulSilver (`legendary-groudon`, `legendary-latias`): the room scripts hide those actors in HeartGold (`docs/archive/state-log.md` F17), so they need an SS input save. Three scenes record `expect.spawn_after` because their map moves the player on load: `e4-lance` (`scr_seq_0824_T10R0601.s:31-33`), `event-rival-mount-moon` (`scr_seq_0007_D02R0101.s:16`) and `event-kimono-battles` (`scr_seq_0928_T27R0501.s:721,911-917`). The save keeps the entry warp tile; the boot check asserts the post-load tile on the primary Location copy.
+Composes one scene onto any save of the scene's game, in this order: the scene's base preset (a whole played milestone, `docs/archive/state-log.md` F9), the scene's badge set with consequences (F8/F13), the scene's own flag/variable/item operations, then its `location.warp` (F5). The result is audited **before** it is written: badge bytes, the saved dynamic warp (map, index, tile), every `flags_on`/`flags_off` expectation, every `vars` value, every `items` quantity, and `story check` against the badge rules. The report (`operation: story.scene.apply`) carries a `checks` array, `passed` and `written`; exit 6 if any check fails, and `sources`/`note` explain each scene. A failing scene writes nothing: OUT stays nonexistent or byte-identical, even with `--force`. 186 scenes ship: 78 HeartGold and 108 SoulSilver, or 64 gym (32 before and 32 after states), 21 Elite Four/champion, 22 legendary/Red and 79 event scenes. Gym scenes clear the leader's own `FLAG_HIDE_*` for the "before" case, which is what the gym's init script does, then warp to the gym's entrance tile. The event scenes include the rival sites, the Radio Tower and Rocket HQ executives, the five Kimono Girl battles and Elder Li; each carries the variable or hide flag its own script tests (F16). The 108 SoulSilver scenes include all 16 gyms before and after the badge, version-specific events, legendaries and Elite Four states, staged from 20 played presets and 8 forward-derived SoulSilver presets; see `docs/hgss-coverage.md`. `legendary-groudon` and `legendary-latias` are SoulSilver-only because the room scripts hide those actors in HeartGold (`docs/archive/state-log.md` F17). Six scenes (three HG and their SS counterparts) record `expect.spawn_after` because their map moves the player on load: `e4-lance` (`scr_seq_0824_T10R0601.s:31-33`), `event-rival-mount-moon` (`scr_seq_0007_D02R0101.s:16`) and `event-kimono-battles` (`scr_seq_0928_T27R0501.s:721,911-917`). The save keeps the entry warp tile; the boot check asserts the post-load tile on the primary Location copy.
 
 ### `story triggers [--var NAME] [--map NAME|ID] [--scene-triggers PATH]`
 Prints the cutscene and scene-machine triggers extracted from the decomp (`tools/scene_triggers.py`; 315 entries over 169 variables in `hgss-us.scene-triggers.json`). Each entry fires when `var == value`: `kind: coord` entries run when the player steps on the tiles `area` (x, z, w, h, y) of the map (zone-event `coords`), `kind: frame` entries run when the map's header on-frame table is evaluated (`InitScriptGoToIfEqual`, `at` gives file:line). `script` and `file` name the script; `writes` lists every `SetVar`/`AddVar`/`SubVar`/`SetFlag`/`ClearFlag`/`SetTrainerFlag`/`GiveBadge` reachable from it with `at` (file:line), which shows the variable's next values. `--var` and `--map` (symbol or numeric id) filter; with neither, all entries print. The table path is searched as `--scene-triggers`, `$HGSS_SCENE_TRIGGERS`, beside the exe, `./`, `./registry`. Errors: `triggers-missing`, `triggers-parse`, `triggers-schema` (exit 2).
 
 ### `preset list [--presets DIR]` and `preset apply NAME INPUT --out OUT [--presets DIR]`
-A preset is a recipe (`registry/presets/NAME.json`, bundled beside the exe in `presets/`) generated by `tools/make_presets.py` from a real played milestone save. Applying one overwrites the whole story domain of INPUT with that save's state: every persistent flag (true or false) and every writable variable, plus badge bytes, the KeyItems and Machines (TM/HM) pockets, and a `location.warp` to a Pokemon Center door (or the city's first warp) so Continue spawns in a sensible place. It does not depend on INPUT's current progress. Left as INPUT has them: `FLAG_DAILY_*`, `FLAG_MAPTEMP_*`, flag `0x966`, `VAR_PLAYER_STARTER`, `VAR_MAGIKARP_SIZE_RECORD`, `VAR_LOTO_NUMBER_*`, `VAR_FRIENDSHIP_STEPS`, script temp vars, and everything outside event state (party, boxes, other bag pockets, dex, identity, money). The preset's `game` must match INPUT. The directory is searched as `--presets`, `$HGSS_PRESETS`, beside the exe, `./presets`, `./registry/presets`. `preset list` prints `index.json` (name, game, badges, source map, spawn). All common patch options apply (`--dry-run`, `--report`, `--force`, ...). Errors: `presets-missing`, `preset-name`, `preset-unknown` (exit 2).
+A preset is a recipe (`registry/presets/NAME.json`, bundled beside the exe in `presets/`) generated by `tools/make_presets.py` from a real played milestone save, or derived forward from one by `tools/make_scenes.py` and marked `derived: true` in `index.json` (8 SoulSilver milestones filling the 3, 5 and 6 badge gaps, pre-Rocket and postgame Kanto states; every write cites an SS decomp line and is checked forward-only against the next real milestone). Applying one overwrites the whole story domain of INPUT with that save's state: every persistent flag (true or false) and every writable variable, plus badge bytes, the KeyItems and Machines (TM/HM) pockets, and a `location.warp` to a Pokemon Center door (or the city's first warp) so Continue spawns in a sensible place. It does not depend on INPUT's current progress. Left as INPUT has them: `FLAG_DAILY_*`, `FLAG_MAPTEMP_*`, flag `0x966`, `VAR_PLAYER_STARTER`, `VAR_MAGIKARP_SIZE_RECORD`, `VAR_LOTO_NUMBER_*`, `VAR_FRIENDSHIP_STEPS`, script temp vars, and everything outside event state (party, boxes, other bag pockets, dex, identity, money). The preset's `game` must match INPUT. The directory is searched as `--presets`, `$HGSS_PRESETS`, beside the exe, `./presets`, `./registry/presets`. `preset list` prints `index.json` (name, game, badges, source map, spawn). All common patch options apply (`--dry-run`, `--report`, `--force`, ...). Errors: `presets-missing`, `preset-name`, `preset-unknown` (exit 2).
 
 ### `dex set INPUT SPECIES --seen BOOL --caught BOOL --out OUT`
 SPECIES 1..493. `--seen` and `--caught` are both required.
@@ -160,6 +163,40 @@ Empties one box slot.
 | `--safe-spawns PATH` | Safe-spawn list for `location.set`; env `HGSS_SAFE_SPAWNS`. |
 | `--warp-spawns PATH` | Warp table for `location.warp`; env `HGSS_WARP_SPAWNS`. |
 | `--symbols PATH` | Symbol registry; env `HGSS_SYMBOLS`. |
+
+## Timeline commands (Platinum, Black, White)
+
+Timeline commands operate on raw 512 KiB Platinum, Black or White saves and use schema `hgss-save.timeline/v1` on success. Black 2 and White 2 are rejected. Checkpoints are JSON records with game, badge mask, flag array, work array and modeled regions; the bundled catalog lives under `timeline/` beside the exe. Derived checkpoints add `derivedFrom` and `derivation` and use the SHA-256 of their canonical modeled state as `sourceSha256` (not a raw save hash); their `previousSha256` chains to the parent checkpoint. `--game` is `Pt`, `B` or `W`. `--badges` is 0..255. `--flag N=0|1` and `--work N=VALUE` repeat for distinct indices; flags are 0..2911, work indices 0..287 for Platinum and 0..317 for Black/White, values 0..65535. `--id` names a checkpoint directly; `--catalog DIR` replaces the bundled catalog; `--current` uses the input save itself as the checkpoint. `--next` requires the input to match exactly one recorded checkpoint state (including whether a party exists) and selects the unique catalog entry whose `previousSha256` equals that checkpoint's `sourceSha256`. Selection errors and ambiguous or absent matches exit 6. `--experimental` requires `--current` or `--id` and overwrites requested badge, flag and work fields directly. `--dry-run` runs serialization and readback without writing, but still requires `--out`; an existing output needs `--force`, and input and output paths must differ.
+
+### `timeline scenes`
+Prints the 187 bundled scene definitions (71 Platinum, 116 Black/White). Each file matching `*-scenes.json` beside the exe is loaded except `hgss-us.scenes.json`; every entry is validated (id, base, flags 0..2911, work range, placement, direction, sources, notes, at least one script gate or state write) and duplicate scene ids exit 2. The result array includes each scene's base, placement, flag/work/item operations, requirements and source citations.
+
+### `timeline maps`
+Prints the Platinum warp table: map name keys with map id and the zero-based list of event warp positions used by `timeline build --warp NAME,INDEX`.
+
+### `timeline gyms`
+Prints the Platinum gym victory rules used by `--win`: leader, gym map, badge bit, trainer/event flags, visibility flags, script variables and TM.
+
+### `timeline list [--game Pt|B|W] [--id ID] [--catalog DIR] [--badges MASK] [--flag N=0|1 ...] [--work N=VALUE ...]`
+Lists catalog checkpoints matching the filters, with id, source hash, previous hash, party presence, game, badges and map/x/y.
+
+### `timeline inspect INPUT`
+Reads a raw save without editing it and prints its checkpoint summary, party count, full persistent flag list and full work array.
+
+### `timeline capture INPUT --id ID --out OUT [--after PRIOR] [--force]`
+Writes a checkpoint JSON record for INPUT. `--after PRIOR` checks that INPUT has the same game, trainer, OT and language as PRIOR, strictly greater play time and a nondecreasing badge mask, then records PRIOR's hash as `previousSha256`. `--out` and `--force` behave as for other writing commands.
+
+### `timeline build INPUT --out OUT [--id ID|--next|--current] [--scene ID] [--catalog DIR] [--badges MASK] [--flag N=0|1 ...] [--work N=VALUE ...] [--experimental] [--win LEADER] [--warp WARP] [--dry-run] [--force]`
+
+Selects one checkpoint and exports it onto INPUT's unmodeled data. Selection is `--id ID`, `--current` (mutually exclusive with `--id` and `--catalog`), or `--next`; without one, `--badges`, `--flag` and `--work` must match exactly one checkpoint. A pre-starter checkpoint requires a partyless base and later checkpoints require a party. `--win LEADER` applies a Platinum gym rule only to a selected checkpoint with a party and cannot be combined with `--experimental`, `--warp` or `--scene`. `--warp` requires `--experimental`: `NAME,INDEX` selects a Platinum warp point from `timeline maps`, `MAP,X,Y,DIRECTION` (direction 0..3) sets a Platinum tile, and `MAP,X,Y,HEIGHT` sets a Black/White tile with direction 1 north. For Platinum the 4-field form sets the saved location via flag `0x966`; for Black/White it writes the special location struct and sets `0x966`.
+
+`--scene ID` can only be combined with `--out`, `--force` and `--dry-run`. It selects the scene's base checkpoint (the title must match the scene; recorded or derived), checks the scene's requirements, stages its declared flags/work/key items/placement, audits the staged state, rejects a scene that changes nothing, and exports it. The report includes the scene definition, destination summary and full changes. A failed build writes nothing.
+
+### `timeline diff BEFORE AFTER`
+Prints badge, flag set/clear, work index and region differences between two saves of the same timeline title. Different games exit 6.
+
+### `timeline check INPUT [--scene ID] [--id ID] [--catalog DIR]`
+Reports `exact` checkpoint ids whose modeled state and party presence match INPUT. With `--scene`, first audits INPUT against the scene's declared staged state; exit 6 if the audit fails or no exact match exists.
 
 ## Symbol and script-index commands
 

@@ -7,18 +7,35 @@ namespace HgssSave.Cli;
 internal static class HelpText
 {
     internal const string Full = """
-hgss-save: HeartGold/SoulSilver raw-save inspector and transactional patcher (PKHeX.Core engine).
+hgss-save: raw-save inspector, patcher and story-state staging tool for HeartGold, SoulSilver, Platinum, Black and White (PKHeX.Core engine).
 
 USAGE
   hgss-save COMMAND [ARGS] [OPTIONS]
   hgss-save --help | -h | help       print this reference (any command followed by --help does too)
 
-Stdout is one JSON document (schema hgss-save.report/v1); diagnostics go to stderr.
+Stdout is one JSON document: hgss-save.timeline/v1 for timeline commands, hgss-save.report/v1 otherwise; diagnostics go to stderr.
 Exit codes: 0 ok, 2 bad arguments, 3 unsupported save, 4 structural failure, 5 symbol failure,
             6 precondition failure, 7 output conflict / I/O error, 8 unsafe operation, 9 internal error.
 Writing commands never edit in place: --out must be a new path (or pass --force to overwrite it),
 and a patch that cannot fully apply exits non-zero without writing anything.
 Flag/var/item IDs accept a symbol name, decimal, or 0x-hex. All other numbers are decimal. Booleans are true|false|1|0.
+
+TIMELINE COMMANDS (Platinum, Black, White; raw 512 KiB saves)
+  timeline scenes                                        list 187 bundled scene definitions (validated, unique ids)
+  timeline maps                                          list Platinum warp map table for --warp NAME,INDEX
+  timeline gyms                                          list Platinum gym rules for --win LEADER
+  timeline list [--game Pt|B|W] [--id ID] [--catalog DIR] [--badges MASK] [--flag N=0|1 ...] [--work N=VALUE ...]
+  timeline inspect INPUT                                 print checkpoint summary, flags and work
+  timeline capture INPUT --id ID --out OUT [--after PRIOR] [--force]
+                                                         write a checkpoint record; --after checks same trainer, later clock, nondecreasing badges
+  timeline build INPUT --out OUT [--id ID|--next|--current] [--scene ID] [--catalog DIR]
+                 [--badges MASK] [--flag N=0|1 ...] [--work N=VALUE ...] [--experimental] [--win LEADER]
+                 [--warp NAME,INDEX|MAP,X,Y,DIRECTION_OR_HEIGHT] [--dry-run] [--force]
+                                                         export one checkpoint or scene; --scene limits options to --out/--force/--dry-run;
+                                                         --next follows previousSha256; --warp requires --experimental
+  timeline diff BEFORE AFTER                             badges, flags, work and region differences
+  timeline check INPUT [--scene ID] [--id ID] [--catalog DIR]
+                                                         exact checkpoint match; --scene also audits the staged scene
 
 READ-ONLY COMMANDS
   version [--symbols PATH]

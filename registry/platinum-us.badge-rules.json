@@ -1,0 +1,150 @@
+{
+  "schema": "platinum.badge-rules/v1",
+  "game": "PT",
+  "source": {
+    "repository": "https://github.com/pret/pokeplatinum",
+    "commit": "458f65910f3e7a7dc0b3aca3b28c2086ca1b5b96",
+    "badgeOrderFile": "generated/badges.txt",
+    "interpretation": "Effects listed here are commands in the Gym Leader victory branch, not a claim that every command is represented by the save extractor. TM awards are conditional on bag capacity and their received flags are set only after the item call succeeds."
+  },
+  "rules": [
+    {
+      "badge": {"id": 0, "symbol": "BADGE_ID_COAL", "name": "Coal", "leader": "Roark"},
+      "source": {"file": "res/field/maps/oreburgh_city_gym/scripts.s", "lines": [28, 41]},
+      "effects": [
+        {"op": "badge.give", "badge": "BADGE_ID_COAL", "line": 28},
+        {"op": "trainer.defeat", "trainer": "TRAINER_YOUNGSTER_JONATHON", "line": 30},
+        {"op": "trainer.defeat", "trainer": "TRAINER_YOUNGSTER_DARIUS", "line": 31},
+        {"op": "flag.set", "flag": "FLAG_HIDE_POKECENTER_BASEMENT_BLOCKADE", "line": 32},
+        {"op": "var.set", "var": "VAR_GTS_ACCESS_STATE", "value": 1, "line": 33},
+        {"op": "var.set", "var": "VAR_JUBILIFE_LOOKER_PAL_PAD_STATE", "value": 1, "line": 34},
+        {"op": "var.set", "var": "VAR_OREBURGH_CITY_STATE", "value": 2, "line": 35},
+        {"op": "var.set", "var": "VAR_JUBILIFE_CITY_STATE", "value": 3, "line": 37},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_JUBILIFE_CITY_COUNTERPART", "line": 38},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_JUBILIFE_ROWAN", "line": 39},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_JUBILIFE_GALACTIC_GRUNTS", "line": 40},
+        {"op": "flag.set", "flag": "FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_ROWAN", "line": 41}
+      ],
+      "conditionalReward": {"item": "ITEM_TM76", "quantity": 1, "receivedFlag": "FLAG_RECEIVED_ROARK_TM76", "scriptLines": [46, 51]}
+    },
+    {
+      "badge": {"id": 1, "symbol": "BADGE_ID_FOREST", "name": "Forest", "leader": "Gardenia"},
+      "source": {"file": "res/field/maps/eterna_city_gym/scripts.s", "lines": [76, 82]},
+      "effects": [
+        {"op": "badge.give", "badge": "BADGE_ID_FOREST", "line": 76},
+        {"op": "trainer.defeat", "trainer": "TRAINER_AROMA_LADY_JENNA", "line": 78},
+        {"op": "trainer.defeat", "trainer": "TRAINER_AROMA_LADY_ANGELA", "line": 79},
+        {"op": "trainer.defeat", "trainer": "TRAINER_LASS_CAROLINE", "line": 80},
+        {"op": "trainer.defeat", "trainer": "TRAINER_BEAUTY_LINDSAY", "line": 81},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_ETERNA_FOREST_GARDENIA", "line": 82}
+      ],
+      "conditionalReward": {"item": "ITEM_TM86", "quantity": 1, "receivedFlag": "FLAG_RECEIVED_GARDENIA_TM86", "scriptLines": [88, 93]}
+    },
+    {
+      "badge": {"id": 2, "symbol": "BADGE_ID_COBBLE", "name": "Cobble", "leader": "Maylene"},
+      "source": {"file": "res/field/maps/veilstone_city_gym/scripts.s", "lines": [34, 44]},
+      "effects": [
+        {"op": "badge.give", "badge": "BADGE_ID_COBBLE", "line": 34},
+        {"op": "trainer.defeat", "trainer": "TRAINER_BLACK_BELT_COLBY", "line": 36},
+        {"op": "trainer.defeat", "trainer": "TRAINER_BLACK_BELT_DARREN", "line": 37},
+        {"op": "trainer.defeat", "trainer": "TRAINER_BLACK_BELT_RAFAEL", "line": 38},
+        {"op": "trainer.defeat", "trainer": "TRAINER_BLACK_BELT_JEFFERY", "line": 39},
+        {"op": "flag.set", "flag": "FLAG_HIDE_GAME_CORNER_LOOKER", "line": 41},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_VEILSTONE_COUNTERPART", "line": 42},
+        {"op": "var.set", "var": "VAR_VEILSTONE_WAREHOUSE_GUARDS_FIGHTABLE", "value": true, "line": 43},
+        {"op": "var.set", "var": "VAR_VEILSTONE_CITY_COUNTERPART_NEEDS_HELP_STATE", "value": 1, "line": 44}
+      ],
+      "conditionalReward": {"item": "ITEM_TM60", "quantity": 1, "receivedFlag": "FLAG_RECEIVED_MAYLENE_TM60", "scriptLines": [49, 54]}
+    },
+    {
+      "badge": {"id": 3, "symbol": "BADGE_ID_FEN", "name": "Fen", "leader": "Wake"},
+      "source": {"file": "res/field/maps/pastoria_city_gym/scripts.s", "lines": [58, 68]},
+      "effects": [
+        {"op": "badge.give", "badge": "BADGE_ID_FEN", "line": 58},
+        {"op": "trainer.defeat", "trainer": "TRAINER_FISHERMAN_ERICK", "line": 60},
+        {"op": "trainer.defeat", "trainer": "TRAINER_SAILOR_DAMIAN", "line": 61},
+        {"op": "trainer.defeat", "trainer": "TRAINER_FISHERMAN_WALTER", "line": 62},
+        {"op": "trainer.defeat", "trainer": "TRAINER_SAILOR_SAMSON", "line": 63},
+        {"op": "trainer.defeat", "trainer": "TRAINER_TUBER_JACKY", "line": 64},
+        {"op": "trainer.defeat", "trainer": "TRAINER_TUBER_CAITLYN", "line": 65},
+        {"op": "var.set", "var": "VAR_PASTORIA_CITY_STATE", "value": 3, "line": 66},
+        {"op": "flag.set", "flag": "FLAG_HIDE_PASTORIA_CITY_GRUNT_M", "line": 67},
+        {"op": "flag.set", "flag": "FLAG_BLOCK_PASTORIA_CITY_CROAGUNK_EVENT", "line": 68}
+      ],
+      "conditionalReward": {"item": "ITEM_TM55", "quantity": 1, "receivedFlag": "FLAG_RECEIVED_WAKE_TM55", "scriptLines": [74, 79]}
+    },
+    {
+      "badge": {"id": 4, "symbol": "BADGE_ID_RELIC", "name": "Relic", "leader": "Fantina"},
+      "source": {"file": "res/field/maps/hearthome_city_gym_leader_room/scripts.s", "lines": [71, 84]},
+      "effects": [
+        {"op": "badge.give", "badge": "BADGE_ID_RELIC", "line": 71},
+        {"op": "trainer.defeat", "trainer": "TRAINER_CAMPER_DREW", "line": 73},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_ALLEN", "line": 74},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_CATHERINE", "line": 75},
+        {"op": "trainer.defeat", "trainer": "TRAINER_LASS_MOLLY", "line": 76},
+        {"op": "trainer.defeat", "trainer": "TRAINER_PICNICKER_CHEYENNE", "line": 77},
+        {"op": "trainer.defeat", "trainer": "TRAINER_SCHOOL_KID_CHANCE", "line": 78},
+        {"op": "trainer.defeat", "trainer": "TRAINER_SCHOOL_KID_MACKENZIE", "line": 79},
+        {"op": "trainer.defeat", "trainer": "TRAINER_YOUNGSTER_DONNY", "line": 80},
+        {"op": "var.set", "var": "VAR_ROUTE_209_GATE_TO_HEARTHOME_CITY_STATE", "value": 1, "line": 82},
+        {"op": "flag.set", "flag": "FLAG_HIDE_HEARTHOME_CITY_ROUTE_209_BLOCKADE", "line": 83},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_HEARTHOME_CITY_ROUTE_209_GATE_RIVAL", "line": 84}
+      ],
+      "conditionalReward": {"item": "ITEM_TM65", "quantity": 1, "receivedFlag": "FLAG_RECEIVED_FANTINA_TM65", "scriptLines": [88, 93]}
+    },
+    {
+      "badge": {"id": 5, "symbol": "BADGE_ID_MINE", "name": "Mine", "leader": "Byron"},
+      "source": {"file": "res/field/maps/canalave_city_gym/scripts.s", "lines": [31, 47]},
+      "effects": [
+        {"op": "badge.give", "badge": "BADGE_ID_MINE", "line": 31},
+        {"op": "trainer.defeat", "trainer": "TRAINER_BLACK_BELT_DAVID", "line": 33},
+        {"op": "trainer.defeat", "trainer": "TRAINER_WORKER_JACKSON", "line": 34},
+        {"op": "trainer.defeat", "trainer": "TRAINER_WORKER_GARY", "line": 35},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_CESAR", "line": 36},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_BREANNA", "line": 37},
+        {"op": "trainer.defeat", "trainer": "TRAINER_BLACK_BELT_RICKY", "line": 38},
+        {"op": "trainer.defeat", "trainer": "TRAINER_WORKER_GERARDO", "line": 39},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE", "line": 41},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_CANALAVE_CITY_RIVAL_LIBRARY", "line": 42},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_CANALAVE_LIBRARY_RIVAL", "line": 43},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_CANALAVE_LIBRARY_COUNTERPART", "line": 44},
+        {"op": "flag.clear", "flag": "FLAG_HIDE_CANALAVE_LIBRARY_ROWAN", "line": 45},
+        {"op": "var.set", "var": "VAR_CANALAVE_CITY_STATE", "value": 2, "line": 46},
+        {"op": "flag.set", "flag": "FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_ROWAN", "line": 47}
+      ],
+      "conditionalReward": {"item": "ITEM_TM91", "quantity": 1, "receivedFlag": "FLAG_RECEIVED_BYRON_TM91", "scriptLines": [51, 56]}
+    },
+    {
+      "badge": {"id": 6, "symbol": "BADGE_ID_ICICLE", "name": "Icicle", "leader": "Candice"},
+      "source": {"file": "res/field/maps/snowpoint_city_gym/scripts.s", "lines": [35, 44]},
+      "effects": [
+        {"op": "badge.give", "badge": "BADGE_ID_ICICLE", "line": 35},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_SERGIO", "line": 37},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_ISAIAH", "line": 38},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_ANTON", "line": 39},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_SAVANNAH", "line": 40},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_ALICIA", "line": 41},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_BRENNA", "line": 42},
+        {"op": "flag.set", "flag": "FLAG_HIDE_VEILSTONE_GALACTIC_GRUNTS", "line": 44}
+      ],
+      "conditionalReward": {"item": "ITEM_TM72", "quantity": 1, "receivedFlag": "FLAG_RECEIVED_CANDICE_TM72", "scriptLines": [48, 53]}
+    },
+    {
+      "badge": {"id": 7, "symbol": "BADGE_ID_BEACON", "name": "Beacon", "leader": "Volkner"},
+      "source": {"file": "res/field/maps/sunyshore_city_gym_room_3/scripts.s", "lines": [41, 51]},
+      "effects": [
+        {"op": "badge.give", "badge": "BADGE_ID_BEACON", "line": 41},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_ZACHERY", "line": 43},
+        {"op": "trainer.defeat", "trainer": "TRAINER_ACE_TRAINER_DESTINY", "line": 44},
+        {"op": "trainer.defeat", "trainer": "TRAINER_GUITARIST_JERRY", "line": 45},
+        {"op": "trainer.defeat", "trainer": "TRAINER_GUITARIST_PRESTON", "line": 46},
+        {"op": "trainer.defeat", "trainer": "TRAINER_GUITARIST_LONNIE", "line": 47},
+        {"op": "trainer.defeat", "trainer": "TRAINER_POKE_KID_MEGHAN", "line": 48},
+        {"op": "trainer.defeat", "trainer": "TRAINER_SCHOOL_KID_FORREST", "line": 49},
+        {"op": "trainer.defeat", "trainer": "TRAINER_SCHOOL_KID_TIERA", "line": 50},
+        {"op": "var.set", "var": "VAR_SUNYSHORE_CITY_STATE", "value": 2, "line": 51}
+      ],
+      "conditionalReward": {"item": "ITEM_TM57", "quantity": 1, "receivedFlag": "FLAG_RECEIVED_VOLKNER_TM57", "scriptLines": [57, 62]}
+    }
+  ]
+}

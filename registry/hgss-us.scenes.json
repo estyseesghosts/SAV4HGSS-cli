@@ -8,11 +8,11 @@
   "zone_events": "pokeheartgold/files/fielddata/eventdata/zone_event"
  },
  "counts": {
-  "total": 80,
-  "gym": 32,
-  "e4": 7,
-  "legendary": 13,
-  "event": 28
+  "total": 186,
+  "gym": 64,
+  "e4": 21,
+  "legendary": 22,
+  "event": 79
  },
  "scenes": [
   {
@@ -1569,6 +1569,11 @@
    },
    "ops": [
     {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
      "op": "location.warp",
      "map": 302,
      "warp": 0
@@ -1581,7 +1586,9 @@
     "y": 22,
     "badges_johto": 255,
     "badges_kanto": 0,
-    "flags_on": [],
+    "flags_on": [
+     "FLAG_DEFEATED_WILL"
+    ],
     "flags_off": []
    },
    "actor": {
@@ -1592,7 +1599,8 @@
    },
    "sources": [
     "273_T10R0301.json (room object)",
-    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)"
+    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)"
    ],
    "note": "Warp into the room; the member is a room object, talked to from the entrance tile."
   },
@@ -1608,6 +1616,16 @@
    },
    "ops": [
     {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
      "op": "location.warp",
      "map": 303,
      "warp": 0
@@ -1620,7 +1638,10 @@
     "y": 22,
     "badges_johto": 255,
     "badges_kanto": 0,
-    "flags_on": [],
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA"
+    ],
     "flags_off": []
    },
    "actor": {
@@ -1631,7 +1652,9 @@
    },
    "sources": [
     "274_T10R0401.json (room object)",
-    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)"
+    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)"
    ],
    "note": "Warp into the room; the member is a room object, talked to from the entrance tile."
   },
@@ -1647,6 +1670,21 @@
    },
    "ops": [
     {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 230,
+     "value": true
+    },
+    {
      "op": "location.warp",
      "map": 304,
      "warp": 0
@@ -1659,7 +1697,11 @@
     "y": 22,
     "badges_johto": 255,
     "badges_kanto": 0,
-    "flags_on": [],
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO"
+    ],
     "flags_off": []
    },
    "actor": {
@@ -1670,7 +1712,10 @@
    },
    "sources": [
     "275_T10R0501.json (room object)",
-    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)"
+    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the preceding battle win sets FLAG_DEFEATED_BRUNO)"
    ],
    "note": "Warp into the room; the member is a room object, talked to from the entrance tile."
   },
@@ -1686,6 +1731,26 @@
    },
    "ops": [
     {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 230,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 231,
+     "value": true
+    },
+    {
      "op": "location.warp",
      "map": 305,
      "warp": 0
@@ -1698,7 +1763,12 @@
     "y": 28,
     "badges_johto": 255,
     "badges_kanto": 0,
-    "flags_on": [],
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ],
     "flags_off": [],
     "spawn_after": {
      "x": 6,
@@ -1714,6 +1784,10 @@
    "sources": [
     "276_T10R0601.json (room object)",
     "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the preceding battle win sets FLAG_DEFEATED_BRUNO)",
+    "scr_seq_0823_T10R0501.s:64 (the preceding battle win sets FLAG_DEFEATED_KAREN)",
     "scr_seq_0597_T10R0601_hdr.s:10-14 (OnFrameTable entry, VAR_UNK_40C8 == 0)",
     "scr_seq_0824_T10R0601.s:12-33 (entry script: WalkNormalNorth 6)"
    ],
@@ -1743,11 +1817,21 @@
     "y": 22,
     "badges_johto": 255,
     "badges_kanto": 0,
-    "flags_on": [],
+    "flags_on": [
+     "FLAG_GAME_CLEAR",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ],
     "flags_off": []
    },
    "sources": [
-    "registry/presets/index.json hg-champion (real save on the Hall of Fame map)"
+    "registry/presets/index.json hg-champion (real save on the Hall of Fame map)",
+    "scr_seq_0820_T10R0201.s:63 (the battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the battle win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the battle win sets FLAG_DEFEATED_BRUNO)",
+    "scr_seq_0823_T10R0501.s:64 (the battle win sets FLAG_DEFEATED_KAREN)"
    ],
    "note": "Real played milestone."
   },
@@ -2648,6 +2732,265 @@
    "note": "The actor is placed by clearing its zone-event hide flag, and the map's own init script keeps it visible in this state (tools/scene_actor_check.py); the cutscene that normally clears the flag is not replayed."
   },
   {
+   "id": "legendary-lugia-ss",
+   "title": "Lugia, Whirl Islands B3F (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 579,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 279,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 260,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 267,
+     "value": true
+    },
+    {
+     "op": "variable.set",
+     "id": 16652,
+     "value": 6
+    },
+    {
+     "op": "variable.set",
+     "id": 16634,
+     "value": 2
+    },
+    {
+     "op": "inventory.quantity.set",
+     "item": 503,
+     "quantity": 1
+    },
+    {
+     "op": "location.warp",
+     "map": 244,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 244,
+    "warp": 0,
+    "x": 16,
+    "y": 38,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_UNK_104",
+     "FLAG_UNK_10B"
+    ],
+    "flags_off": [
+     "FLAG_HIDE_WHIRL_ISLAND_LUGIA",
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_CAUGHT_LUGIA"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_410C",
+      "value": 6
+     },
+     {
+      "name": "VAR_UNK_40FA",
+      "value": 2
+     }
+    ],
+    "items": [
+     {
+      "name": "ITEM_TIDAL_BELL",
+      "quantity": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_LUG_OBJ01",
+    "x": 16,
+    "z": 17,
+    "script": "_EV_scr_seq_D40R0107_000 + 1",
+    "hide_flag": "FLAG_HIDE_WHIRL_ISLAND_LUGIA"
+   },
+   "sources": [
+    "zone_event 230_D40R0107.json (SPRITE_LUG_OBJ01 and VAR_UNK_40FA == 1 coord at 16,36)",
+    "scr_seq_0104_D40R0107.s:75-82 (version 8/SS sets level 45 for Lugia)",
+    "scr_seq_0104_D40R0107.s:404,445-446 (the summon cutscene clears the hide flag, sets FLAG_UNK_10B and VAR_UNK_40FA = 2)",
+    "scr_seq_0928_T27R0501.s:807-816 (version 8/SS Kimono sequence gives ITEM_TIDAL_BELL and sets FLAG_UNK_104)",
+    "scr_seq_0928_T27R0501.s:863-867 (the end sets VAR_UNK_410C = 6 and VAR_UNK_40FA = 1)",
+    "registry/presets/ss-07-badges.json (7 badges, FLAG_CAUGHT_LUGIA clear, VAR_UNK_40FA = 0)",
+    "registry/hgss-us.warp-spawns.json map 244 MAP_WHIRL_ISLANDS_B3F_LUGIA_CAVE warp 0 tile (16,38)",
+    "registry/presets/ss-07-badges.json (SS, Johto 127, Kanto 0)"
+   ],
+   "note": "Post-Kimono, post-summoning SoulSilver state composed forward from ss-07-badges: the Dance Theater chain gives ITEM_TIDAL_BELL and FLAG_UNK_104, and the Whirl Islands coord cutscene clears the Lugia hide flag and sets VAR_UNK_40FA = 2. The battle itself has not happened yet."
+  },
+  {
+   "id": "legendary-ho-oh-ss",
+   "title": "Ho-Oh, Bell Tower roof (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 578,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 278,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 340,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 340,
+    "warp": 0,
+    "x": 15,
+    "y": 24,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_BELL_TOWER_HO_OH",
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_CAUGHT_HO_OH"
+    ],
+    "vars": [],
+    "items": []
+   },
+   "actor": {
+    "sprite": "SPRITE_HOU_OBJ01",
+    "x": 15,
+    "z": 16,
+    "script": "_EV_scr_seq_D17R0110_000 + 1",
+    "hide_flag": "FLAG_HIDE_BELL_TOWER_HO_OH"
+   },
+   "sources": [
+    "zone_event 311_D17R0110.json objects[5] (SPRITE_HOU_OBJ01 at 15,16)",
+    "scr_seq_0825_T10R0701.s:52,119 (the first Hall of Fame clears FLAG_HIDE_BELL_TOWER_HO_OH while FLAG_CAUGHT_HO_OH is unset)",
+    "scr_seq_0021_D17R0110.s:17-25,63-73 (OnLoad hides only while FLAG_ENGAGING_STATIC_POKEMON; version 8/SS sets level 70)",
+    "registry/presets/ss-champion.json (FLAG_GAME_CLEAR set, FLAG_HIDE_BELL_TOWER_HO_OH clear, FLAG_CAUGHT_HO_OH clear)",
+    "registry/hgss-us.warp-spawns.json map 340 MAP_BELL_TOWER_ROOF warp 0 tile (15,24)",
+    "registry/presets/ss-champion.json (SS, Johto 255, Kanto 0)"
+   ],
+   "note": "SoulSilver Ho-Oh is a post-Hall-of-Fame encounter: the first HoF script clears FLAG_HIDE_BELL_TOWER_HO_OH while FLAG_CAUGHT_HO_OH is unset, and ss-champion already records that exact state (level 70 in SS)."
+  },
+  {
+   "id": "legendary-rayquaza-ss",
+   "title": "Rayquaza, Embedded Tower (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 722,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 379,
+     "value": false
+    },
+    {
+     "op": "inventory.quantity.set",
+     "item": 532,
+     "quantity": 1
+    },
+    {
+     "op": "variable.set",
+     "id": 16633,
+     "value": 0
+    },
+    {
+     "op": "location.warp",
+     "map": 526,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 526,
+    "warp": 0,
+    "x": 16,
+    "y": 29,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_EMBEDDED_TOWER_RAYQUAZA",
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_CAUGHT_RAYQUAZA"
+    ],
+    "vars": [
+     {
+      "name": "VAR_SCENE_EMBEDDED_TOWER",
+      "value": 0
+     }
+    ],
+    "items": [
+     {
+      "name": "ITEM_JADE_ORB",
+      "quantity": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_FOLLOWER_MON_STATIC_RAYQUAZA",
+    "x": 16,
+    "z": 11,
+    "script": "_EV_scr_seq_D52R0103_000 + 1",
+    "hide_flag": "FLAG_HIDE_EMBEDDED_TOWER_RAYQUAZA"
+   },
+   "sources": [
+    "zone_event 478_D52R0103.json (static Rayquaza object at 16,11)",
+    "scr_seq_0135_D52R0103.s:16-25 (OnTransition clears the hide flag while VAR_SCENE_EMBEDDED_TOWER < 7)",
+    "scr_seq_0740_T01R0301.s:346 (Oak gives ITEM_JADE_ORB in the postgame lab)",
+    "registry/presets/ss-kanto-8.json (16 badges, FLAG_CAUGHT_RAYQUAZA clear)",
+    "registry/hgss-us.warp-spawns.json map 526 MAP_EMBEDDED_TOWER_RAYQUAZA_ROOM warp 0 tile (16,29)",
+    "registry/presets/ss-kanto-8.json (SS, Johto 255, Kanto 255)"
+   ],
+   "note": "Oak gives ITEM_JADE_ORB in the postgame lab; ss-kanto-8 already holds 16 badges and has FLAG_CAUGHT_RAYQUAZA clear, so the tower actor is staged without composing badge consequences or clearing capture flags."
+  },
+  {
    "id": "legendary-red",
    "title": "Red, Mt. Silver summit",
    "kind": "legendary",
@@ -2717,7 +3060,8 @@
      "FLAG_GOT_HM08"
     ],
     "flags_off": [
-     "FLAG_ENGAGING_STATIC_POKEMON"
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_UNK_25F"
     ],
     "vars": [
      {
@@ -2749,6 +3093,7 @@
    },
    "sources": [
     "zone_event 419_D41R0108.json (SPRITE_RED at 30,11)",
+    "scr_seq_0107_D41R0108.s:26 (Red's defeat sets FLAG_UNK_25F; it is clear before the encounter)",
     "fixtures/event-prereqs.json kanto-arc: FLAG_UNLOCKED_MT_SILVER=true at 16 badges",
     "census: Pokemon_SoulSilver16gyns.sav owns FLAG_UNLOCKED_MT_SILVER with Kanto 255",
     "scr_seq_0743_T02GYM0101.s:65 (Blue's defeat sets VAR_UNK_4096 = 1)",
@@ -2852,7 +3197,13 @@
     "y": 22,
     "badges_johto": 255,
     "badges_kanto": 0,
-    "flags_on": [],
+    "flags_on": [
+     "FLAG_GAME_CLEAR",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ],
     "flags_off": []
    },
    "sources": [
@@ -3404,7 +3755,7 @@
    "base_preset": "hg-kanto-4",
    "badges": {
     "johto": 255,
-    "kanto": 60
+    "kanto": 255
    },
    "ops": [
     {
@@ -3454,7 +3805,7 @@
     "x": 887,
     "y": 266,
     "badges_johto": 255,
-    "badges_kanto": 60,
+    "badges_kanto": 255,
     "flags_on": [
      "FLAG_UNLOCKED_MT_SILVER",
      "FLAG_UNLOCKED_WEST_KANTO",
@@ -4033,13 +4384,5548 @@
    "sources": [
     "scr_seq_0701_T27R0501_hdr.s:12-14 (OnFrameTable: VAR_UNK_410C == 4 runs scr_seq_T27R0501_016)",
     "scr_seq_0928_T27R0501.s:713-797 (the cutscene and ZUKI/NAOKO/MIKI/SAYO/KUNI)",
-    "scr_seq_0928_T27R0501.s:862-865 (the end hides the dancers and moves VAR_UNK_410C to 6)",
+    "scr_seq_0928_T27R0501.s:863-867 (the end hides the dancers, sets VAR_UNK_410C = 6 and VAR_UNK_40FA = 1)",
     "scr_seq_0920_T27.s:121 (VAR_UNK_410C = 4 is the city's post-dance state)",
     "083_T27R0501.json five SPRITE_DANCER objects on FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRLS and one on FLAG_UNK_23B",
     "scr_seq_0928_T27R0501.s:721,911-917 (the cutscene applies _0BF4: north 5, west 4, north 5, east 4)",
     "registry/hgss-us.warp-spawns.json map 86 MAP_ECRUTEAK_DANCE_THEATER warp 0 tile (7,17)"
    ],
    "note": "The five battles are one scripted sequence; setting 410C = 4 makes the map run it on load, with the girls visible."
+  },
+  {
+   "id": "event-ss-radio-tower-proton",
+   "title": "Radio Tower 4F (Executive Proton)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16503,
+     "value": 4
+    },
+    {
+     "op": "flag.set",
+     "id": 439,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 188,
+     "warp": 3
+    }
+   ],
+   "expect": {
+    "map": 188,
+    "warp": 3,
+    "x": 23,
+    "y": 5,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_ROCKET_TAKEOVER_1"
+    ],
+    "vars": [
+     {
+      "name": "VAR_SCENE_ROCKET_TAKEOVER",
+      "value": 4
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_RKANBUM3",
+    "x": 23,
+    "z": 8,
+    "script": "std_trainer(TRAINER_EXECUTIVE_PROTON_PROTON_2)",
+    "hide_flag": "FLAG_HIDE_ROCKET_TAKEOVER_1"
+   },
+   "sources": [
+    "scr_seq_0032_D23R0104.s:19-25 (the 4F transition sets both takeover hide flags and clears hide flag 1 at VAR_SCENE_ROCKET_TAKEOVER == 4)",
+    "181_D23R0104.json objects[] SPRITE_RKANBUM3 at (23,8) FLAG_HIDE_ROCKET_TAKEOVER_1 std_trainer(TRAINER_EXECUTIVE_PROTON_PROTON_2)",
+    "scr_seq_0029_D23R0101.s:458 (the Radio Tower 1F entrance rival sets VAR_SCENE_ROCKET_TAKEOVER = 4)",
+    "scr_seq_0029_D23R0101.s:371-373 (that cutscene clears the Rocket costume before the executives)",
+    "registry/presets/ss-07-badges.json (VAR_SCENE_ROCKET_TAKEOVER = 2, FLAG_HIDE_ROCKET_TAKEOVER_1 set)",
+    "registry/hgss-us.warp-spawns.json map 188 MAP_GOLDENROD_RADIO_TOWER_4F warp 3 tile (23,5)"
+   ],
+   "note": "Forward from the played 7-badge SS takeover checkpoint: the entrance rival writes var 4, and the 4F transition reveals Proton. Warp 3 is the elevator arrival three tiles north of him."
+  },
+  {
+   "id": "event-ss-radio-tower-ariana",
+   "title": "Radio Tower 5F (Executive Ariana)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16503,
+     "value": 4
+    },
+    {
+     "op": "flag.set",
+     "id": 439,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 189,
+     "warp": 1
+    }
+   ],
+   "expect": {
+    "map": 189,
+    "warp": 1,
+    "x": 13,
+    "y": 2,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_ROCKET_TAKEOVER_1"
+    ],
+    "vars": [
+     {
+      "name": "VAR_SCENE_ROCKET_TAKEOVER",
+      "value": 4
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_RKANBUW",
+    "x": 11,
+    "z": 4,
+    "script": "std_trainer(TRAINER_EXECUTIVE_ARIANA_ARIANA)",
+    "hide_flag": "FLAG_HIDE_ROCKET_TAKEOVER_1"
+   },
+   "sources": [
+    "scr_seq_0033_D23R0105.s:14-20 (the 5F transition sets hide flag 1 and clears it at VAR_SCENE_ROCKET_TAKEOVER == 4)",
+    "182_D23R0105.json objects[] SPRITE_RKANBUW at (11,4) FLAG_HIDE_ROCKET_TAKEOVER_1 std_trainer(TRAINER_EXECUTIVE_ARIANA_ARIANA)",
+    "scr_seq_0029_D23R0101.s:458 (the Radio Tower 1F entrance rival sets VAR_SCENE_ROCKET_TAKEOVER = 4)",
+    "scr_seq_0029_D23R0101.s:371-373 (that cutscene clears the Rocket costume before the executives)",
+    "registry/presets/ss-07-badges.json (VAR_SCENE_ROCKET_TAKEOVER = 2, FLAG_HIDE_ROCKET_TAKEOVER_1 set)",
+    "registry/hgss-us.warp-spawns.json map 189 MAP_GOLDENROD_RADIO_TOWER_5F warp 1 tile (13,2)"
+   ],
+   "note": "Forward from the played 7-badge SS takeover checkpoint: the entrance rival writes var 4, and the 5F transition reveals Ariana. Warp 1 is the elevator arrival."
+  },
+  {
+   "id": "gym-ss-01-zephyr-before",
+   "title": "MAP_VIOLET_GYM (Falkner), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-00-starter",
+   "badges": {
+    "johto": 0,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 745,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 135,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 135,
+    "warp": 0,
+    "x": 15,
+    "y": 28,
+    "badges_johto": 0,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_VIOLET_GYM_FALKNER"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER1",
+    "x": 15,
+    "z": 4,
+    "script": "_EV_scr_seq_T22GYM0101_001 + 1",
+    "hide_flag": "FLAG_HIDE_VIOLET_GYM_FALKNER"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 0 ZEPHYR (scr_seq_0859_T22GYM0101.s:75)",
+    "131_T22GYM0101.json objects[] SPRITE_GSLEADER1 at (15,4) flag FLAG_HIDE_VIOLET_GYM_FALKNER script _EV_scr_seq_T22GYM0101_001 + 1",
+    "registry/hgss-us.warp-spawns.json map 135 MAP_VIOLET_GYM warp 0 tile (15,28)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-00-starter.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-01-zephyr-after",
+   "title": "MAP_VIOLET_GYM (Falkner), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-01-badges",
+   "badges": {
+    "johto": 1,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 135,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 135,
+    "warp": 0,
+    "x": 15,
+    "y": 28,
+    "badges_johto": 1,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER1",
+    "x": 15,
+    "z": 4,
+    "script": "_EV_scr_seq_T22GYM0101_001 + 1",
+    "hide_flag": "FLAG_HIDE_VIOLET_GYM_FALKNER"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 0 ZEPHYR (scr_seq_0859_T22GYM0101.s:75)",
+    "131_T22GYM0101.json objects[] SPRITE_GSLEADER1 at (15,4) flag FLAG_HIDE_VIOLET_GYM_FALKNER script _EV_scr_seq_T22GYM0101_001 + 1",
+    "registry/hgss-us.warp-spawns.json map 135 MAP_VIOLET_GYM warp 0 tile (15,28)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-01-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-02-hive-before",
+   "title": "MAP_AZALEA_GYM (Bugsy), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-01-badges",
+   "badges": {
+    "johto": 1,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 746,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 180,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 180,
+    "warp": 0,
+    "x": 9,
+    "y": 37,
+    "badges_johto": 1,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_AZALEA_GYM_BUGSY"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER2",
+    "x": 9,
+    "z": 5,
+    "script": "_EV_scr_seq_T23GYM0102_001 + 1",
+    "hide_flag": "FLAG_HIDE_AZALEA_GYM_BUGSY"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 1 HIVE (scr_seq_0869_T23GYM0102.s:82)",
+    "173_T23GYM0102.json objects[] SPRITE_GSLEADER2 at (9,5) flag FLAG_HIDE_AZALEA_GYM_BUGSY script _EV_scr_seq_T23GYM0102_001 + 1",
+    "registry/hgss-us.warp-spawns.json map 180 MAP_AZALEA_GYM warp 0 tile (9,37)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-01-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-02-hive-after",
+   "title": "MAP_AZALEA_GYM (Bugsy), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-02-badges",
+   "badges": {
+    "johto": 3,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 180,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 180,
+    "warp": 0,
+    "x": 9,
+    "y": 37,
+    "badges_johto": 3,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER2",
+    "x": 9,
+    "z": 5,
+    "script": "_EV_scr_seq_T23GYM0102_001 + 1",
+    "hide_flag": "FLAG_HIDE_AZALEA_GYM_BUGSY"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 1 HIVE (scr_seq_0869_T23GYM0102.s:82)",
+    "173_T23GYM0102.json objects[] SPRITE_GSLEADER2 at (9,5) flag FLAG_HIDE_AZALEA_GYM_BUGSY script _EV_scr_seq_T23GYM0102_001 + 1",
+    "registry/hgss-us.warp-spawns.json map 180 MAP_AZALEA_GYM warp 0 tile (9,37)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-02-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-03-plain-before",
+   "title": "MAP_GOLDENROD_GYM (Whitney), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-02-badges",
+   "badges": {
+    "johto": 3,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 748,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 137,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 137,
+    "warp": 0,
+    "x": 6,
+    "y": 25,
+    "badges_johto": 3,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_GOLDENROD_GYM_WHITNEY"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER3",
+    "x": 13,
+    "z": 4,
+    "script": "_EV_scr_seq_T25GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_GOLDENROD_GYM_WHITNEY"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 2 PLAIN (scr_seq_0886_T25GYM0101.s:125)",
+    "133_T25GYM0101.json objects[] SPRITE_GSLEADER3 at (13,4) flag FLAG_HIDE_GOLDENROD_GYM_WHITNEY script _EV_scr_seq_T25GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 137 MAP_GOLDENROD_GYM warp 0 tile (6,25)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-02-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-04-fog-after",
+   "title": "MAP_ECRUTEAK_GYM (Morty), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-04-badges",
+   "badges": {
+    "johto": 15,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 80,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 80,
+    "warp": 0,
+    "x": 16,
+    "y": 53,
+    "badges_johto": 15,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER4",
+    "x": 10,
+    "z": 8,
+    "script": "_EV_scr_seq_T27GYM0101_001 + 1",
+    "hide_flag": "FLAG_HIDE_ECRUTEAK_GYM_MORTY"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 3 FOG (scr_seq_0922_T27GYM0101.s:115)",
+    "077_T27GYM0101.json objects[] SPRITE_GSLEADER4 at (10,8) flag FLAG_HIDE_ECRUTEAK_GYM_MORTY script _EV_scr_seq_T27GYM0101_001 + 1",
+    "registry/hgss-us.warp-spawns.json map 80 MAP_ECRUTEAK_GYM warp 0 tile (16,53)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-04-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-05-storm-before",
+   "title": "MAP_CIANWOOD_GYM (Chuck), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-04-badges",
+   "badges": {
+    "johto": 15,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 747,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 139,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 139,
+    "warp": 0,
+    "x": 13,
+    "y": 19,
+    "badges_johto": 15,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_CIANWOOD_GYM_CHUCK"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER5",
+    "x": 13,
+    "z": 10,
+    "script": "_EV_scr_seq_T24GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_CIANWOOD_GYM_CHUCK"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 4 STORM (scr_seq_0877_T24GYM0101.s:40)",
+    "135_T24GYM0101.json objects[] SPRITE_GSLEADER5 at (13,10) flag FLAG_HIDE_CIANWOOD_GYM_CHUCK script _EV_scr_seq_T24GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 139 MAP_CIANWOOD_GYM warp 0 tile (13,19)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-04-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-07-glacier-after",
+   "title": "MAP_MAHOGANY_GYM_LEADER_ROOM (Pryce), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 140,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 140,
+    "warp": 0,
+    "x": 5,
+    "y": 19,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER7",
+    "x": 7,
+    "z": 4,
+    "script": "_EV_scr_seq_T28GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_MAHOGANY_GYM_PRYCE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 6 GLACIER (scr_seq_0932_T28GYM0101.s:87)",
+    "136_T28GYM0101.json objects[] SPRITE_GSLEADER7 at (7,4) flag FLAG_HIDE_MAHOGANY_GYM_PRYCE script _EV_scr_seq_T28GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 140 MAP_MAHOGANY_GYM_LEADER_ROOM warp 0 tile (5,19)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-07-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-08-rising-before",
+   "title": "MAP_BLACKTHORN_GYM (Clair), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 751,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 141,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 141,
+    "warp": 0,
+    "x": 13,
+    "y": 87,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_BLACKTHORN_GYM_CLAIR"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER8",
+    "x": 12,
+    "z": 3,
+    "script": "_EV_scr_seq_T30GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_BLACKTHORN_GYM_CLAIR"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 7 RISING (scr_seq_0112_D44R0103.s:152)",
+    "137_T30GYM0101.json objects[] SPRITE_GSLEADER8 at (12,3) flag FLAG_HIDE_BLACKTHORN_GYM_CLAIR script _EV_scr_seq_T30GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 141 MAP_BLACKTHORN_GYM warp 0 tile (13,87)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-07-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-08-rising-after",
+   "title": "MAP_BLACKTHORN_GYM (Clair), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 141,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 141,
+    "warp": 0,
+    "x": 13,
+    "y": 87,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER8",
+    "x": 12,
+    "z": 3,
+    "script": "_EV_scr_seq_T30GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_BLACKTHORN_GYM_CLAIR"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 7 RISING (scr_seq_0112_D44R0103.s:152)",
+    "137_T30GYM0101.json objects[] SPRITE_GSLEADER8 at (12,3) flag FLAG_HIDE_BLACKTHORN_GYM_CLAIR script _EV_scr_seq_T30GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 141 MAP_BLACKTHORN_GYM warp 0 tile (13,87)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "e4-ss-before",
+   "title": "Pokemon League entrance, before the Elite Four (SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 300,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 300,
+    "warp": 0,
+    "x": 11,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_GAME_CLEAR",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ]
+   },
+   "sources": [
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)",
+    "registry/hgss-us.warp-spawns.json map 300 MAP_POKEMON_LEAGUE_ENTRANCE warp 0 tile (11,25)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "e4-ss-after",
+   "title": "Champion beaten (Hall of Fame) (SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 306,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 306,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_GAME_CLEAR",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ],
+    "flags_off": []
+   },
+   "sources": [
+    "scr_seq_0820_T10R0201.s:63 (the battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the battle win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the battle win sets FLAG_DEFEATED_BRUNO)",
+    "scr_seq_0823_T10R0501.s:64 (the battle win sets FLAG_DEFEATED_KAREN)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-hall-of-fame",
+   "title": "Hall of Fame (champion) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 306,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 306,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_GAME_CLEAR",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ],
+    "flags_off": []
+   },
+   "sources": [
+    "registry/hgss-us.warp-spawns.json map 306 MAP_POKEMON_LEAGUE_HALL_OF_FAME warp 0 tile (6,22)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-mt-silver",
+   "title": "Route 28 (the road to Mt. Silver) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 299,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 300,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 389,
+     "value": true
+    },
+    {
+     "op": "variable.set",
+     "id": 16534,
+     "value": 2
+    },
+    {
+     "op": "variable.set",
+     "id": 16656,
+     "value": 2
+    },
+    {
+     "op": "variable.set",
+     "id": 16673,
+     "value": 1
+    },
+    {
+     "op": "inventory.quantity.set",
+     "item": 427,
+     "quantity": 1
+    },
+    {
+     "op": "location.warp",
+     "map": 32,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 32,
+    "warp": 0,
+    "x": 887,
+    "y": 266,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_UNLOCKED_MT_SILVER",
+     "FLAG_UNLOCKED_WEST_KANTO",
+     "FLAG_GOT_HM08"
+    ],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_UNK_4096",
+      "value": 2
+     },
+     {
+      "name": "VAR_UNK_4110",
+      "value": 2
+     },
+     {
+      "name": "VAR_UNK_4121",
+      "value": 1
+     }
+    ],
+    "items": [
+     {
+      "name": "ITEM_HM08",
+      "quantity": 1
+     }
+    ]
+   },
+   "sources": [
+    "fixtures/event-prereqs.json kanto-arc (FLAG_UNLOCKED_MT_SILVER at 16 badges)",
+    "scr_seq_0743_T02GYM0101.s:65 (Blue's defeat sets VAR_UNK_4096 = 1)",
+    "scr_seq_0514_T02_hdr.s:13 (Viridian header runs scr_seq_T02_011 while VAR_UNK_4096 == 1)",
+    "scr_seq_0741_T02.s:42-44 (FLAG_UNLOCKED_WEST_KANTO, VAR_UNK_4121 = 1)",
+    "scr_seq_0741_T02.s:48-51 (Oak's call, VAR_UNK_4096 = 2)",
+    "scr_seq_0740_T01R0301.s:95-96,198-208 (Oak gives HM08; VAR_UNK_4110 = 2, FLAG_UNLOCKED_MT_SILVER, FLAG_GOT_HM08)",
+    "scr_seq_0213_R22R0101.s:19-23,388 (the Route 22 policemen read both unlock flags)",
+    "zone_event 270_R22R0101.json coords (VAR_UNK_4121 == 0 west path, VAR_UNK_4110 == 1 north gate)",
+    "registry/hgss-us.warp-spawns.json map 32 MAP_ROUTE_28 warp 0 tile (887,266)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "legendary-red-ss",
+   "title": "Red, Mt. Silver summit (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 299,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 300,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 389,
+     "value": true
+    },
+    {
+     "op": "variable.set",
+     "id": 16534,
+     "value": 2
+    },
+    {
+     "op": "variable.set",
+     "id": 16656,
+     "value": 2
+    },
+    {
+     "op": "variable.set",
+     "id": 16673,
+     "value": 1
+    },
+    {
+     "op": "inventory.quantity.set",
+     "item": 427,
+     "quantity": 1
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 465,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 465,
+    "warp": 0,
+    "x": 30,
+    "y": 36,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_UNLOCKED_MT_SILVER",
+     "FLAG_UNLOCKED_WEST_KANTO",
+     "FLAG_GOT_HM08"
+    ],
+    "flags_off": [
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_UNK_25F"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_4096",
+      "value": 2
+     },
+     {
+      "name": "VAR_UNK_4110",
+      "value": 2
+     },
+     {
+      "name": "VAR_UNK_4121",
+      "value": 1
+     }
+    ],
+    "items": [
+     {
+      "name": "ITEM_HM08",
+      "quantity": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_RED",
+    "x": 30,
+    "z": 11,
+    "script": "_EV_scr_seq_D41R0108_000 + 1",
+    "hide_flag": "FLAG_UNK_25F"
+   },
+   "sources": [
+    "zone_event 419_D41R0108.json (SPRITE_RED at 30,11)",
+    "scr_seq_0107_D41R0108.s:26 (Red's defeat sets FLAG_UNK_25F; it is clear before the encounter)",
+    "fixtures/event-prereqs.json kanto-arc: FLAG_UNLOCKED_MT_SILVER=true at 16 badges",
+    "census: Pokemon_SoulSilver16gyns.sav owns FLAG_UNLOCKED_MT_SILVER with Kanto 255",
+    "scr_seq_0743_T02GYM0101.s:65 (Blue's defeat sets VAR_UNK_4096 = 1)",
+    "scr_seq_0514_T02_hdr.s:13 (Viridian header runs scr_seq_T02_011 while VAR_UNK_4096 == 1)",
+    "scr_seq_0741_T02.s:42-44 (FLAG_UNLOCKED_WEST_KANTO, VAR_UNK_4121 = 1)",
+    "scr_seq_0741_T02.s:48-51 (Oak's call, VAR_UNK_4096 = 2)",
+    "scr_seq_0740_T01R0301.s:95-96,198-208 (Oak gives HM08; VAR_UNK_4110 = 2, FLAG_UNLOCKED_MT_SILVER, FLAG_GOT_HM08)",
+    "scr_seq_0213_R22R0101.s:19-23,388 (the Route 22 policemen read both unlock flags)",
+    "zone_event 270_R22R0101.json coords (VAR_UNK_4121 == 0 west path, VAR_UNK_4110 == 1 north gate)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "e4-ss-will",
+   "title": "Elite Four: Will (SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 301,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 301,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBIGFOUR1",
+    "x": 6,
+    "z": 10,
+    "script": "_EV_scr_seq_T10R0201_001 + 1"
+   },
+   "sources": [
+    "272_T10R0201.json (room object)",
+    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "e4-ss-koga",
+   "title": "Elite Four: Koga (SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 302,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 302,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_DEFEATED_WILL"
+    ],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBIGFOUR2",
+    "x": 6,
+    "z": 11,
+    "script": "_EV_scr_seq_T10R0301_001 + 1"
+   },
+   "sources": [
+    "273_T10R0301.json (room object)",
+    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "e4-ss-bruno",
+   "title": "Elite Four: Bruno (SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 303,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 303,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA"
+    ],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBIGFOUR3",
+    "x": 6,
+    "z": 10,
+    "script": "_EV_scr_seq_T10R0401_001 + 1"
+   },
+   "sources": [
+    "274_T10R0401.json (room object)",
+    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "e4-ss-karen",
+   "title": "Elite Four: Karen (SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 230,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 304,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 304,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO"
+    ],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBIGFOUR4",
+    "x": 6,
+    "z": 10,
+    "script": "_EV_scr_seq_T10R0501_001 + 1"
+   },
+   "sources": [
+    "275_T10R0501.json (room object)",
+    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the preceding battle win sets FLAG_DEFEATED_BRUNO)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "e4-ss-lance",
+   "title": "Champion: Lance (SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 230,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 231,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 305,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 305,
+    "warp": 0,
+    "x": 6,
+    "y": 28,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ],
+    "flags_off": [],
+    "spawn_after": {
+     "x": 6,
+     "y": 22
+    }
+   },
+   "actor": {
+    "sprite": "SPRITE_WATARU",
+    "x": 6,
+    "z": 6,
+    "script": 0
+   },
+   "sources": [
+    "276_T10R0601.json (room object)",
+    "docs/archive/state-log.md F14 (E4 rooms have no story guard for the battle)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the preceding battle win sets FLAG_DEFEATED_BRUNO)",
+    "scr_seq_0823_T10R0501.s:64 (the preceding battle win sets FLAG_DEFEATED_KAREN)",
+    "scr_seq_0597_T10R0601_hdr.s:10-14 (OnFrameTable entry, VAR_UNK_40C8 == 0)",
+    "scr_seq_0824_T10R0601.s:12-33 (entry script: WalkNormalNorth 6)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-starter",
+   "title": "New Bark Town, Elm's lab (starter) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-00-starter",
+   "badges": {
+    "johto": 0,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 61,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 61,
+    "warp": 0,
+    "x": 4,
+    "y": 14,
+    "badges_johto": 0,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "sources": [
+    "zone_event for MAP_NEW_BARK_ELMS_LAB_1F",
+    "registry/hgss-us.warp-spawns.json map 61 MAP_NEW_BARK_ELMS_LAB_1F warp 0 tile (4,14)",
+    "registry/presets/ss-00-starter.json (played SoulSilver milestone)"
+   ],
+   "note": "The played SS starter save itself: 0 badges, Totodile, Elm's lab position and VAR_SCENE_ELMS_LAB = 1."
+  },
+  {
+   "id": "event-ss-sprout-tower",
+   "title": "Sprout Tower 3F (Elder Li battle) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-00-starter",
+   "badges": {
+    "johto": 0,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 118,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 156,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 156,
+    "warp": 0,
+    "x": 15,
+    "y": 27,
+    "badges_johto": 0,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_UNK_076"
+    ]
+   },
+   "sources": [
+    "zone_event 151_D15R0103.json object SPRITE_CHOUROU at (12,9) with FLAG_NOTHING",
+    "scr_seq_0018_D15R0103.s:111-118 (Elder Li's talk script and TRAINER_ELDER_LI)",
+    "scr_seq_0018_D15R0103.s:124 (the win sets FLAG_UNK_076, which the battle branch tests)",
+    "registry/hgss-us.warp-spawns.json map 156 MAP_SPROUT_TOWER_3F warp 0 tile (15,27)",
+    "registry/presets/ss-00-starter.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-slowpoke-well",
+   "title": "Slowpoke Well B2F (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-01-badges",
+   "badges": {
+    "johto": 1,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 181,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 181,
+    "warp": 0,
+    "x": 13,
+    "y": 20,
+    "badges_johto": 1,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "sources": [
+    "zone_event 174_D26R0103.json",
+    "registry/hgss-us.warp-spawns.json map 181 MAP_SLOWPOKE_WELL_B2F warp 0 tile (13,20)",
+    "registry/presets/ss-01-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-ilex-forest",
+   "title": "Ilex Forest (Farfetch'd and Cut) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-02-badges",
+   "badges": {
+    "johto": 3,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 117,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 117,
+    "warp": 0,
+    "x": 15,
+    "y": 80,
+    "badges_johto": 3,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "sources": [
+    "zone_event 114_D36R0101.json",
+    "registry/hgss-us.warp-spawns.json map 117 MAP_ILEX_FOREST warp 0 tile (15,80)",
+    "registry/presets/ss-02-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-rival-azalea",
+   "title": "Azalea Town (rival battle) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-02-badges",
+   "badges": {
+    "johto": 3,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16501,
+     "value": 1
+    },
+    {
+     "op": "location.warp",
+     "map": 74,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 74,
+    "warp": 0,
+    "x": 392,
+    "y": 462,
+    "badges_johto": 3,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_UNK_4075",
+      "value": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSRIVEL",
+    "x": 384,
+    "z": 448,
+    "script": 0,
+    "hide_flag": null
+   },
+   "sources": [
+    "scr_seq_0866_T23.s:54-116 (cutscene and SILVER_7/10/SILVER)",
+    "scr_seq_0866_T23.s:125 (the win sets VAR_UNK_4075 = 2)",
+    "scr_seq_0060_D26R0102.s:88 (Slowpoke Well sets VAR_UNK_4075 = 1, the armed state)",
+    "071_T23.json objects SPRITE_GSRIVEL at (384,448) with FLAG_NOTHING; coord (395,462) 1x5 while VAR_UNK_4075 == 1",
+    "scr_seq_0639_T23_hdr.s:10 (OnTransition scr_seq_T23_004 only clears the civilian flags)",
+    "registry/hgss-us.warp-spawns.json map 74 MAP_AZALEA warp 0 tile (392,462)",
+    "registry/presets/ss-02-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-lake-of-rage",
+   "title": "Lake of Rage (red Gyarados) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-04-badges",
+   "badges": {
+    "johto": 15,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 483,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 362,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 88,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 88,
+    "warp": 0,
+    "x": 497,
+    "y": 42,
+    "badges_johto": 15,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_LAKE_OF_RAGE_RED_GYARADOS",
+     "FLAG_CAUGHT_RED_GYARADOS"
+    ]
+   },
+   "sources": [
+    "zone_event 085_T29.json object SPRITE_RGYARADOSU at 525,71",
+    "scr_seq_0938_T29.s:135 (the scene's own hide-flag write)",
+    "registry/hgss-us.warp-spawns.json map 88 MAP_LAKE_OF_RAGE warp 0 tile (497,42)",
+    "registry/presets/ss-04-badges.json (played SoulSilver milestone)",
+    "registry/presets/ss-04-badges.json (FLAG_GOT_RED_SCALE clear, FLAG_CAUGHT_RED_GYARADOS clear, FLAG_HIDE_LAKE_OF_RAGE_RED_GYARADOS clear)"
+   ],
+   "note": "State + spawn from the played 4-badge SS base, which is before FLAG_GOT_RED_SCALE and before the red Gyarados capture; the zone-event hide flag is already clear."
+  },
+  {
+   "id": "event-ss-ice-path",
+   "title": "Ice Path 1F (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 120,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 120,
+    "warp": 0,
+    "x": 11,
+    "y": 58,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "sources": [
+    "zone_event 117_D39R0101.json",
+    "registry/hgss-us.warp-spawns.json map 120 MAP_ICE_PATH_1F warp 0 tile (11,58)",
+    "registry/presets/ss-07-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-petrel-radio-tower",
+   "title": "Radio Tower 5F (Petrel reveal) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16503,
+     "value": 4
+    },
+    {
+     "op": "location.warp",
+     "map": 189,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 189,
+    "warp": 0,
+    "x": 3,
+    "y": 5,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_SCENE_ROCKET_TAKEOVER",
+      "value": 4
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSGENTLEMAN",
+    "x": 5,
+    "z": 13,
+    "script": "_EV_scr_seq_D23R0105_002 + 1",
+    "hide_flag": "FLAG_HIDE_RADIO_TOWER_5F_OFFICE_DIRECTOR"
+   },
+   "sources": [
+    "scr_seq_0033_D23R0105.s:30-39 (the talk branch requires VAR_SCENE_ROCKET_TAKEOVER == 4)",
+    "scr_seq_0033_D23R0105.s:100-135 (hides the director, shows Petrel, battles, gives ITEM_BASEMENT_KEY)",
+    "182_D23R0105.json SPRITE_GSGENTLEMAN and SPRITE_RKANBUM2 both at (5,13) with script _002; the director's flag is the visible one",
+    "scr_seq_0029_D23R0101.s:457 (the tower-entrance rival sets VAR_SCENE_ROCKET_TAKEOVER = 4)",
+    "registry/hgss-us.warp-spawns.json map 189 MAP_GOLDENROD_RADIO_TOWER_5F warp 0 tile (3,5)",
+    "registry/presets/ss-07-badges.json (played SoulSilver milestone)",
+    "scr_seq_0033_D23R0105.s:14-20 (the 5F transition clears FLAG_HIDE_ROCKET_TAKEOVER_1 at VAR_SCENE_ROCKET_TAKEOVER == 4)",
+    "scr_seq_0029_D23R0101.s:371-373,458 (the 1F entrance rival removes the costume and sets var 4)"
+   ],
+   "note": "Forward from ss-07-badges (VAR_SCENE_ROCKET_TAKEOVER = 2): the 1F entrance rival writes var 4, which is the gate on the disguised director's talk script. The 5F transition clears FLAG_HIDE_ROCKET_TAKEOVER_1 at var 4."
+  },
+  {
+   "id": "event-ss-archer-radio-tower",
+   "title": "Radio Tower observation deck (Archer) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16503,
+     "value": 4
+    },
+    {
+     "op": "flag.set",
+     "id": 439,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 190,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 190,
+    "warp": 0,
+    "x": 8,
+    "y": 12,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_ROCKET_TAKEOVER_1"
+    ],
+    "vars": [
+     {
+      "name": "VAR_SCENE_ROCKET_TAKEOVER",
+      "value": 4
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_RKANBUM",
+    "x": 8,
+    "z": 3,
+    "script": "_EV_scr_seq_D23R0106_001 + 1",
+    "hide_flag": "FLAG_HIDE_ROCKET_TAKEOVER_1"
+   },
+   "sources": [
+    "scr_seq_0034_D23R0106.s:11-20 (the transition sets both takeover flags, then clears them only at VAR_SCENE_ROCKET_TAKEOVER == 4)",
+    "scr_seq_0034_D23R0106.s:22-28 (the talk script is the Archer battle)",
+    "183_D23R0106.json SPRITE_RKANBUM at (8,3) FLAG_HIDE_ROCKET_TAKEOVER_1",
+    "registry/hgss-us.warp-spawns.json map 190 MAP_GOLDENROD_RADIO_TOWER_OBSERVATION_DECK warp 0 tile (8,12)",
+    "registry/presets/ss-07-badges.json (played SoulSilver milestone)",
+    "scr_seq_0034_D23R0106.s:12-20 (the observation-deck transition clears both takeover hide flags at var 4)",
+    "scr_seq_0034_D23R0106.s:75-87 (version 8/SS gives ITEM_SILVER_WING and sets FLAG_UNK_094 on the Archer win)",
+    "scr_seq_0029_D23R0101.s:371-373,458 (the 1F entrance rival removes the costume and sets var 4)"
+   ],
+   "note": "Forward from ss-07-badges (VAR_SCENE_ROCKET_TAKEOVER = 2): the 1F entrance rival writes var 4, and the observation-deck transition clears both takeover hide flags at var 4, showing Archer. Winning gives ITEM_SILVER_WING in SS."
+  },
+  {
+   "id": "event-ss-kimono-battles",
+   "title": "Ecruteak Dance Theater (five Kimono Girl battles) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16652,
+     "value": 4
+    },
+    {
+     "op": "flag.set",
+     "id": 572,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 571,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 86,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 86,
+    "warp": 0,
+    "x": 7,
+    "y": 17,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRLS",
+     "FLAG_UNK_23B"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_410C",
+      "value": 4
+     }
+    ],
+    "spawn_after": {
+     "x": 7,
+     "y": 7
+    }
+   },
+   "actor": {
+    "sprite": "SPRITE_DANCER",
+    "x": 2,
+    "z": 6,
+    "script": "_EV_scr_seq_T27R0501_005 + 1",
+    "hide_flag": "FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRLS"
+   },
+   "sources": [
+    "scr_seq_0701_T27R0501_hdr.s:12-14 (OnFrameTable: VAR_UNK_410C == 4 runs scr_seq_T27R0501_016)",
+    "scr_seq_0928_T27R0501.s:713-797 (the cutscene and ZUKI/NAOKO/MIKI/SAYO/KUNI)",
+    "scr_seq_0928_T27R0501.s:863-867 (the end hides the dancers, sets VAR_UNK_410C = 6 and VAR_UNK_40FA = 1)",
+    "scr_seq_0920_T27.s:121 (VAR_UNK_410C = 4 is the city's post-dance state)",
+    "083_T27R0501.json five SPRITE_DANCER objects on FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRLS and one on FLAG_UNK_23B",
+    "scr_seq_0928_T27R0501.s:721,911-917 (the cutscene applies _0BF4: north 5, west 4, north 5, east 4)",
+    "registry/hgss-us.warp-spawns.json map 86 MAP_ECRUTEAK_DANCE_THEATER warp 0 tile (7,17)",
+    "registry/presets/ss-07-badges.json (played SoulSilver milestone)",
+    "scr_seq_0928_T27R0501.s:807-816 (version 8/SS gives ITEM_TIDAL_BELL and sets FLAG_UNK_104 after the five battles)"
+   ],
+   "note": "Forward from ss-07-badges (VAR_UNK_410C = 3): setting 410C = 4 runs the frame-table cutscene with the five Kimono Girl battles on load. In SS the end of that chain gives ITEM_TIDAL_BELL and sets FLAG_UNK_104, which is the Lugia bell (scr_seq_0928_T27R0501.s:807-816)."
+  },
+  {
+   "id": "event-ss-dragons-den-shrine",
+   "title": "Dragons Den shrine (Dratini gift) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 288,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 288,
+    "warp": 0,
+    "x": 6,
+    "y": 19,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "sources": [
+    "zone_event 259_D44R0103.json (shrine objects)",
+    "registry/hgss-us.warp-spawns.json map 288 MAP_DRAGONS_DEN_SHRINE warp 0 tile (6,19)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-dragons-den-test",
+   "title": "Dragons Den (Clair's test) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 253,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 253,
+    "warp": 0,
+    "x": 28,
+    "y": 6,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "sources": [
+    "zone_event 239_D44R0102.json",
+    "registry/hgss-us.warp-spawns.json map 253 MAP_DRAGONS_DEN warp 0 tile (28,6)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-rival-victory-road",
+   "title": "Victory Road 3F (rival battle) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16581,
+     "value": 0
+    },
+    {
+     "op": "location.warp",
+     "map": 179,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 179,
+    "warp": 0,
+    "x": 38,
+    "y": 14,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_HIDE_VICTORY_ROAD_RIVAL"
+    ],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_UNK_40C5",
+      "value": 0
+     }
+    ]
+   },
+   "actor": null,
+   "sources": [
+    "scr_seq_0110_D43R0103.s:16-63 (cutscene and SILVER_9/13/5)",
+    "scr_seq_0110_D43R0103.s:21 (the cutscene clears FLAG_HIDE_VICTORY_ROAD_RIVAL)",
+    "scr_seq_0110_D43R0103.s:90 (the win sets VAR_UNK_40C5 = 1)",
+    "172_D43R0103.json objects SPRITE_GSRIVEL at (33,29) FLAG_HIDE_VICTORY_ROAD_RIVAL; coord (37,21) 3x1 while VAR_UNK_40C5 == 0",
+    "registry/hgss-us.warp-spawns.json map 179 MAP_VICTORY_ROAD_3F",
+    "registry/hgss-us.warp-spawns.json map 179 MAP_VICTORY_ROAD_3F warp 0 tile (38,14)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "event-ss-league-gate-rival",
+   "title": "Indigo Plateau entrance (rival battle) (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16636,
+     "value": 2
+    },
+    {
+     "op": "location.warp",
+     "map": 300,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 300,
+    "warp": 0,
+    "x": 11,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_UNK_40FC",
+      "value": 2
+     }
+    ]
+   },
+   "sources": [
+    "zone_event 271_T10R0101.json object SPRITE_GSRIVEL at (10,24) FLAG_HIDE_INDIGO_PLATEAU_RIVAL; coord (10,14) 3x1 runs the battle while VAR_UNK_4119 == 1",
+    "scr_seq_0819_T10R0101.s:31-33 (_005 ends unless VAR_UNK_40FC > 1 and FLAG_UNK_AA9 is clear)",
+    "scr_seq_0111_D44R0102.s:465 (the Dragons Den departure sets VAR_UNK_40FC = 2, the only writer of 2)",
+    "scr_seq_0819_T10R0101.s:34-47 (every map entry re-derives VAR_UNK_4119 from GetWeekday: 1 or 3 only)",
+    "scr_seq_0819_T10R0101.s:100-110 (TRAINER_RIVAL_SILVER_20/21/19 by starter id)",
+    "scr_seq_0819_T10R0101.s:121-122 (the win zeroes VAR_UNK_4119 and sets FLAG_UNK_AA9)",
+    "registry/hgss-us.warp-spawns.json map 300 MAP_POKEMON_LEAGUE_ENTRANCE warp 0 tile (11,25)",
+    "registry/presets/ss-08-badges.json (played SoulSilver milestone)",
+    "registry/presets/ss-08-badges.json (VAR_UNK_40FC = 0, FLAG_UNK_AA9 clear, 8 Johto badges)"
+   ],
+   "note": "Forward from ss-08-badges (VAR_UNK_40FC = 0, FLAG_UNK_AA9 clear): the Dragons Den departure writes VAR_UNK_40FC = 2, which arms the gate rival. Each League entrance re-derives VAR_UNK_4119 from the weekday and only arms the coord on weekdays 1 or 3 (scr_seq_0819_T10R0101.s:31-47), so a hand-written 4119 does not survive the load."
+  },
+  {
+   "id": "gym-ss-09-boulder-before",
+   "title": "MAP_PEWTER_GYM (Brock), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 756,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 473,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 473,
+    "warp": 0,
+    "x": 7,
+    "y": 27,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_PEWTER_GYM_BROCK"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER14",
+    "x": 7,
+    "z": 4,
+    "script": "_EV_scr_seq_T03GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_PEWTER_GYM_BROCK"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 8 BOULDER (scr_seq_0752_T03GYM0101.s:97)",
+    "426_T03GYM0101.json objects[] SPRITE_GSLEADER14 at (7,4) flag FLAG_HIDE_PEWTER_GYM_BROCK script _EV_scr_seq_T03GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 473 MAP_PEWTER_GYM warp 0 tile (7,27)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-09-boulder-after",
+   "title": "MAP_PEWTER_GYM (Brock), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 1
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 473,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 473,
+    "warp": 0,
+    "x": 7,
+    "y": 27,
+    "badges_johto": 255,
+    "badges_kanto": 1,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER14",
+    "x": 7,
+    "z": 4,
+    "script": "_EV_scr_seq_T03GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_PEWTER_GYM_BROCK"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 8 BOULDER (scr_seq_0752_T03GYM0101.s:97)",
+    "426_T03GYM0101.json objects[] SPRITE_GSLEADER14 at (7,4) flag FLAG_HIDE_PEWTER_GYM_BROCK script _EV_scr_seq_T03GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 473 MAP_PEWTER_GYM warp 0 tile (7,27)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-10-cascade-before",
+   "title": "MAP_CERULEAN_GYM (Misty), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 1
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 595,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 427,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 427,
+    "warp": 0,
+    "x": 10,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 1,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_CERULEAN_GYM_POPULATION"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER11",
+    "x": 10,
+    "z": 1,
+    "script": "_EV_scr_seq_T04GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_CERULEAN_GYM_POPULATION"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 9 CASCADE (scr_seq_0760_T04GYM0101.s:216)",
+    "382_T04GYM0101.json objects[] SPRITE_GSLEADER11 at (10,1) flag FLAG_HIDE_CERULEAN_GYM_POPULATION script _EV_scr_seq_T04GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 427 MAP_CERULEAN_GYM warp 0 tile (10,25)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-10-cascade-after",
+   "title": "MAP_CERULEAN_GYM (Misty), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 3
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 427,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 427,
+    "warp": 0,
+    "x": 10,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 3,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER11",
+    "x": 10,
+    "z": 1,
+    "script": "_EV_scr_seq_T04GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_CERULEAN_GYM_POPULATION"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 9 CASCADE (scr_seq_0760_T04GYM0101.s:216)",
+    "382_T04GYM0101.json objects[] SPRITE_GSLEADER11 at (10,1) flag FLAG_HIDE_CERULEAN_GYM_POPULATION script _EV_scr_seq_T04GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 427 MAP_CERULEAN_GYM warp 0 tile (10,25)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-11-thunder-before",
+   "title": "MAP_VERMILION_GYM (Lt. Surge), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 3
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 752,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 365,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 365,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 3,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_VERMILION_GYM_LT_SURGE"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER9",
+    "x": 6,
+    "z": 4,
+    "script": "_EV_scr_seq_T06GYM0101_023 + 1",
+    "hide_flag": "FLAG_HIDE_VERMILION_GYM_LT_SURGE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 10 THUNDER (scr_seq_0778_T06GYM0101.s:290)",
+    "322_T06GYM0101.json objects[] SPRITE_GSLEADER9 at (6,4) flag FLAG_HIDE_VERMILION_GYM_LT_SURGE script _EV_scr_seq_T06GYM0101_023 + 1",
+    "registry/hgss-us.warp-spawns.json map 365 MAP_VERMILION_GYM warp 0 tile (6,22)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-11-thunder-after",
+   "title": "MAP_VERMILION_GYM (Lt. Surge), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 7
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 365,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 365,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 7,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER9",
+    "x": 6,
+    "z": 4,
+    "script": "_EV_scr_seq_T06GYM0101_023 + 1",
+    "hide_flag": "FLAG_HIDE_VERMILION_GYM_LT_SURGE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 10 THUNDER (scr_seq_0778_T06GYM0101.s:290)",
+    "322_T06GYM0101.json objects[] SPRITE_GSLEADER9 at (6,4) flag FLAG_HIDE_VERMILION_GYM_LT_SURGE script _EV_scr_seq_T06GYM0101_023 + 1",
+    "registry/hgss-us.warp-spawns.json map 365 MAP_VERMILION_GYM warp 0 tile (6,22)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-12-rainbow-before",
+   "title": "MAP_CELADON_GYM (Erika), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 7
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 754,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 395,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 395,
+    "warp": 0,
+    "x": 7,
+    "y": 46,
+    "badges_johto": 255,
+    "badges_kanto": 7,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_CELADON_GYM_ERIKA"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER12",
+    "x": 7,
+    "z": 3,
+    "script": "_EV_scr_seq_T07GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_CELADON_GYM_ERIKA"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 11 RAINBOW (scr_seq_0786_T07GYM0101.s:107)",
+    "352_T07GYM0101.json objects[] SPRITE_GSLEADER12 at (7,3) flag FLAG_HIDE_CELADON_GYM_ERIKA script _EV_scr_seq_T07GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 395 MAP_CELADON_GYM warp 0 tile (7,46)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-12-rainbow-after",
+   "title": "MAP_CELADON_GYM (Erika), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 15
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 395,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 395,
+    "warp": 0,
+    "x": 7,
+    "y": 46,
+    "badges_johto": 255,
+    "badges_kanto": 15,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER12",
+    "x": 7,
+    "z": 3,
+    "script": "_EV_scr_seq_T07GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_CELADON_GYM_ERIKA"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 11 RAINBOW (scr_seq_0786_T07GYM0101.s:107)",
+    "352_T07GYM0101.json objects[] SPRITE_GSLEADER12 at (7,3) flag FLAG_HIDE_CELADON_GYM_ERIKA script _EV_scr_seq_T07GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 395 MAP_CELADON_GYM warp 0 tile (7,46)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-13-soul-before",
+   "title": "MAP_FUCHSIA_GYM (Janine), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 15
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 755,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 480,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 480,
+    "warp": 0,
+    "x": 7,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 15,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_FUCHSIA_GYM_JANINE"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER13",
+    "x": 7,
+    "z": 16,
+    "script": "_EV_scr_seq_T08GYM0101_001 + 1",
+    "hide_flag": "FLAG_HIDE_FUCHSIA_GYM_JANINE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 12 SOUL (scr_seq_0809_T08GYM0101.s:519)",
+    "433_T08GYM0101.json objects[] SPRITE_GSLEADER13 at (7,16) flag FLAG_HIDE_FUCHSIA_GYM_JANINE script _EV_scr_seq_T08GYM0101_001 + 1",
+    "registry/hgss-us.warp-spawns.json map 480 MAP_FUCHSIA_GYM warp 0 tile (7,25)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-13-soul-after",
+   "title": "MAP_FUCHSIA_GYM (Janine), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 31
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 480,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 480,
+    "warp": 0,
+    "x": 7,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 31,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER13",
+    "x": 7,
+    "z": 16,
+    "script": "_EV_scr_seq_T08GYM0101_001 + 1",
+    "hide_flag": "FLAG_HIDE_FUCHSIA_GYM_JANINE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 12 SOUL (scr_seq_0809_T08GYM0101.s:519)",
+    "433_T08GYM0101.json objects[] SPRITE_GSLEADER13 at (7,16) flag FLAG_HIDE_FUCHSIA_GYM_JANINE script _EV_scr_seq_T08GYM0101_001 + 1",
+    "registry/hgss-us.warp-spawns.json map 480 MAP_FUCHSIA_GYM warp 0 tile (7,25)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-14-marsh-before",
+   "title": "MAP_SAFFRON_GYM (Sabrina), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 31
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 753,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 410,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 410,
+    "warp": 0,
+    "x": 15,
+    "y": 28,
+    "badges_johto": 255,
+    "badges_kanto": 31,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_SAFFRON_GYM_SABRINA"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER10",
+    "x": 15,
+    "z": 13,
+    "script": "_EV_scr_seq_T11GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_SAFFRON_GYM_SABRINA"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 13 MARSH (scr_seq_0829_T11GYM0101.s:61)",
+    "366_T11GYM0101.json objects[] SPRITE_GSLEADER10 at (15,13) flag FLAG_HIDE_SAFFRON_GYM_SABRINA script _EV_scr_seq_T11GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 410 MAP_SAFFRON_GYM warp 0 tile (15,28)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-14-marsh-after",
+   "title": "MAP_SAFFRON_GYM (Sabrina), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 63
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 410,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 410,
+    "warp": 0,
+    "x": 15,
+    "y": 28,
+    "badges_johto": 255,
+    "badges_kanto": 63,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER10",
+    "x": 15,
+    "z": 13,
+    "script": "_EV_scr_seq_T11GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_SAFFRON_GYM_SABRINA"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 13 MARSH (scr_seq_0829_T11GYM0101.s:61)",
+    "366_T11GYM0101.json objects[] SPRITE_GSLEADER10 at (15,13) flag FLAG_HIDE_SAFFRON_GYM_SABRINA script _EV_scr_seq_T11GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 410 MAP_SAFFRON_GYM warp 0 tile (15,28)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-15-volcano-before",
+   "title": "MAP_SEAFOAM_ISLANDS_CINNABAR_GYM (Blaine), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 63
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 757,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 457,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 457,
+    "warp": 0,
+    "x": 14,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 63,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_SEAFOAM_GYM_BLAINE"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER15",
+    "x": 13,
+    "z": 12,
+    "script": "_EV_scr_seq_D11R0106_000 + 1",
+    "hide_flag": "FLAG_HIDE_SEAFOAM_GYM_BLAINE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 14 VOLCANO (scr_seq_0015_D11R0106.s:91)",
+    "412_D11R0106.json objects[] SPRITE_GSLEADER15 at (13,12) flag FLAG_HIDE_SEAFOAM_GYM_BLAINE script _EV_scr_seq_D11R0106_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 457 MAP_SEAFOAM_ISLANDS_CINNABAR_GYM warp 0 tile (14,25)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-15-volcano-after",
+   "title": "MAP_SEAFOAM_ISLANDS_CINNABAR_GYM (Blaine), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 127
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 457,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 457,
+    "warp": 0,
+    "x": 14,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 127,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER15",
+    "x": 13,
+    "z": 12,
+    "script": "_EV_scr_seq_D11R0106_000 + 1",
+    "hide_flag": "FLAG_HIDE_SEAFOAM_GYM_BLAINE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 14 VOLCANO (scr_seq_0015_D11R0106.s:91)",
+    "412_D11R0106.json objects[] SPRITE_GSLEADER15 at (13,12) flag FLAG_HIDE_SEAFOAM_GYM_BLAINE script _EV_scr_seq_D11R0106_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 457 MAP_SEAFOAM_ISLANDS_CINNABAR_GYM warp 0 tile (14,25)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-16-earth-before",
+   "title": "MAP_VIRIDIAN_GYM (Blue), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 127
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 758,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 496,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 496,
+    "warp": 0,
+    "x": 5,
+    "y": 47,
+    "badges_johto": 255,
+    "badges_kanto": 127,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_VIRIDIAN_GYM_BLUE"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER16",
+    "x": 5,
+    "z": 4,
+    "script": "_EV_scr_seq_T02GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_VIRIDIAN_GYM_BLUE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 15 EARTH (scr_seq_0743_T02GYM0101.s:54)",
+    "448_T02GYM0101.json objects[] SPRITE_GSLEADER16 at (5,4) flag FLAG_HIDE_VIRIDIAN_GYM_BLUE script _EV_scr_seq_T02GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 496 MAP_VIRIDIAN_GYM warp 0 tile (5,47)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-16-earth-after",
+   "title": "MAP_VIRIDIAN_GYM (Blue), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 496,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 496,
+    "warp": 0,
+    "x": 5,
+    "y": 47,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER16",
+    "x": 5,
+    "z": 4,
+    "script": "_EV_scr_seq_T02GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_VIRIDIAN_GYM_BLUE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 15 EARTH (scr_seq_0743_T02GYM0101.s:54)",
+    "448_T02GYM0101.json objects[] SPRITE_GSLEADER16 at (5,4) flag FLAG_HIDE_VIRIDIAN_GYM_BLUE script _EV_scr_seq_T02GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 496 MAP_VIRIDIAN_GYM warp 0 tile (5,47)",
+    "docs/archive/state-log.md F14 (gym scripts carry no story guard)",
+    "registry/presets/ss-champion.json (played SoulSilver milestone)"
+   ],
+   "note": "SoulSilver counterpart staged from the cited played SoulSilver base; map and warp behavior are shared, and the scene's own gates are composed forward from that base."
+  },
+  {
+   "id": "gym-ss-03-plain-after",
+   "title": "MAP_GOLDENROD_GYM (Whitney), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-derived-03-plain",
+   "badges": {
+    "johto": 7,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 137,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 137,
+    "warp": 0,
+    "x": 6,
+    "y": 25,
+    "badges_johto": 7,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER3",
+    "x": 13,
+    "z": 4,
+    "script": "_EV_scr_seq_T25GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_GOLDENROD_GYM_WHITNEY"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 2 PLAIN (scr_seq_0886_T25GYM0101.s:125)",
+    "133_T25GYM0101.json objects[] SPRITE_GSLEADER3 at (13,4) flag FLAG_HIDE_GOLDENROD_GYM_WHITNEY script _EV_scr_seq_T25GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 137 MAP_GOLDENROD_GYM warp 0 tile (6,25)",
+    "registry/presets/ss-derived-03-plain.json (forward-derived SoulSilver checkpoint from ss-02-badges)",
+    "scr_seq_0886_T25GYM0101.s:126-137 (Plain badge and TM45)",
+    "scr_seq_0092_D36R0101.s:1293-1296 (Ilex Forest Cut)",
+    "scr_seq_0866_T23.s:126 (Azalea rival win)"
+   ],
+   "note": "Derived SS 3-badge checkpoint after Whitney, composed forward from ss-02-badges."
+  },
+  {
+   "id": "gym-ss-04-fog-before",
+   "title": "MAP_ECRUTEAK_GYM (Morty), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-derived-03-plain",
+   "badges": {
+    "johto": 7,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 749,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 80,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 80,
+    "warp": 0,
+    "x": 16,
+    "y": 53,
+    "badges_johto": 7,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_ECRUTEAK_GYM_MORTY"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER4",
+    "x": 10,
+    "z": 8,
+    "script": "_EV_scr_seq_T27GYM0101_001 + 1",
+    "hide_flag": "FLAG_HIDE_ECRUTEAK_GYM_MORTY"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 3 FOG (scr_seq_0922_T27GYM0101.s:115)",
+    "077_T27GYM0101.json objects[] SPRITE_GSLEADER4 at (10,8) flag FLAG_HIDE_ECRUTEAK_GYM_MORTY script _EV_scr_seq_T27GYM0101_001 + 1",
+    "registry/hgss-us.warp-spawns.json map 80 MAP_ECRUTEAK_GYM warp 0 tile (16,53)",
+    "registry/presets/ss-derived-03-plain.json (forward-derived SoulSilver checkpoint from ss-02-badges)",
+    "scr_seq_0695_T27GYM0101_hdr.s:14 (VAR_UNK_4079 == 0 ejects the player)",
+    "scr_seq_0922_T27GYM0101.s:72 (entering Burned Tower sets VAR_UNK_4079 = 1)",
+    "scr_seq_0024_D18R0102.s:134 (the beasts fleeing sets VAR_UNK_4079 = 2)"
+   ],
+   "note": "The derived 3-badge base holds VAR_UNK_4079 = 1, past the gym's ejection gate and before the Burned Tower completion; clears Morty's hide flag."
+  },
+  {
+   "id": "gym-ss-05-storm-after",
+   "title": "MAP_CIANWOOD_GYM (Chuck), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-derived-05-storm",
+   "badges": {
+    "johto": 31,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 139,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 139,
+    "warp": 0,
+    "x": 13,
+    "y": 19,
+    "badges_johto": 31,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER5",
+    "x": 13,
+    "z": 10,
+    "script": "_EV_scr_seq_T24GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_CIANWOOD_GYM_CHUCK"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 4 STORM (scr_seq_0877_T24GYM0101.s:40)",
+    "135_T24GYM0101.json objects[] SPRITE_GSLEADER5 at (13,10) flag FLAG_HIDE_CIANWOOD_GYM_CHUCK script _EV_scr_seq_T24GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 139 MAP_CIANWOOD_GYM warp 0 tile (13,19)",
+    "registry/presets/ss-derived-05-storm.json (forward-derived SoulSilver checkpoint from ss-04-badges)",
+    "scr_seq_0877_T24GYM0101.s:35-38,41-49 (Storm badge, Chuck's trainers, TM01)",
+    "scr_seq_0875_T24.s:39-41 (Cianwood Fly HM02)"
+   ],
+   "note": "Derived SS 5-badge checkpoint after Chuck, composed forward from ss-04-badges."
+  },
+  {
+   "id": "gym-ss-06-mineral-before",
+   "title": "MAP_OLIVINE_GYM (Jasmine), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-derived-05-storm",
+   "badges": {
+    "johto": 31,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 473,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 138,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 138,
+    "warp": 0,
+    "x": 6,
+    "y": 27,
+    "badges_johto": 31,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_JASMINE_IN_GYM"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER6",
+    "x": 6,
+    "z": 5,
+    "script": "_EV_scr_seq_T26GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_JASMINE_IN_GYM"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 5 MINERAL (scr_seq_0913_T26GYM0101.s:134)",
+    "134_T26GYM0101.json objects[] SPRITE_GSLEADER6 at (6,5) flag FLAG_HIDE_JASMINE_IN_GYM script _EV_scr_seq_T26GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 138 MAP_OLIVINE_GYM warp 0 tile (6,27)",
+    "registry/presets/ss-derived-05-storm.json (forward-derived SoulSilver checkpoint from ss-04-badges)",
+    "scr_seq_0066_D27R0107.s:105-108 (lighting the Lighthouse clears FLAG_HIDE_JASMINE_IN_GYM)",
+    "scr_seq_0913_T26GYM0101.s:23 (gym init also clears Jasmine's hide flag)"
+   ],
+   "note": "Clears Jasmine's hide flag to put her in the gym; the Lighthouse must be lit first."
+  },
+  {
+   "id": "gym-ss-06-mineral-after",
+   "title": "MAP_OLIVINE_GYM (Jasmine), after the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 138,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 138,
+    "warp": 0,
+    "x": 6,
+    "y": 27,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER6",
+    "x": 6,
+    "z": 5,
+    "script": "_EV_scr_seq_T26GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_JASMINE_IN_GYM"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 5 MINERAL (scr_seq_0913_T26GYM0101.s:134)",
+    "134_T26GYM0101.json objects[] SPRITE_GSLEADER6 at (6,5) flag FLAG_HIDE_JASMINE_IN_GYM script _EV_scr_seq_T26GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 138 MAP_OLIVINE_GYM warp 0 tile (6,27)",
+    "registry/presets/ss-derived-06-mineral.json (forward-derived SoulSilver checkpoint from ss-derived-05-storm)",
+    "scr_seq_0913_T26GYM0101.s:135-150 (Mineral badge and TM23)",
+    "scr_seq_0066_D27R0107.s:104-113 (Lighthouse completion)",
+    "scr_seq_0911_T26.s:24-32 (Rocket takeover begins after the sixth badge)"
+   ],
+   "note": "Derived SS 6-badge checkpoint after Jasmine, composed forward from ss-derived-05-storm."
+  },
+  {
+   "id": "gym-ss-07-glacier-before",
+   "title": "MAP_MAHOGANY_GYM_LEADER_ROOM (Pryce), before the badge (SoulSilver)",
+   "kind": "gym",
+   "game": "SS",
+   "base_preset": "ss-derived-06-hq",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 750,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 140,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 140,
+    "warp": 0,
+    "x": 5,
+    "y": 19,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_MAHOGANY_GYM_PRYCE"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER7",
+    "x": 7,
+    "z": 4,
+    "script": "_EV_scr_seq_T28GYM0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_MAHOGANY_GYM_PRYCE"
+   },
+   "sources": [
+    "registry/hgss-us.badge-rules.json badge 6 GLACIER (scr_seq_0932_T28GYM0101.s:87)",
+    "136_T28GYM0101.json objects[] SPRITE_GSLEADER7 at (7,4) flag FLAG_HIDE_MAHOGANY_GYM_PRYCE script _EV_scr_seq_T28GYM0101_000 + 1",
+    "registry/hgss-us.warp-spawns.json map 140 MAP_MAHOGANY_GYM_LEADER_ROOM warp 0 tile (5,19)",
+    "registry/presets/ss-derived-06-hq.json (forward-derived SoulSilver checkpoint from ss-derived-06-mineral)",
+    "scr_seq_0090_D35R0103.s:694,710-715 (Rocket HQ clear and HM05)",
+    "scr_seq_0932_T28GYM0101.s:87-93 (Glacier badge and takeover transition)"
+   ],
+   "note": "Derived SS 6-badge checkpoint after Rocket HQ clears, before Pryce (Glacier)."
+  },
+  {
+   "id": "event-ss-mr-pokemon",
+   "title": "Route 30, Mr. Pokemon's house (SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-00-elms-chain",
+   "badges": {
+    "johto": 0,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 143,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 143,
+    "warp": 0,
+    "x": 4,
+    "y": 9,
+    "badges_johto": 0,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_OOKIDO",
+    "x": 8,
+    "z": 7,
+    "script": 0,
+    "hide_flag": "FLAG_HIDE_MR_POKEMONS_HOUSE_OAK"
+   },
+   "sources": [
+    "scr_seq_0843_T20R0101.s:726-767 (rival named, Elm sends the player to Mr. Pokemon, VAR_SCENE_MR_POKEMONS_HOUSE = 2)",
+    "scr_seq_0850_T21.s:504,507 (Cherrygrove guide gent and VAR_SCENE_CHERRYGROVE_CITY_OW = 2)",
+    "scr_seq_0229_R30R0201.s:239-271 (Oak gives the Pokedex and hides himself)",
+    "139_R30R0201.json objects[] SPRITE_OOKIDO at (8,7) on FLAG_HIDE_MR_POKEMONS_HOUSE_OAK",
+    "registry/hgss-us.warp-spawns.json map 143 MAP_ROUTE_30_MR_POKEMON_HOUSE warp 0 tile (4,9)",
+    "registry/presets/ss-derived-00-elms-chain.json (SS SS base, Johto 0, Kanto 0, derived from ss-00-starter)"
+   ],
+   "note": "Forward from the played 0-badge SS starter through the named-rival lab chain; Oak is still in the house and VAR_SCENE_MR_POKEMONS_HOUSE = 2."
+  },
+  {
+   "id": "event-ss-cherrygrove-rival",
+   "title": "Cherrygrove City (first rival battle, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-00-pokedex",
+   "badges": {
+    "johto": 0,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 412,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 67,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 67,
+    "warp": 0,
+    "x": 564,
+    "y": 391,
+    "badges_johto": 0,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_CHERRYGROVE_RIVAL"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSRIVEL",
+    "x": 575,
+    "z": 384,
+    "script": 0,
+    "hide_flag": "FLAG_HIDE_CHERRYGROVE_RIVAL"
+   },
+   "sources": [
+    "scr_seq_0229_R30R0201.s:240,266-268 (Pokedex, VAR_SCENE_CHERRYGROVE_CITY_OW = 3, rival shown)",
+    "064_T21.json objects[] SPRITE_GSRIVEL at (575,384) on FLAG_HIDE_CHERRYGROVE_RIVAL; coord (575,398) 1x4 while VAR_SCENE_CHERRYGROVE_CITY_OW == 3",
+    "scr_seq_0850_T21.s:535-613 (TRAINER_PASSERBY_BOY_2/3 and the win sets VAR_SCENE_CHERRYGROVE_CITY_OW = 4 and hides the rival)",
+    "registry/hgss-us.warp-spawns.json map 67 MAP_CHERRYGROVE warp 0 tile (564,391)",
+    "registry/presets/ss-derived-00-pokedex.json (SS SS base, Johto 0, Kanto 0, derived from ss-derived-00-elms-chain)"
+   ],
+   "note": "State + spawn from the derived post-Mr. Pokemon checkpoint; the rival's own coord starts the battle on entry."
+  },
+  {
+   "id": "event-ss-sudowoodo",
+   "title": "Route 36 (Sudowoodo, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-02-badges",
+   "badges": {
+    "johto": 3,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 361,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 450,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 40,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 40,
+    "warp": 0,
+    "x": 374,
+    "y": 238,
+    "badges_johto": 3,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_CAUGHT_SUDOWOODO",
+     "FLAG_HIDE_ROUTE_36_SUDOWOODO"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_USOKKY",
+    "x": 415,
+    "z": 246,
+    "script": "_EV_scr_seq_R36_000 + 1",
+    "hide_flag": "FLAG_HIDE_ROUTE_36_SUDOWOODO"
+   },
+   "sources": [
+    "037_R36.json objects[] SPRITE_USOKKY at (415,246) on FLAG_HIDE_ROUTE_36_SUDOWOODO, script _EV_scr_seq_R36_000 + 1",
+    "scr_seq_0243_R36.s:39,155,442 (the win sets FLAG_HIDE_ROUTE_36_SUDOWOODO and FLAG_CAUGHT_SUDOWOODO)",
+    "registry/presets/ss-02-badges.json (played 2-badge SS base, before both flags)",
+    "registry/hgss-us.warp-spawns.json map 40 MAP_ROUTE_36 warp 0 tile (374,238)",
+    "registry/presets/ss-02-badges.json (SS SS base, Johto 3, Kanto 0)"
+   ],
+   "note": "The played 2-badge SS base is before Sudowoodo; the encounter is a static object on Route 36."
+  },
+  {
+   "id": "event-ss-burned-tower",
+   "title": "Burned Tower B1F (the beasts flee, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-03-plain",
+   "badges": {
+    "johto": 7,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 217,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 217,
+    "warp": 0,
+    "x": 23,
+    "y": 16,
+    "badges_johto": 7,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_BURNED_TOWER_B1F_RAIKOU",
+     "FLAG_HIDE_BURNED_TOWER_B1F_ENTEI",
+     "FLAG_HIDE_BURNED_TOWER_B1F_SUICUNE"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_FOLLOWER_MON_STATIC_RAIKOU",
+    "x": 14,
+    "z": 14,
+    "script": 0,
+    "hide_flag": "FLAG_HIDE_BURNED_TOWER_B1F_RAIKOU"
+   },
+   "sources": [
+    "204_D18R0102.json objects[] three beast sprites at (14,14),(16,14),(15,16); coord (20,16) 1x2 while VAR_UNK_40A1 == 0",
+    "scr_seq_0024_D18R0102.s:23-73 (the beasts appear, then the cutscene hides them and creates the roamers)",
+    "scr_seq_0024_D18R0102.s:125-136 (Eusine leaves, VAR_UNK_4076 = 1, VAR_UNK_4079 = 2)",
+    "registry/presets/ss-derived-03-plain.json (3-badge SS base, VAR_UNK_40A1 = 0, beast hide flags clear)",
+    "registry/hgss-us.warp-spawns.json map 217 MAP_BURNED_TOWER_B1F warp 0 tile (23,16)",
+    "registry/presets/ss-derived-03-plain.json (SS SS base, Johto 7, Kanto 0, derived from ss-02-badges)"
+   ],
+   "note": "Pre-cutscene state: Raikou, Entei, and Suicune are visible on their B1F tiles and VAR_UNK_40A1 is 0; this scene does not model their roaming state."
+  },
+  {
+   "id": "event-ss-rival-burned-tower",
+   "title": "Burned Tower 1F (rival battle, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-03-plain",
+   "badges": {
+    "johto": 7,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 454,
+     "value": false
+    },
+    {
+     "op": "variable.set",
+     "id": 16550,
+     "value": 0
+    },
+    {
+     "op": "location.warp",
+     "map": 7,
+     "warp": 1
+    }
+   ],
+   "expect": {
+    "map": 7,
+    "warp": 1,
+    "x": 22,
+    "y": 16,
+    "badges_johto": 7,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_BURNED_TOWER_1F_RIVAL"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_40A6",
+      "value": 0
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSRIVEL",
+    "x": 23,
+    "z": 14,
+    "script": 0,
+    "hide_flag": "FLAG_HIDE_BURNED_TOWER_1F_RIVAL"
+   },
+   "sources": [
+    "scr_seq_0023_D18R0101.s:13-35 (SILVER_8/11/4 by starter choice)",
+    "scr_seq_0023_D18R0101.s:53-57 (the win sets FLAG_HIDE_BURNED_TOWER_1F_RIVAL and VAR_UNK_40A6 = 1)",
+    "005_D18R0101.json objects SPRITE_GSRIVEL at (23,14); coord (22,19) while VAR_UNK_40A6 == 0",
+    "registry/presets/ss-derived-03-plain.json (3-badge SS base before the tower events)",
+    "registry/hgss-us.warp-spawns.json map 7 MAP_BURNED_TOWER_1F warp 1 tile (22,16)",
+    "registry/presets/ss-derived-03-plain.json (SS SS base, Johto 7, Kanto 0, derived from ss-02-badges)"
+   ],
+   "note": "Warp 1 is the arrival from B1F, three tiles north of the rival's coord trigger."
+  },
+  {
+   "id": "event-ss-burned-tower-suicune",
+   "title": "Burned Tower B1F (static Suicune, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-03-plain",
+   "badges": {
+    "johto": 7,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 457,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 458,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 459,
+     "value": true
+    },
+    {
+     "op": "variable.set",
+     "id": 16505,
+     "value": 2
+    },
+    {
+     "op": "variable.set",
+     "id": 16502,
+     "value": 1
+    },
+    {
+     "op": "variable.set",
+     "id": 16545,
+     "value": 1
+    },
+    {
+     "op": "flag.set",
+     "id": 583,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 782,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 217,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 217,
+    "warp": 0,
+    "x": 23,
+    "y": 16,
+    "badges_johto": 7,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_HIDE_BURNED_TOWER_B1F_RAIKOU",
+     "FLAG_HIDE_BURNED_TOWER_B1F_ENTEI",
+     "FLAG_HIDE_BURNED_TOWER_B1F_SUICUNE",
+     "FLAG_UNK_247"
+    ],
+    "flags_off": [
+     "FLAG_HIDE_BURNED_TOWER_STATIC_SUICUNE"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_4079",
+      "value": 2
+     },
+     {
+      "name": "VAR_UNK_4076",
+      "value": 1
+     },
+     {
+      "name": "VAR_UNK_40A1",
+      "value": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_FOLLOWER_MON_STATIC_SUICUNE",
+    "x": 14,
+    "z": 6,
+    "script": "_EV_scr_seq_D18R0102_001 + 1",
+    "hide_flag": "FLAG_HIDE_BURNED_TOWER_STATIC_SUICUNE"
+   },
+   "sources": [
+    "scr_seq_0024_D18R0102.s:71-73,125-136 (the fleeing cutscene hides the three beasts and sets VAR_UNK_40A1 = 1, VAR_UNK_4076 = 1, VAR_UNK_4079 = 2)",
+    "scr_seq_0024_D18R0102.s:240-247 (the static level 40 Suicune encounter on FLAG_ENGAGING_STATIC_POKEMON)",
+    "scr_seq_0825_T10R0701.s:162-165 (the post-League script re-clears FLAG_HIDE_BURNED_TOWER_STATIC_SUICUNE when VAR_SCENE_ROUTE_25 == 3)",
+    "204_D18R0102.json objects[] SPRITE_FOLLOWER_MON_STATIC_SUICUNE at (14,6) on FLAG_HIDE_BURNED_TOWER_STATIC_SUICUNE",
+    "registry/hgss-us.warp-spawns.json map 217 MAP_BURNED_TOWER_B1F warp 0 tile (23,16)",
+    "registry/presets/ss-derived-03-plain.json (SS SS base, Johto 7, Kanto 0, derived from ss-02-badges)"
+   ],
+   "note": "Post-flee, pre-capture static Suicune in Burned Tower B1F. The three roaming beasts are left hidden; only the static encounter is staged."
+  },
+  {
+   "id": "event-ss-olivine-lighthouse",
+   "title": "Olivine Lighthouse light room (Jasmine, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-05-storm",
+   "badges": {
+    "johto": 31,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16549,
+     "value": 1
+    },
+    {
+     "op": "flag.set",
+     "id": 472,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 185,
+     "value": true
+    },
+    {
+     "op": "inventory.quantity.set",
+     "item": 464,
+     "quantity": 1
+    },
+    {
+     "op": "location.warp",
+     "map": 225,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 225,
+    "warp": 0,
+    "x": 9,
+    "y": 10,
+    "badges_johto": 31,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_UNK_1D8",
+     "FLAG_GOT_SECRETPOTION"
+    ],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_SCENE_LIGHTHOUSE_JASMINE",
+      "value": 1
+     }
+    ],
+    "items": [
+     {
+      "name": "ITEM_SECRETPOTION",
+      "quantity": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER6",
+    "x": 7,
+    "z": 8,
+    "script": "_EV_scr_seq_D27R0107_000 + 1",
+    "hide_flag": "FLAG_UNK_1D7"
+   },
+   "sources": [
+    "scr_seq_0881_T24R0501.s:12,40 (Cianwood pharmacy sells ITEM_SECRETPOTION and sets FLAG_GOT_SECRETPOTION)",
+    "scr_seq_0066_D27R0107.s:29-59 (VAR_SCENE_LIGHTHOUSE_JASMINE == 0 opens the light room and sets var 1 and FLAG_UNK_1D8)",
+    "scr_seq_0066_D27R0107.s:86-113 (restoring the light sets VAR_SCENE_LIGHTHOUSE_JASMINE = 2 and clears FLAG_HIDE_JASMINE_IN_GYM)",
+    "211_D27R0107.json objects[] SPRITE_GSLEADER6 at (7,8) on FLAG_UNK_1D7",
+    "registry/hgss-us.warp-spawns.json map 225 MAP_OLIVINE_LIGHTHOUSE_LIGHT_ROOM warp 0 tile (9,10)",
+    "registry/presets/ss-derived-05-storm.json (SS SS base, Johto 31, Kanto 0, derived from ss-04-badges)"
+   ],
+   "note": "State + spawn with the Secret Potion in the bag and Jasmine waiting in the light room; var 1 is forward from the 5-badge base's 0 and below the 6-badge base's 3."
+  },
+  {
+   "id": "event-ss-cianwood-pharmacy",
+   "title": "Cianwood City (Secret Potion pharmacy, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-05-storm",
+   "badges": {
+    "johto": 31,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 233,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 233,
+    "warp": 0,
+    "x": 5,
+    "y": 9,
+    "badges_johto": 31,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_SUNGLASSES",
+    "x": 5,
+    "z": 5,
+    "script": "_EV_scr_seq_T24R0501_000 + 1",
+    "hide_flag": null
+   },
+   "sources": [
+    "scr_seq_0881_T24R0501.s:11-40 (GoToIfUnset FLAG_GOT_SECRETPOTION / VAR_SCENE_LIGHTHOUSE_JASMINE == 1, then gives ITEM_SECRETPOTION and sets FLAG_GOT_SECRETPOTION)",
+    "219_T24R0501.json objects[] SPRITE_SUNGLASSES at (5,5), script _EV_scr_seq_T24R0501_000 + 1",
+    "registry/presets/ss-derived-05-storm.json (5-badge SS base, FLAG_GOT_SECRETPOTION clear)",
+    "registry/hgss-us.warp-spawns.json map 233 MAP_CIANWOOD_PHARMACY warp 0 tile (5,9)",
+    "registry/presets/ss-derived-05-storm.json (SS SS base, Johto 31, Kanto 0, derived from ss-04-badges)"
+   ],
+   "note": "State + spawn in the Cianwood pharmacy with the Lighthouse errand armed; the derived 5-badge base is before the Secret Potion."
+  },
+  {
+   "id": "event-ss-rocket-hq",
+   "title": "Team Rocket HQ B1F (Mahogany, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 247,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 247,
+    "warp": 0,
+    "x": 51,
+    "y": 4,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_ROCKETM",
+    "x": 34,
+    "z": 1,
+    "script": "_EV_scr_seq_D35R0102_002 + 1",
+    "hide_flag": "FLAG_UNK_1E8"
+   },
+   "sources": [
+    "scr_seq_0349_D35R0101_hdr.s:9-16 (OnResume and OnLoad scripts gate the B1F grunts)",
+    "scr_seq_0088_D35R0101.s:20-67 (VAR_UNK_40AC 3 / 8 gates Giovanni, Petrel and Ariana hide flags)",
+    "233_D35R0102.json objects[] SPRITE_ROCKETM at (34,1) on FLAG_UNK_1E8; coords gate VAR_UNK_40AD/40AE/40AF/40B0/40B1",
+    "registry/presets/ss-derived-06-mineral.json (6-badge SS base, VAR_UNK_40AC = 0, FLAG_ROCKET_HIDEOUT_CLEARED clear)",
+    "registry/hgss-us.warp-spawns.json map 247 MAP_TEAM_ROCKET_HEADQUARTERS_B1F warp 0 tile (51,4)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "Arrival at the Mahogany Rocket Hideout before the B3F clear; state + spawn from the derived 6-badge takeover checkpoint."
+  },
+  {
+   "id": "event-ss-rocket-hq-b2f-lance",
+   "title": "Rocket HQ B2F (Lance before Ariana, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16556,
+     "value": 3
+    },
+    {
+     "op": "flag.set",
+     "id": 485,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 248,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 248,
+    "warp": 0,
+    "x": 10,
+    "y": 29,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_UNK_1E5"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_40AC",
+      "value": 3
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_WATARU",
+    "x": 15,
+    "z": 24,
+    "script": 0,
+    "hide_flag": "FLAG_UNK_1E5"
+   },
+   "sources": [
+    "scr_seq_0090_D35R0103.s:321,393 (VAR_UNK_40AC == 3 shows Lance, 8 hides him and shows Ariana)",
+    "scr_seq_0088_D35R0101.s:60-61 (at VAR_UNK_40AC == 8 FLAG_UNK_1E5 and Ariana's hide flag are set)",
+    "234_D35R0103.json objects[] SPRITE_WATARU at (15,24) on FLAG_UNK_1E5",
+    "registry/hgss-us.warp-spawns.json map 248 MAP_TEAM_ROCKET_HEADQUARTERS_B2F warp 0 tile (10,29)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "VAR_UNK_40AC = 3 is the checkpoint before the Ariana battle in B2F; Lance is still present and Ariana is hidden."
+  },
+  {
+   "id": "event-ss-rocket-hq-b2f-ariana",
+   "title": "Rocket HQ B2F (Executive Ariana, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16556,
+     "value": 8
+    },
+    {
+     "op": "flag.set",
+     "id": 485,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 499,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 248,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 248,
+    "warp": 0,
+    "x": 10,
+    "y": 29,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_UNK_1E5"
+    ],
+    "flags_off": [
+     "FLAG_HIDE_ROCKET_HIDEOUT_B2F_ARIANA"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_40AC",
+      "value": 8
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_RKANBUW",
+    "x": 32,
+    "z": 30,
+    "script": 0,
+    "hide_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B2F_ARIANA"
+   },
+   "sources": [
+    "scr_seq_0088_D35R0101.s:55-62 (VAR_UNK_40AC == 8 sets FLAG_UNK_1E5 and hides Lance/Ariana flags on load)",
+    "scr_seq_0090_D35R0103.s:321,393,442 (the B2F transition shows Ariana at var 8, hides her at 9)",
+    "234_D35R0103.json objects[] SPRITE_RKANBUW at (32,30) on FLAG_HIDE_ROCKET_HIDEOUT_B2F_ARIANA",
+    "registry/hgss-us.warp-spawns.json map 248 MAP_TEAM_ROCKET_HEADQUARTERS_B2F warp 0 tile (10,29)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "Forward from the derived 6-badge base: the var-8 checkpoint shows Ariana after Lance has stepped aside."
+  },
+  {
+   "id": "event-ss-rocket-hq-b3f-lance",
+   "title": "Rocket HQ B3F (Lance and Dragonite, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 486,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 249,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 249,
+    "warp": 0,
+    "x": 51,
+    "y": 29,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_ROCKET_HIDEOUT_B3F_LANCE"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_WATARU",
+    "x": 46,
+    "z": 26,
+    "script": 0,
+    "hide_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_LANCE"
+   },
+   "sources": [
+    "scr_seq_0091_D35R0104.s:62-64 (the transition hides Lance and advances VAR_UNK_40AC to 1)",
+    "scr_seq_0088_D35R0101.s:64-67 (the B1F load clears Lance's hide flag and sets Petrel's at VAR_UNK_40AC == 3)",
+    "235_D35R0104.json objects[] SPRITE_WATARU at (46,26) on FLAG_HIDE_ROCKET_HIDEOUT_B3F_LANCE",
+    "registry/hgss-us.warp-spawns.json map 249 MAP_TEAM_ROCKET_HEADQUARTERS_B3F warp 0 tile (51,29)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "Warp 0 is the B2F arrival; Lance's hide flag is cleared to stage the cutscene before Giovanni."
+  },
+  {
+   "id": "event-ss-rocket-hq-b3f-giovanni",
+   "title": "Rocket HQ B3F (Giovanni, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16556,
+     "value": 1
+    },
+    {
+     "op": "flag.set",
+     "id": 640,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 249,
+     "warp": 1
+    }
+   ],
+   "expect": {
+    "map": 249,
+    "warp": 1,
+    "x": 10,
+    "y": 10,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_ROCKET_HIDEOUT_B3F_GIOVANNI"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_40AC",
+      "value": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_SAKAKI",
+    "x": 21,
+    "z": 7,
+    "script": 0,
+    "hide_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_GIOVANNI"
+   },
+   "sources": [
+    "scr_seq_0091_D35R0104.s:62-64 (the Lance script sets VAR_UNK_40AC = 1)",
+    "scr_seq_0091_D35R0104.s:121,199 (var 6 after Giovanni, 3 at the door checkpoint)",
+    "235_D35R0104.json objects[] SPRITE_SAKAKI at (21,7) on FLAG_HIDE_ROCKET_HIDEOUT_B3F_GIOVANNI",
+    "registry/hgss-us.warp-spawns.json map 249 MAP_TEAM_ROCKET_HEADQUARTERS_B3F warp 1 tile (10,10)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "The post-Lance checkpoint before Petrel's reveal; Giovanni's hide flag is cleared for the confrontation."
+  },
+  {
+   "id": "event-ss-petrel-rocket-hq",
+   "title": "Rocket HQ B3F (Petrel and Giovanni, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16556,
+     "value": 3
+    },
+    {
+     "op": "flag.set",
+     "id": 1764,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 1582,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 249,
+     "warp": 1
+    }
+   ],
+   "expect": {
+    "map": 249,
+    "warp": 1,
+    "x": 10,
+    "y": 10,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_HIDE_ROCKET_HIDEOUT_B3F_PETREL",
+     "FLAG_TRAINER_TEAM_ROCKET_F_GRUNT_5",
+     "FLAG_TRAINER_TEAM_ROCKET_GRUNT_19"
+    ],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_UNK_40AC",
+      "value": 3
+     }
+    ]
+   },
+   "actor": null,
+   "sources": [
+    "scr_seq_0091_D35R0104.s:18-25 (the transition steps 0/1 to 2 once the two corridor grunts are beaten)",
+    "scr_seq_0091_D35R0104.s:198 (VAR_UNK_40AC = 3 at the door checkpoint)",
+    "scr_seq_0091_D35R0104.s:246-285 (coord cutscene: Giovanni moves, Petrel is revealed, PETREL_2 battles at 285)",
+    "scr_seq_0091_D35R0104.s:427-428 (_004's door object requires both trainer flags before it moves west)",
+    "235_D35R0104.json coords (23,12) 2x1 while VAR_UNK_40AC == 3; SPRITE_RKANBUM2 at (21,7) FLAG_HIDE_ROCKET_HIDEOUT_B3F_PETREL",
+    "registry/hgss-us.warp-spawns.json map 249 MAP_TEAM_ROCKET_HEADQUARTERS_B3F warp 1 tile (10,10)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "Petrel stays hidden until the cutscene shows him; the save carries the checkpoint variable and the two grunt flags that gate the door."
+  },
+  {
+   "id": "event-ss-radio-tower",
+   "title": "Goldenrod Radio Tower 1F (takeover, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 112,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 112,
+    "warp": 0,
+    "x": 2,
+    "y": 14,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_ROCKETM",
+    "x": 23,
+    "z": 5,
+    "script": "_EV_scr_seq_D23R0101_005 + 1",
+    "hide_flag": "FLAG_HIDE_ROCKET_TAKEOVER_6"
+   },
+   "sources": [
+    "scr_seq_0290_D23R0101_hdr.s:9 (OnTransition runs scr_seq_D23R0101_008)",
+    "scr_seq_0029_D23R0101.s:21-49 (the transition sets hide flags 6 and 2 and clears hide flag 6 at VAR_SCENE_ROCKET_TAKEOVER == 2)",
+    "109_D23R0101.json objects[] SPRITE_ROCKETM at (23,5) on FLAG_HIDE_ROCKET_TAKEOVER_6",
+    "scr_seq_0911_T26.s:24-26 (the 6-badge takeover sets VAR_SCENE_ROCKET_TAKEOVER = 2 and FLAG_ROCKET_TAKEOVER_ACTIVE)",
+    "registry/hgss-us.warp-spawns.json map 112 MAP_GOLDENROD_RADIO_TOWER_1F warp 0 tile (2,14)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "State + spawn at the start of the takeover (var 2, before the 1F rival removes the Rocket disguise); the map's own transition reveals the Rocket at the stairs."
+  },
+  {
+   "id": "event-ss-radio-tower-2f",
+   "title": "Goldenrod Radio Tower 2F (Rocket grunts, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 186,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 186,
+    "warp": 0,
+    "x": 23,
+    "y": 5,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_ROCKETM",
+    "x": 13,
+    "z": 5,
+    "script": "std_trainer(TRAINER_TEAM_ROCKET_GRUNT_5)",
+    "hide_flag": "FLAG_HIDE_ROCKET_TAKEOVER_1"
+   },
+   "sources": [
+    "scr_seq_0030_D23R0102.s:21-32 (the 2F transition sets FLAG_HIDE_ROCKET_TAKEOVER_1 and clears it at VAR_SCENE_ROCKET_TAKEOVER == 4)",
+    "179_D23R0102.json objects[] SPRITE_ROCKETM at (13,5) on FLAG_HIDE_ROCKET_TAKEOVER_1",
+    "registry/presets/ss-derived-06-mineral.json (var 2 and FLAG_HIDE_ROCKET_TAKEOVER_1 clear)",
+    "registry/hgss-us.warp-spawns.json map 186 MAP_GOLDENROD_RADIO_TOWER_2F warp 0 tile (23,5)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "State + spawn with the takeover active and the 2F Rocket grunts visible from the transition's hide-flag clear."
+  },
+  {
+   "id": "event-ss-radio-tower-3f",
+   "title": "Goldenrod Radio Tower 3F (Rocket grunts, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 187,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 187,
+    "warp": 0,
+    "x": 3,
+    "y": 5,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_ROCKETM",
+    "x": 9,
+    "z": 5,
+    "script": "std_trainer(TRAINER_TEAM_ROCKET_GRUNT_7)",
+    "hide_flag": "FLAG_HIDE_ROCKET_TAKEOVER_1"
+   },
+   "sources": [
+    "scr_seq_0031_D23R0103.s:19-23 (the 3F transition sets FLAG_HIDE_ROCKET_TAKEOVER_1 and clears it at VAR_SCENE_ROCKET_TAKEOVER == 4)",
+    "180_D23R0103.json objects[] SPRITE_ROCKETM at (9,5) on FLAG_HIDE_ROCKET_TAKEOVER_1",
+    "scr_seq_0031_D23R0103.s:120,136 (the Card Key gates the elevator doors)",
+    "registry/hgss-us.warp-spawns.json map 187 MAP_GOLDENROD_RADIO_TOWER_3F warp 0 tile (3,5)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "State + spawn with the 3F Rocket grunts visible; the Card Key is not held in this pre-4F checkpoint."
+  },
+  {
+   "id": "event-ss-kimono-dance",
+   "title": "Ecruteak Dance Theater (before the Kimono Girls, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 86,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 86,
+    "warp": 0,
+    "x": 7,
+    "y": 17,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRLS"
+    ],
+    "flags_off": []
+   },
+   "actor": null,
+   "sources": [
+    "scr_seq_0701_T27R0501_hdr.s:12-14 (VAR_UNK_410C == 4 runs the frame-table cutscene)",
+    "scr_seq_0920_T27.s:121-123 (Ecruteak's rival cutscene sets VAR_UNK_410C = 4 and shows the dancers)",
+    "scr_seq_0928_T27R0501.s:807-816,863-867 (SS chain gives ITEM_TIDAL_BELL, sets FLAG_UNK_104 and ends at VAR_UNK_410C = 6)",
+    "083_T27R0501.json five SPRITE_DANCER objects on FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRLS",
+    "registry/hgss-us.warp-spawns.json map 86 MAP_ECRUTEAK_DANCE_THEATER warp 0 tile (7,17)",
+    "registry/presets/ss-07-badges.json (SS SS base, Johto 127, Kanto 0)"
+   ],
+   "note": "State + spawn from ss-07-badges (VAR_UNK_410C = 3, dancers hidden), before the Ecruteak rival arms the Kimono chain with var 4."
+  },
+  {
+   "id": "event-ss-rival-ecruteak",
+   "title": "Ecruteak City (rival arms the Kimono chain, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-07-badges",
+   "badges": {
+    "johto": 127,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16505,
+     "value": 4
+    },
+    {
+     "op": "variable.set",
+     "id": 16652,
+     "value": 4
+    },
+    {
+     "op": "flag.set",
+     "id": 572,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 577,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 78,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 78,
+    "warp": 0,
+    "x": 376,
+    "y": 149,
+    "badges_johto": 127,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_UNK_241"
+    ],
+    "flags_off": [
+     "FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRLS"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_4079",
+      "value": 4
+     },
+     {
+      "name": "VAR_UNK_410C",
+      "value": 4
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSRIVEL",
+    "x": 397,
+    "z": 173,
+    "script": 0,
+    "hide_flag": "FLAG_HIDE_ECRUTEAK_RIVAL"
+   },
+   "sources": [
+    "scr_seq_0920_T27.s:79-125 (the Ecruteak rival cutscene hides the rival, sets VAR_UNK_4079 = 4, VAR_UNK_410C = 4, clears FLAG_HIDE_DANCE_STUDIO_KIMONO_GIRLS and sets FLAG_UNK_241)",
+    "075_T27.json objects[] SPRITE_GSRIVEL at (397,173) on FLAG_HIDE_ECRUTEAK_RIVAL",
+    "scr_seq_0701_T27R0501_hdr.s:12-14 (VAR_UNK_410C == 4 runs the Dance Theater frame-table cutscene)",
+    "registry/hgss-us.warp-spawns.json map 78 MAP_ECRUTEAK warp 0 tile (376,149)",
+    "registry/presets/ss-07-badges.json (SS SS base, Johto 127, Kanto 0)"
+   ],
+   "note": "Forward from ss-07-badges (VAR_UNK_4079 = 2, VAR_UNK_410C = 3); this cutscene is what arms event-ss-kimono-battles."
+  },
+  {
+   "id": "event-ss-national-park-bug-contest",
+   "title": "National Park (Bug Catching Contest, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-04-badges",
+   "badges": {
+    "johto": 15,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 321,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 487,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 487,
+    "warp": 0,
+    "x": 40,
+    "y": 86,
+    "badges_johto": 15,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_WON_THIS_BUG_CONTEST"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBOY3",
+    "x": 51,
+    "z": 55,
+    "script": "std_bug_contest_don_during",
+    "hide_flag": "FLAG_HIDE_BUG_CONTESTANT_BUG_CATCHER_DON"
+   },
+   "sources": [
+    "scr_seq_0151.s:303-308 (the contest judges set or clear FLAG_WON_THIS_BUG_CONTEST)",
+    "scr_seq_0151.s:411 (GoToIfSet FLAG_WON_THIS_BUG_CONTEST gates the prize branch)",
+    "440_D22R0102.json objects[] SPRITE_GSBOY3 at (51,55) on FLAG_HIDE_BUG_CONTESTANT_BUG_CATCHER_DON, script std_bug_contest_don_during",
+    "registry/hgss-us.warp-spawns.json map 487 MAP_NATIONAL_PARK_BUG_CATCHING_CONTEST warp 0 tile (40,86)",
+    "registry/presets/ss-04-badges.json (SS SS base, Johto 15, Kanto 0)"
+   ],
+   "note": "State + spawn before winning the Bug Catching Contest; ss-04-badges holds FLAG_WON_THIS_BUG_CONTEST clear."
+  },
+  {
+   "id": "event-ss-lake-of-rage-lance",
+   "title": "Lake of Rage (Lance gives HM05, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-mineral",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 484,
+     "value": false
+    },
+    {
+     "op": "inventory.quantity.set",
+     "item": 424,
+     "quantity": 1
+    },
+    {
+     "op": "location.warp",
+     "map": 88,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 88,
+    "warp": 0,
+    "x": 497,
+    "y": 42,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_LAKE_OF_RAGE_LANCE"
+    ],
+    "items": [
+     {
+      "name": "ITEM_HM05",
+      "quantity": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_WATARU",
+    "x": 528,
+    "z": 83,
+    "script": "_EV_scr_seq_T29_003 + 1",
+    "hide_flag": "FLAG_HIDE_LAKE_OF_RAGE_LANCE"
+   },
+   "sources": [
+    "scr_seq_0938_T29.s:138,326-357 (Lance is shown after the red Gyarados and hidden once he leaves with ITEM_HM05)",
+    "085_T29.json objects[] SPRITE_WATARU at (528,83) on FLAG_HIDE_LAKE_OF_RAGE_LANCE",
+    "registry/presets/ss-derived-06-mineral.json (post-Gyarados 6-badge SS base without HM05)",
+    "registry/hgss-us.warp-spawns.json map 88 MAP_LAKE_OF_RAGE warp 0 tile (497,42)",
+    "registry/presets/ss-derived-06-mineral.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-05-storm)"
+   ],
+   "note": "State + spawn with Lance still at the lake and HM05 not yet removed; HM05 is granted by the same cutscene."
+  },
+  {
+   "id": "event-ss-route-39-lt-surge",
+   "title": "Route 39 (Lt. Surge after Rocket HQ, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-06-hq",
+   "badges": {
+    "johto": 63,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 788,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 43,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 43,
+    "warp": 0,
+    "x": 265,
+    "y": 164,
+    "badges_johto": 63,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_ROUTE_39_LT_SURGE"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_GSLEADER9",
+    "x": 263,
+    "z": 188,
+    "script": "_EV_scr_seq_R39_007 + 1",
+    "hide_flag": "FLAG_HIDE_ROUTE_39_LT_SURGE"
+   },
+   "sources": [
+    "scr_seq_0249_R39.s:53,59,69 (the Route 39 gate shows Lt. Surge after FLAG_ROCKET_HIDEOUT_CLEARED and hides him after the battle)",
+    "040_R39.json objects[] SPRITE_GSLEADER9 at (263,188) on FLAG_HIDE_ROUTE_39_LT_SURGE",
+    "registry/presets/ss-derived-06-hq.json (6-badge SS base with FLAG_ROCKET_HIDEOUT_CLEARED set)",
+    "registry/hgss-us.warp-spawns.json map 43 MAP_ROUTE_39 warp 0 tile (265,164)",
+    "registry/presets/ss-derived-06-hq.json (SS SS base, Johto 63, Kanto 0, derived from ss-derived-06-mineral)"
+   ],
+   "note": "Post-Rocket HQ Route 39 encounter; the derived HQ-clear base satisfies the gate."
+  },
+  {
+   "id": "event-ss-elm-ss-ticket",
+   "title": "New Bark Town, Elm's lab (S.S. Ticket, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-08-badges",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 61,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 61,
+    "warp": 0,
+    "x": 4,
+    "y": 14,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_DOCTOR",
+    "x": 6,
+    "z": 5,
+    "script": "_EV_scr_seq_T20R0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_ELMS_LAB_ELM"
+   },
+   "sources": [
+    "scr_seq_0843_T20R0101.s:289,355,396 (the 8-badge Elm branch sets FLAG_GOT_SS_TICKET_FROM_ELM)",
+    "058_T20R0101.json objects[] SPRITE_DOCTOR at (6,5) on FLAG_HIDE_ELMS_LAB_ELM",
+    "registry/presets/ss-08-badges.json (played 8-badge SS base)",
+    "registry/hgss-us.warp-spawns.json map 61 MAP_NEW_BARK_ELMS_LAB_1F warp 0 tile (4,14)",
+    "registry/presets/ss-08-badges.json (SS SS base, Johto 255, Kanto 0)"
+   ],
+   "note": "State + spawn at Elm's lab after the eighth badge, distinct from the 0-badge starter visit."
+  },
+  {
+   "id": "event-ss-violet-elms-egg",
+   "title": "Violet City Pokemart (Elm's egg, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-01-badges",
+   "badges": {
+    "johto": 1,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 112,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 157,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 157,
+    "warp": 0,
+    "x": 4,
+    "y": 11,
+    "badges_johto": 1,
+    "badges_kanto": 0,
+    "flags_on": [
+     "FLAG_GOT_EGG_FROM_ELMS_ASSISTANT"
+    ],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_ASSISTANTM",
+    "x": 6,
+    "z": 8,
+    "script": "_EV_scr_seq_T22FS0101_002 + 1",
+    "hide_flag": "FLAG_HIDE_VIOLET_SHOP_LAB_AIDE"
+   },
+   "sources": [
+    "scr_seq_0858_T22FS0101.s:54 (Elm's assistant gives the egg and sets FLAG_GOT_EGG_FROM_ELMS_ASSISTANT)",
+    "152_T22FS0101.json objects[] SPRITE_ASSISTANTM at (6,8) on FLAG_HIDE_VIOLET_SHOP_LAB_AIDE",
+    "registry/presets/ss-01-badges.json (played 1-badge SS base, egg flag clear)",
+    "registry/hgss-us.warp-spawns.json map 157 MAP_VIOLET_POKEMART warp 0 tile (4,11)",
+    "registry/presets/ss-01-badges.json (SS SS base, Johto 1, Kanto 0)"
+   ],
+   "note": "Forward from the played 1-badge SS base; the Violet Mart delivery is the first post-Zephyr errand."
+  },
+  {
+   "id": "event-ss-ss-aqua-departure",
+   "title": "Olivine Port (boarding the S.S. Aqua, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-champion",
+   "badges": {
+    "johto": 255,
+    "kanto": 0
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16587,
+     "value": 6
+    },
+    {
+     "op": "location.warp",
+     "map": 330,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 330,
+    "warp": 0,
+    "x": 16,
+    "y": 15,
+    "badges_johto": 255,
+    "badges_kanto": 0,
+    "flags_on": [],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_SCENE_SS_AQUA",
+      "value": 6
+     }
+    ]
+   },
+   "actor": null,
+   "sources": [
+    "scr_seq_0843_T20R0101.s:396 (Elm gives ITEM_S_S__TICKET and sets FLAG_GOT_SS_TICKET_FROM_ELM)",
+    "scr_seq_0156_P01R0301.s:20,89,116 (the S.S. Aqua boarding scripts branch on FLAG_BOAT_ARRIVED)",
+    "scr_seq_0161_P01R0306.s:76,80 (arrival sets VAR_SCENE_SS_AQUA = 6 / VAR_UNK_40CB and FLAG_BOAT_ARRIVED)",
+    "301_P01R0102.json (Olivine port warps)",
+    "registry/hgss-us.warp-spawns.json map 330 MAP_SS_AQUA_OLIVINE_PORT_EXTERIOR warp 0 tile (16,15)",
+    "registry/presets/ss-champion.json (SS SS base, Johto 255, Kanto 0)"
+   ],
+   "note": "Forward from ss-champion (ticket held, FLAG_BOAT_ARRIVED clear); the arrival counterpart is event-ss-ss-aqua."
+  },
+  {
+   "id": "event-ss-ss-aqua",
+   "title": "S.S. Aqua 1F (arrival in Kanto, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-4",
+   "badges": {
+    "johto": 255,
+    "kanto": 15
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 307,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 307,
+    "warp": 0,
+    "x": 24,
+    "y": 19,
+    "badges_johto": 255,
+    "badges_kanto": 15,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSGENTLEMAN",
+    "x": 35,
+    "z": 14,
+    "script": "_EV_scr_seq_P01R0301_003 + 1",
+    "hide_flag": "FLAG_UNK_215"
+   },
+   "sources": [
+    "scr_seq_0161_P01R0306.s:76,80 (the voyage sets VAR_SCENE_SS_AQUA = 6 / VAR_UNK_40CB and FLAG_BOAT_ARRIVED)",
+    "scr_seq_0158_P01R0303.s:202-205 (the arrival branch sets FLAG_BOAT_ARRIVED)",
+    "278_P01R0301.json objects[] SPRITE_GSGENTLEMAN at (35,14) on FLAG_UNK_215",
+    "registry/hgss-us.warp-spawns.json map 307 MAP_SS_AQUA_1F warp 0 tile (24,19)",
+    "registry/presets/ss-derived-kanto-4.json (SS SS base, Johto 255, Kanto 15, derived from ss-champion)"
+   ],
+   "note": "State + spawn on the S.S. Aqua after arrival; the derived 4-Kanto-badge base holds FLAG_BOAT_ARRIVED and VAR_SCENE_SS_AQUA = 6."
+  },
+  {
+   "id": "event-ss-rival-mount-moon",
+   "title": "Mt. Moon (rival battle, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-4",
+   "badges": {
+    "johto": 255,
+    "kanto": 15
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 604,
+     "value": false
+    },
+    {
+     "op": "variable.set",
+     "id": 16629,
+     "value": 0
+    },
+    {
+     "op": "location.warp",
+     "map": 107,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 107,
+    "warp": 0,
+    "x": 4,
+    "y": 4,
+    "badges_johto": 255,
+    "badges_kanto": 15,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_UNK_25C"
+    ],
+    "vars": [
+     {
+      "name": "VAR_UNK_40F5",
+      "value": 0
+     }
+    ],
+    "spawn_after": {
+     "x": 5,
+     "y": 4
+    }
+   },
+   "actor": {
+    "sprite": "SPRITE_GSRIVEL",
+    "x": 10,
+    "z": 4,
+    "script": 0,
+    "hide_flag": "FLAG_UNK_25C"
+   },
+   "sources": [
+    "scr_seq_0007_D02R0101.s:10-38 (SILVER_15/16/14)",
+    "scr_seq_0007_D02R0101.s:50-56 (the win sets FLAG_UNK_25C and VAR_UNK_40F5 = 1)",
+    "scr_seq_0268_D02R0101_hdr.s:10-12 (OnFrameTable runs scr_seq_D02R0101_000 while VAR_UNK_40F5 == 0)",
+    "104_D02R0101.json objects SPRITE_GSRIVEL at (10,4) FLAG_UNK_25C",
+    "scr_seq_0007_D02R0101.s:16,70-73 (the cutscene applies _00DC: Delay8 4, WalkNormalEast)",
+    "registry/hgss-us.warp-spawns.json map 107 MAP_MOUNT_MOON warp 0 tile (4,4)",
+    "registry/presets/ss-derived-kanto-4.json (SS SS base, Johto 255, Kanto 15, derived from ss-champion)"
+   ],
+   "note": "Staged from the derived 4-Kanto-badge SS checkpoint, which holds FLAG_UNK_25C clear and VAR_UNK_40F5 = 0."
+  },
+  {
+   "id": "event-ss-oak-lab-postgame",
+   "title": "New Bark Town, Elm's lab (Mt. Silver unlock, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-4",
+   "badges": {
+    "johto": 255,
+    "kanto": 15
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 299,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 300,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 389,
+     "value": true
+    },
+    {
+     "op": "variable.set",
+     "id": 16656,
+     "value": 2
+    },
+    {
+     "op": "variable.set",
+     "id": 16673,
+     "value": 1
+    },
+    {
+     "op": "inventory.quantity.set",
+     "item": 427,
+     "quantity": 1
+    },
+    {
+     "op": "location.warp",
+     "map": 61,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 61,
+    "warp": 0,
+    "x": 4,
+    "y": 14,
+    "badges_johto": 255,
+    "badges_kanto": 15,
+    "flags_on": [
+     "FLAG_UNLOCKED_MT_SILVER",
+     "FLAG_UNLOCKED_WEST_KANTO",
+     "FLAG_GOT_HM08"
+    ],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_UNK_4110",
+      "value": 2
+     },
+     {
+      "name": "VAR_UNK_4121",
+      "value": 1
+     }
+    ],
+    "items": [
+     {
+      "name": "ITEM_HM08",
+      "quantity": 1
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_DOCTOR",
+    "x": 6,
+    "z": 5,
+    "script": "_EV_scr_seq_T20R0101_000 + 1",
+    "hide_flag": "FLAG_HIDE_ELMS_LAB_ELM"
+   },
+   "sources": [
+    "scr_seq_0743_T02GYM0101.s:65 (Blue's defeat sets VAR_UNK_4096 = 1)",
+    "scr_seq_0741_T02.s:42-51 (Viridian sets FLAG_UNLOCKED_WEST_KANTO, VAR_UNK_4121 = 1, VAR_UNK_4096 = 2)",
+    "scr_seq_0740_T01R0301.s:95-96,198-209 (Oak gives ITEM_HM08, sets VAR_UNK_4110 = 2, FLAG_UNLOCKED_MT_SILVER and FLAG_GOT_HM08)",
+    "058_T20R0101.json objects[] SPRITE_DOCTOR at (6,5) on FLAG_HIDE_ELMS_LAB_ELM",
+    "registry/hgss-us.warp-spawns.json map 61 MAP_NEW_BARK_ELMS_LAB_1F warp 0 tile (4,14)",
+    "registry/presets/ss-derived-kanto-4.json (SS SS base, Johto 255, Kanto 15, derived from ss-champion)"
+   ],
+   "note": "The post-Blue Oak lab branch staged forward from the 4-Kanto-badge SS checkpoint; no badge or legendary capture is rolled back."
+  },
+  {
+   "id": "event-ss-embedded-tower",
+   "title": "Embedded Tower (Oak's orb quest, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-4",
+   "badges": {
+    "johto": 255,
+    "kanto": 15
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16633,
+     "value": 0
+    },
+    {
+     "op": "inventory.quantity.set",
+     "item": 534,
+     "quantity": 1
+    },
+    {
+     "op": "location.warp",
+     "map": 524,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 524,
+    "warp": 0,
+    "x": 16,
+    "y": 29,
+    "badges_johto": 255,
+    "badges_kanto": 15,
+    "flags_on": [],
+    "flags_off": [],
+    "vars": [
+     {
+      "name": "VAR_SCENE_EMBEDDED_TOWER",
+      "value": 0
+     }
+    ],
+    "items": [
+     {
+      "name": "ITEM_RED_ORB",
+      "quantity": 1
+     }
+    ]
+   },
+   "actor": null,
+   "sources": [
+    "scr_seq_0133_D52R0101.s:20-26 (version 7/HG sets the Groudon hide flag; SS runs the orb check)",
+    "scr_seq_0133_D52R0101.s:35-38 (HasItem ITEM_RED_ORB gates ClearFlag)",
+    "scr_seq_0740_T01R0301.s:346 (Oak gives ITEM_JADE_ORB in the postgame lab)",
+    "476_D52R0101.json (static Groudon object at 16,11)",
+    "registry/hgss-us.warp-spawns.json map 524 MAP_EMBEDDED_TOWER_GROUDON_ROOM warp 0 tile (16,29)",
+    "registry/presets/ss-derived-kanto-4.json (SS SS base, Johto 255, Kanto 15, derived from ss-champion)"
+   ],
+   "note": "Pre-summon Embedded Tower state on the SS Groudon route with the Red Orb in the bag; the Groudon battle itself is legendary-groudon."
+  },
+  {
+   "id": "event-ss-power-plant-restored",
+   "title": "Route 10 Power Plant (restored, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 280,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 467,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 467,
+    "warp": 0,
+    "x": 7,
+    "y": 20,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_RESTORED_POWER"
+    ],
+    "flags_off": []
+   },
+   "actor": null,
+   "sources": [
+    "scr_seq_0196_R10R0202.s:54 (the machine sets FLAG_RESTORED_POWER)",
+    "scr_seq_0191_R10.s:135 (GoToIfSet FLAG_RESTORED_POWER)",
+    "421_R10R0201.json (repaired Power Plant warps)",
+    "registry/hgss-us.warp-spawns.json map 467 MAP_ROUTE_10_POWER_PLANT_REPAIRED warp 0 tile (7,20)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "Forward from the derived 16-badge SS checkpoint; restoring power is the Kanto machine quest that gates Zapdos's route."
+  },
+  {
+   "id": "event-ss-route-11-snorlax",
+   "title": "Route 11 (Snorlax, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 609,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 249,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 19,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 19,
+    "warp": 0,
+    "x": 1401,
+    "y": 305,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_SNORLAX_MEET"
+    ],
+    "flags_off": [
+     "FLAG_HIDE_ROUTE_11_SNORLAX"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_KABIGON",
+    "x": 1354,
+    "z": 304,
+    "script": "_EV_scr_seq_R11_000 + 1",
+    "hide_flag": "FLAG_HIDE_ROUTE_11_SNORLAX"
+   },
+   "sources": [
+    "scr_seq_0197_R11.s:20 (sets FLAG_HIDE_ROUTE_11_SNORLAX)",
+    "scr_seq_0825_T10R0701.s:154-160 (the first Hall of Fame clears FLAG_HIDE_ROUTE_12_SNORLAX and FLAG_SNORLAX_MEET gates Snorlax encounters)",
+    "016_R11.json objects[] SPRITE_KABIGON at (1354,304) on FLAG_HIDE_ROUTE_11_SNORLAX",
+    "registry/hgss-us.warp-spawns.json map 19 MAP_ROUTE_11 warp 0 tile (1401,305)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "Post-Hall-of-Fame Snorlax on Route 11; the derived 16-badge base has FLAG_SNORLAX_MEET clear and the hide flag set."
+  },
+  {
+   "id": "event-ss-route-12-snorlax",
+   "title": "Route 12 (Snorlax, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 795,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 249,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 20,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 20,
+    "warp": 0,
+    "x": 1408,
+    "y": 305,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_SNORLAX_MEET"
+    ],
+    "flags_off": [
+     "FLAG_HIDE_ROUTE_12_SNORLAX"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_KABIGON",
+    "x": 1411,
+    "z": 306,
+    "script": "_EV_scr_seq_R12_005 + 1",
+    "hide_flag": "FLAG_HIDE_ROUTE_12_SNORLAX"
+   },
+   "sources": [
+    "scr_seq_0199_R12.s:40 (sets FLAG_HIDE_ROUTE_12_SNORLAX)",
+    "scr_seq_0825_T10R0701.s:154-160 (the first Hall of Fame clears FLAG_HIDE_ROUTE_12_SNORLAX)",
+    "017_R12.json objects[] SPRITE_KABIGON at (1411,306) on FLAG_HIDE_ROUTE_12_SNORLAX",
+    "registry/hgss-us.warp-spawns.json map 20 MAP_ROUTE_12 warp 0 tile (1408,305)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "Post-Hall-of-Fame Snorlax on Route 12, staged from the derived 16-badge SS checkpoint."
+  },
+  {
+   "id": "event-ss-route-25-eusine",
+   "title": "Route 25 (Eusine and Suicune approach, SoulSilver)",
+   "kind": "event",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "variable.set",
+     "id": 16521,
+     "value": 2
+    },
+    {
+     "op": "flag.set",
+     "id": 674,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 29,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 29,
+    "warp": 0,
+    "x": 1407,
+    "y": 38,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_ROUTE_25_EUSINE"
+    ],
+    "vars": [
+     {
+      "name": "VAR_SCENE_ROUTE_25",
+      "value": 2
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_MINAKI",
+    "x": 1409,
+    "z": 42,
+    "script": "_EV_scr_seq_R25_005 + 1",
+    "hide_flag": "FLAG_HIDE_ROUTE_25_EUSINE"
+   },
+   "sources": [
+    "scr_seq_0216_R25.s:26,34-36 (VAR_SCENE_ROUTE_25 1 and 2 gate the Route 25 Eusine scenes)",
+    "scr_seq_0216_R25.s:474,592 (sets VAR_SCENE_ROUTE_25 = 2 and 3)",
+    "026_R25.json objects[] SPRITE_MINAKI at (1409,42) on FLAG_HIDE_ROUTE_25_EUSINE; coord (1418,40) while VAR_SCENE_ROUTE_25 == 1",
+    "registry/hgss-us.warp-spawns.json map 29 MAP_ROUTE_25 warp 0 tile (1407,38)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "The approach before legendary-suicune-ss (VAR_SCENE_ROUTE_25 = 3); forward from the derived 16-badge base's 0 and below ss-kanto-8's 3."
+  },
+  {
+   "id": "legendary-articuno-ss",
+   "title": "Articuno, Seafoam Islands B4F (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 774,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 364,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 456,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 456,
+    "warp": 0,
+    "x": 45,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_SEAFOAM_ISLAND_ARTICUNO",
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_CAUGHT_ARTICUNO",
+     "FLAG_HIDE_SEAFOAM_ISLAND_ARTICUNO",
+     "FLAG_ENGAGING_STATIC_POKEMON"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_FOLLOWER_MON_STATIC_ARTICUNO",
+    "x": 27,
+    "z": 22,
+    "script": "_EV_scr_seq_D11R0105_000 + 1",
+    "hide_flag": "FLAG_HIDE_SEAFOAM_ISLAND_ARTICUNO"
+   },
+   "sources": [
+    "zone_event 411_D11R0105.json (static Articuno object)",
+    "scr_seq_0014_D11R0105.s:12 (OnLoad hides only while FLAG_ENGAGING_STATIC_POKEMON)",
+    "scr_seq_0825_T10R0701.s:57,138-140 (the first Hall of Fame clears this hide flag while FLAG_CAUGHT_ARTICUNO is unset)",
+    "fixtures/event-prereqs.json kanto-arc",
+    "registry/hgss-us.warp-spawns.json map 456 MAP_SEAFOAM_ISLANDS_B4F warp 0 tile (45,22)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "SoulSilver post-League 16-badge state composed forward from ss-champion; no legendary capture flags are set in the derived base."
+  },
+  {
+   "id": "legendary-zapdos-ss",
+   "title": "Zapdos, Route 10 (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 663,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 330,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 280,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 18,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 18,
+    "warp": 0,
+    "x": 1419,
+    "y": 163,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_RESTORED_POWER"
+    ],
+    "flags_off": [
+     "FLAG_HIDE_ROUTE_10_ZAPDOS",
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_CAUGHT_ZAPDOS",
+     "FLAG_HIDE_ROUTE_10_ZAPDOS",
+     "FLAG_ENGAGING_STATIC_POKEMON"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_FOLLOWER_MON_STATIC_ZAPDOS",
+    "x": 1419,
+    "z": 184,
+    "script": "_EV_scr_seq_R10_003 + 1",
+    "hide_flag": "FLAG_HIDE_ROUTE_10_ZAPDOS"
+   },
+   "sources": [
+    "zone_event 015_R10.json (static Zapdos object)",
+    "scr_seq_0825_T10R0701.s:58,142-146 (the post-League script clears this hide flag only with BADGE_EARTH)",
+    "scr_seq_0196_R10R0202.s:54 (FLAG_RESTORED_POWER)",
+    "fixtures/event-prereqs.json kanto-arc",
+    "registry/hgss-us.warp-spawns.json map 18 MAP_ROUTE_10 warp 0 tile (1419,163)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "SoulSilver post-League 16-badge state composed forward from ss-champion; no legendary capture flags are set in the derived base."
+  },
+  {
+   "id": "legendary-moltres-ss",
+   "title": "Moltres, Mt. Silver cave (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 775,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 365,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 462,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 462,
+    "warp": 0,
+    "x": 10,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_MT_SILVER_CAVE_MOLTRES",
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_CAUGHT_MOLTRES",
+     "FLAG_HIDE_MT_SILVER_CAVE_MOLTRES",
+     "FLAG_ENGAGING_STATIC_POKEMON"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_FOLLOWER_MON_STATIC_MOLTRES",
+    "x": 10,
+    "z": 9,
+    "script": "_EV_scr_seq_D41R0105_000 + 1",
+    "hide_flag": "FLAG_HIDE_MT_SILVER_CAVE_MOLTRES"
+   },
+   "sources": [
+    "zone_event 416_D41R0105.json (static Moltres object)",
+    "scr_seq_0106_D41R0105.s:12 (OnLoad hides only while FLAG_ENGAGING_STATIC_POKEMON)",
+    "scr_seq_0825_T10R0701.s:59,150-152 (the post-League script clears this hide flag)",
+    "fixtures/event-prereqs.json kanto-arc",
+    "registry/hgss-us.warp-spawns.json map 462 MAP_MOUNT_SILVER_CAVE_MOLTRES_CHAMBER warp 0 tile (10,22)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "SoulSilver post-League 16-badge state composed forward from ss-champion; no legendary capture flags are set in the derived base."
+  },
+  {
+   "id": "legendary-mewtwo-ss",
+   "title": "Mewtwo, Cerulean Cave B1F (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 773,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 363,
+     "value": false
+    },
+    {
+     "op": "location.warp",
+     "map": 451,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 451,
+    "warp": 0,
+    "x": 7,
+    "y": 17,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [],
+    "flags_off": [
+     "FLAG_HIDE_CERULEAN_CAVE_MEWTWO",
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_CAUGHT_MEWTWO",
+     "FLAG_HIDE_CERULEAN_CAVE_MEWTWO",
+     "FLAG_ENGAGING_STATIC_POKEMON"
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_FOLLOWER_MON_STATIC_MEWTWO",
+    "x": 56,
+    "z": 24,
+    "script": "_EV_scr_seq_D03R0103_000 + 1",
+    "hide_flag": "FLAG_HIDE_CERULEAN_CAVE_MEWTWO"
+   },
+   "sources": [
+    "zone_event 406_D03R0103.json (static Mewtwo object at 56,24)",
+    "scr_seq_0011_D03R0103.s:12 (OnLoad hides only while FLAG_ENGAGING_STATIC_POKEMON)",
+    "scr_seq_0825_T10R0701.s:56,134-136 (the post-League script clears this hide flag)",
+    "fixtures/event-prereqs.json kanto-arc",
+    "registry/hgss-us.warp-spawns.json map 451 MAP_CERULEAN_CAVE_B1F warp 0 tile (7,17)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "SoulSilver post-League 16-badge state composed forward from ss-champion; no legendary capture flags are set in the derived base."
+  },
+  {
+   "id": "legendary-suicune-ss",
+   "title": "Suicune, Route 25 (SoulSilver)",
+   "kind": "legendary",
+   "game": "SS",
+   "base_preset": "ss-derived-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 673,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 164,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 373,
+     "value": false
+    },
+    {
+     "op": "flag.set",
+     "id": 249,
+     "value": true
+    },
+    {
+     "op": "variable.set",
+     "id": 16521,
+     "value": 3
+    },
+    {
+     "op": "location.warp",
+     "map": 29,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 29,
+    "warp": 0,
+    "x": 1407,
+    "y": 38,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_SNORLAX_MEET"
+    ],
+    "flags_off": [
+     "FLAG_HIDE_ROUTE_25_SUICUNE",
+     "FLAG_ENGAGING_STATIC_POKEMON",
+     "FLAG_CAUGHT_SUICUNE",
+     "FLAG_HIDE_ROUTE_25_SUICUNE",
+     "FLAG_ENGAGING_STATIC_POKEMON"
+    ],
+    "vars": [
+     {
+      "name": "VAR_SCENE_ROUTE_25",
+      "value": 3
+     }
+    ]
+   },
+   "actor": {
+    "sprite": "SPRITE_FOLLOWER_MON_STATIC_SUICUNE",
+    "x": 1421,
+    "z": 37,
+    "script": "_EV_scr_seq_R25_007 + 1",
+    "hide_flag": "FLAG_HIDE_ROUTE_25_SUICUNE"
+   },
+   "sources": [
+    "zone_event 026_R25.json (static Suicune object at 1421,37)",
+    "scr_seq_0216_R25.s:88-92 (OnLoad hides only while FLAG_ENGAGING_STATIC_POKEMON)",
+    "scr_seq_0825_T10R0701.s:60-62,154-165 (the post-League script clears the Snorlax and Suicune conditions)",
+    "scr_seq_0216_R25.s:592 (VAR_SCENE_ROUTE_25 = 3)",
+    "fixtures/event-prereqs.json kanto-arc",
+    "registry/hgss-us.warp-spawns.json map 29 MAP_ROUTE_25 warp 0 tile (1407,38)",
+    "registry/presets/ss-derived-kanto-8.json (SS SS base, Johto 255, Kanto 255, derived from ss-derived-kanto-4)"
+   ],
+   "note": "SoulSilver post-League 16-badge state composed forward from ss-champion; no legendary capture flags are set in the derived base."
+  },
+  {
+   "id": "e4-ss-rematch-before",
+   "title": "Pokemon League entrance (rematch, SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 300,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 300,
+    "warp": 0,
+    "x": 11,
+    "y": 25,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": null,
+   "sources": [
+    "scr_seq_0820_T10R0201.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_WILL_WILL_2)",
+    "scr_seq_0821_T10R0301.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_KOGA_KOGA_2)",
+    "scr_seq_0822_T10R0401.s:53-59 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_BRUNO_BRUNO_2)",
+    "scr_seq_0823_T10R0501.s:53-59,71-78 (VAR_UNK_4135 == 8 selects KAREN_2 and CHAMPION_LANCE_2)",
+    "registry/presets/ss-kanto-8.json (played 16-badge SS base with VAR_UNK_4135 = 8 and FLAG_DEFEATED_* clear)",
+    "registry/hgss-us.warp-spawns.json map 300 MAP_POKEMON_LEAGUE_ENTRANCE warp 0 tile (11,25)",
+    "registry/presets/ss-kanto-8.json (SS SS base, Johto 255, Kanto 255)"
+   ],
+   "note": "Played 16-badge SS base with VAR_UNK_4135 = 8 and the four rematch E4 flags clear."
+  },
+  {
+   "id": "e4-ss-rematch-will",
+   "title": "Elite Four rematch: Will",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "location.warp",
+     "map": 301,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 301,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBIGFOUR1",
+    "x": 6,
+    "z": 10,
+    "script": "_EV_scr_seq_T10R0201_001 + 1",
+    "hide_flag": null
+   },
+   "sources": [
+    "scr_seq_0820_T10R0201.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_WILL_WILL_2)",
+    "scr_seq_0821_T10R0301.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_KOGA_KOGA_2)",
+    "scr_seq_0822_T10R0401.s:53-59 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_BRUNO_BRUNO_2)",
+    "scr_seq_0823_T10R0501.s:53-59,71-78 (VAR_UNK_4135 == 8 selects KAREN_2 and CHAMPION_LANCE_2)",
+    "registry/presets/ss-kanto-8.json (played 16-badge SS base with VAR_UNK_4135 = 8 and FLAG_DEFEATED_* clear)",
+    "registry/hgss-us.warp-spawns.json map 301 MAP_POKEMON_LEAGUE_WILL_ROOM warp 0 tile (6,22)",
+    "registry/presets/ss-kanto-8.json (SS SS base, Johto 255, Kanto 255)"
+   ],
+   "note": "Rematch team is selected by VAR_UNK_4135 == 8 from ss-kanto-8; preceding rematch winner flags open this room."
+  },
+  {
+   "id": "e4-ss-rematch-koga",
+   "title": "Elite Four rematch: Koga",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 302,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 302,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_WILL"
+    ],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBIGFOUR2",
+    "x": 6,
+    "z": 11,
+    "script": "_EV_scr_seq_T10R0301_001 + 1",
+    "hide_flag": null
+   },
+   "sources": [
+    "scr_seq_0820_T10R0201.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_WILL_WILL_2)",
+    "scr_seq_0821_T10R0301.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_KOGA_KOGA_2)",
+    "scr_seq_0822_T10R0401.s:53-59 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_BRUNO_BRUNO_2)",
+    "scr_seq_0823_T10R0501.s:53-59,71-78 (VAR_UNK_4135 == 8 selects KAREN_2 and CHAMPION_LANCE_2)",
+    "registry/presets/ss-kanto-8.json (played 16-badge SS base with VAR_UNK_4135 = 8 and FLAG_DEFEATED_* clear)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "registry/hgss-us.warp-spawns.json map 302 MAP_POKEMON_LEAGUE_KOGA_ROOM warp 0 tile (6,22)",
+    "registry/presets/ss-kanto-8.json (SS SS base, Johto 255, Kanto 255)"
+   ],
+   "note": "Rematch team is selected by VAR_UNK_4135 == 8 from ss-kanto-8; preceding rematch winner flags open this room."
+  },
+  {
+   "id": "e4-ss-rematch-bruno",
+   "title": "Elite Four rematch: Bruno",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 303,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 303,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA"
+    ],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBIGFOUR3",
+    "x": 6,
+    "z": 10,
+    "script": "_EV_scr_seq_T10R0401_001 + 1",
+    "hide_flag": null
+   },
+   "sources": [
+    "scr_seq_0820_T10R0201.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_WILL_WILL_2)",
+    "scr_seq_0821_T10R0301.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_KOGA_KOGA_2)",
+    "scr_seq_0822_T10R0401.s:53-59 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_BRUNO_BRUNO_2)",
+    "scr_seq_0823_T10R0501.s:53-59,71-78 (VAR_UNK_4135 == 8 selects KAREN_2 and CHAMPION_LANCE_2)",
+    "registry/presets/ss-kanto-8.json (played 16-badge SS base with VAR_UNK_4135 = 8 and FLAG_DEFEATED_* clear)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)",
+    "registry/hgss-us.warp-spawns.json map 303 MAP_POKEMON_LEAGUE_BRUNO_ROOM warp 0 tile (6,22)",
+    "registry/presets/ss-kanto-8.json (SS SS base, Johto 255, Kanto 255)"
+   ],
+   "note": "Rematch team is selected by VAR_UNK_4135 == 8 from ss-kanto-8; preceding rematch winner flags open this room."
+  },
+  {
+   "id": "e4-ss-rematch-karen",
+   "title": "Elite Four rematch: Karen",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 230,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 304,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 304,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO"
+    ],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_GSBIGFOUR4",
+    "x": 6,
+    "z": 10,
+    "script": "_EV_scr_seq_T10R0501_001 + 1",
+    "hide_flag": null
+   },
+   "sources": [
+    "scr_seq_0820_T10R0201.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_WILL_WILL_2)",
+    "scr_seq_0821_T10R0301.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_KOGA_KOGA_2)",
+    "scr_seq_0822_T10R0401.s:53-59 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_BRUNO_BRUNO_2)",
+    "scr_seq_0823_T10R0501.s:53-59,71-78 (VAR_UNK_4135 == 8 selects KAREN_2 and CHAMPION_LANCE_2)",
+    "registry/presets/ss-kanto-8.json (played 16-badge SS base with VAR_UNK_4135 = 8 and FLAG_DEFEATED_* clear)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the preceding battle win sets FLAG_DEFEATED_BRUNO)",
+    "registry/hgss-us.warp-spawns.json map 304 MAP_POKEMON_LEAGUE_KAREN_ROOM warp 0 tile (6,22)",
+    "registry/presets/ss-kanto-8.json (SS SS base, Johto 255, Kanto 255)"
+   ],
+   "note": "Rematch team is selected by VAR_UNK_4135 == 8 from ss-kanto-8; preceding rematch winner flags open this room."
+  },
+  {
+   "id": "e4-ss-rematch-lance",
+   "title": "Champion rematch: Lance",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 230,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 231,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 305,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 305,
+    "warp": 0,
+    "x": 6,
+    "y": 28,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ],
+    "flags_off": []
+   },
+   "actor": {
+    "sprite": "SPRITE_WATARU",
+    "x": 6,
+    "z": 6,
+    "script": 0,
+    "hide_flag": null
+   },
+   "sources": [
+    "scr_seq_0820_T10R0201.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_WILL_WILL_2)",
+    "scr_seq_0821_T10R0301.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_KOGA_KOGA_2)",
+    "scr_seq_0822_T10R0401.s:53-59 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_BRUNO_BRUNO_2)",
+    "scr_seq_0823_T10R0501.s:53-59,71-78 (VAR_UNK_4135 == 8 selects KAREN_2 and CHAMPION_LANCE_2)",
+    "registry/presets/ss-kanto-8.json (played 16-badge SS base with VAR_UNK_4135 = 8 and FLAG_DEFEATED_* clear)",
+    "scr_seq_0820_T10R0201.s:63 (the preceding battle win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the preceding battle win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the preceding battle win sets FLAG_DEFEATED_BRUNO)",
+    "scr_seq_0823_T10R0501.s:64 (the preceding battle win sets FLAG_DEFEATED_KAREN)",
+    "registry/hgss-us.warp-spawns.json map 305 MAP_POKEMON_LEAGUE_LANCE_ROOM warp 0 tile (6,28)",
+    "registry/presets/ss-kanto-8.json (SS SS base, Johto 255, Kanto 255)"
+   ],
+   "note": "Rematch team is selected by VAR_UNK_4135 == 8 from ss-kanto-8; preceding rematch winner flags open this room."
+  },
+  {
+   "id": "e4-ss-rematch-after",
+   "title": "Hall of Fame (after the rematch, SoulSilver)",
+   "kind": "e4",
+   "game": "SS",
+   "base_preset": "ss-kanto-8",
+   "badges": {
+    "johto": 255,
+    "kanto": 255
+   },
+   "ops": [
+    {
+     "op": "flag.set",
+     "id": 2404,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 228,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 229,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 230,
+     "value": true
+    },
+    {
+     "op": "flag.set",
+     "id": 231,
+     "value": true
+    },
+    {
+     "op": "location.warp",
+     "map": 306,
+     "warp": 0
+    }
+   ],
+   "expect": {
+    "map": 306,
+    "warp": 0,
+    "x": 6,
+    "y": 22,
+    "badges_johto": 255,
+    "badges_kanto": 255,
+    "flags_on": [
+     "FLAG_GAME_CLEAR",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN",
+     "FLAG_GAME_CLEAR",
+     "FLAG_DEFEATED_WILL",
+     "FLAG_DEFEATED_KOGA",
+     "FLAG_DEFEATED_BRUNO",
+     "FLAG_DEFEATED_KAREN"
+    ],
+    "flags_off": []
+   },
+   "actor": null,
+   "sources": [
+    "scr_seq_0820_T10R0201.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_WILL_WILL_2)",
+    "scr_seq_0821_T10R0301.s:52-58 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_KOGA_KOGA_2)",
+    "scr_seq_0822_T10R0401.s:53-59 (VAR_UNK_4135 == 8 selects TRAINER_ELITE_FOUR_BRUNO_BRUNO_2)",
+    "scr_seq_0823_T10R0501.s:53-59,71-78 (VAR_UNK_4135 == 8 selects KAREN_2 and CHAMPION_LANCE_2)",
+    "registry/presets/ss-kanto-8.json (played 16-badge SS base with VAR_UNK_4135 = 8 and FLAG_DEFEATED_* clear)",
+    "scr_seq_0820_T10R0201.s:63 (the rematch win sets FLAG_DEFEATED_WILL)",
+    "scr_seq_0821_T10R0301.s:63 (the rematch win sets FLAG_DEFEATED_KOGA)",
+    "scr_seq_0822_T10R0401.s:64 (the rematch win sets FLAG_DEFEATED_BRUNO)",
+    "scr_seq_0823_T10R0501.s:64 (the rematch win sets FLAG_DEFEATED_KAREN)",
+    "registry/hgss-us.warp-spawns.json map 306 MAP_POKEMON_LEAGUE_HALL_OF_FAME warp 0 tile (6,22)",
+    "registry/presets/ss-kanto-8.json (SS SS base, Johto 255, Kanto 255)"
+   ],
+   "note": "Forward from the 16-badge SS rematch base: all four rematch winners and FLAG_GAME_CLEAR are set."
   }
  ]
 }

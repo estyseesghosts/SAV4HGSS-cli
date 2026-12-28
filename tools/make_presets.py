@@ -31,7 +31,7 @@ FIRST_WRITABLE_VAR = 0x4030
 KEEP_POCKETS = ("KeyItems", "Machines")
 
 # Post-game saves spawn at the player house door, where the game itself places the player after the Hall of Fame (state-log F5, game_clear.c).
-SPAWN_OVERRIDE = {"hg-champion": (60, 1), "ss-kanto-8": (60, 1)}
+SPAWN_OVERRIDE = {"hg-champion": (60, 1), "ss-champion": (60, 1), "ss-kanto-8": (60, 1)}
 
 # (game, trainer, substring of source path, preset name, description, spawn map id, spawn note)
 PRESETS = [
@@ -48,6 +48,10 @@ PRESETS = [
     ("HG", "Master", "HeartGoldE4.SAV", "hg-e4-gate", "HeartGold, 8 badges, at the Pokemon League entrance."),
     ("HG", "Master", "HeartGoldposE4", "hg-champion", "HeartGold, Elite Four and Lance beaten (Hall of Fame map)."),
     ("HG", "Master", "HeartGoldCelebi", "hg-kanto-4", "HeartGold, post-game Kanto, 4 Kanto badges (Pewter)."),
+    ("SS", "M@ster", "SoulSilverpose4", "ss-champion",
+     "SoulSilver, first Hall of Fame completion, 8 Johto badges, 0 Kanto badges."),
+    ("SS", "AAAAAAA", "ss-starter/end.sav", "ss-00-starter",
+     "SoulSilver, 0 badges after taking Totodile in Elm's lab."),
     ("SS", "M@ster", "SoulSilver", None, None),
 ]
 

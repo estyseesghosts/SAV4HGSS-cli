@@ -13,6 +13,7 @@ internal static class Program
 
     private static readonly string[] CommandList =
     [
+        "timeline scenes", "timeline maps", "timeline gyms", "timeline list", "timeline inspect", "timeline capture", "timeline build", "timeline diff", "timeline check",
         "version", "inspect", "validate", "diff", "patch",
         "flag get", "flag set", "var get", "var set", "bag set", "trainer money set", "trainer badges set",
         "party export", "party import", "party clear",
@@ -60,6 +61,7 @@ internal static class Program
         var rest = args[1..];
         return cmd switch
         {
+            "timeline" => Commands.Timeline(rest),
             "version" => Commands.Version(rest),
             "inspect" => Commands.Inspect(rest),
             "validate" => Commands.Validate(rest),

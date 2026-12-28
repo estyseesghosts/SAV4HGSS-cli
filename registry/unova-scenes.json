@@ -1,0 +1,1965 @@
+[
+  {
+    "id": "black-bianca-house",
+    "title": "Bianca argues with her father",
+    "kind": "story",
+    "base": "black-00",
+    "map": 392,
+    "x": 5,
+    "y": 10,
+    "direction": 1,
+    "set": [
+      512
+    ],
+    "clear": [],
+    "work": {
+      "120": 1
+    },
+    "sources": [
+      "a/1/2/5 #392+0xaa: 407800000003 = work[120]=0 selects script 3",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #784+0x43 entry, +0x105: 0023 0200 0024 0202 0028 4078 0001",
+      "a/0/0/3 #431",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "black-00 -> black-01 forward state"
+    ],
+    "notes": "Arming: This scene stages the post-beat state, not a live gate: work[120]=0 selects script 3 on map load, and staging work[120]=1 disarms that gate so Continue shows the settled house state matching black-01. Forward transition: Script 3 sets flag 512, clears flag 514 and stores work[120]=1, then Bianca tells her father she is old enough to travel; black-01 records work[120]=1 and flag 512 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireClear": [
+      514
+    ]
+  },
+  {
+    "id": "black-center-pc-tour",
+    "title": "Juniper demonstrates the Pokemon Center PC",
+    "kind": "story",
+    "base": "black-00",
+    "map": 398,
+    "x": 6,
+    "y": 19,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "123": 2
+    },
+    "sources": [
+      "a/1/2/5 #398+0x1f0: 407b00020007 = work[123]=2 selects script 7",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #796+0x194 entry, +0x2be: 0028 407b 0003 0028 407a 0001",
+      "a/0/0/3 #437",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "black-00 -> black-01 forward state"
+    ],
+    "notes": "Arming: work[123]=2 selects the PC tutorial scene script on map load from the opening 0-badge state; base work[123] is 0. Forward transition: Script 7 sets flags 511, 520, 521, 522 and 638, clears flags 523, 524, 525, 637, 675 and 505, stores work[123]=3 and work[122]=1; black-01 records work[123]=3. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireSet": [
+      675
+    ],
+    "requireClear": [
+      511
+    ]
+  },
+  {
+    "id": "black-cheren-plasma-power",
+    "title": "Cheren challenges Team Plasma over liberation",
+    "kind": "plasma",
+    "base": "black-02",
+    "map": 202,
+    "x": 52,
+    "y": 14,
+    "direction": 1,
+    "set": [
+      677,
+      2429
+    ],
+    "clear": [],
+    "work": {
+      "151": 1,
+      "187": 1
+    },
+    "sources": [
+      "a/1/2/5 #202+0x26c: EventRec(1, val0, 0x40bb, chk0, area=(52,13,1,3,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #404+0x3f entry, +0x14a: 0028 40bb 0001 0023 02a5 0028 4097 0001 0023 097d",
+      "a/0/0/3 #210",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-02 -> black-03 forward state"
+    ],
+    "notes": "Arming: This scene stages the post-beat state, not a live gate: work[187]=0 arms the step-on EventRec at (52,13)..(52,15), and staging work[187]=1 disarms it after applying its flag and work effects. Forward transition: Script 1 plays Cheren and Team Plasma debating freedom, stores work[187]=1 and work[151]=1, and sets flags 677 and 2429; black-03 records work[187]=1 and flag 677 set (flag 2429 is absent from the later donor but is set by the script and staged here). Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "black-relic-castle-cheren",
+    "title": "Cheren reaches the Relic Castle entrance",
+    "kind": "plasma",
+    "base": "black-03",
+    "map": 158,
+    "x": 61,
+    "y": 30,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "157": 1
+    },
+    "sources": [
+      "a/1/2/5 #158+0x484: EventRec(3, val1, 0x409d, chk0, area=(61,30,1,1,h32))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #316+0x11e entry, +0x12a: 0024 024b",
+      "a/0/0/3 #166",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "black-03 -> black-04 forward state",
+      "a/0/5/7 #316+0x18f: 40 409e 0001 36 02b0 40 409d 0002"
+    ],
+    "notes": "Arming: work[157]=1 arms the step-on EventRec at tile (61,30) height16 32; black-03 has work[157]=0 and flags 587 and 688 set. Forward transition: Script 3 has Cheren point out the Relic Castle and say Alder went ahead, clears flags 587 and 688, and advances work[157]=2 and work[158]=1; black-04 records work[157]=2 and work[158]=1. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 32,
+    "requireSet": [
+      587,
+      688
+    ]
+  },
+  {
+    "id": "black-dragonspiral-cedric",
+    "title": "Cedric introduces Dragonspiral Tower",
+    "kind": "story",
+    "base": "black-03",
+    "map": 205,
+    "x": 179,
+    "y": 146,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "167": 1
+    },
+    "sources": [
+      "a/1/2/5 #205+0xf4: EventRec(1, val1, 0x40a7, chk0, area=(177,146,6,1,h48))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #410+0x368 entry, +0x36a: 0024 025c",
+      "a/0/0/3 #213",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "black-03 -> black-04 forward state"
+    ],
+    "notes": "Arming: work[167]=1 arms the step-on trigger covering x=177..182 at z=146, height16 48, from the 63-badge black-03 state. Forward transition: Script 1 clears flag 604 and runs Cedric and Bianca's Dragonspiral Tower explanation before the work[167] sequence continues to 9 in black-04. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 48,
+    "requireSet": [
+      604
+    ]
+  },
+  {
+    "id": "black-dragonspiral-rumble",
+    "title": "Something stirs atop Dragonspiral Tower",
+    "kind": "plasma",
+    "base": "black-03",
+    "map": 207,
+    "x": 25,
+    "y": 2,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "167": 2
+    },
+    "sources": [
+      "a/1/2/5 #207+0x78: EventRec(1, val2, 0x40a7, chk0, area=(24,2,3,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #414+0xe entry, +0x64: 0028 40a7 0003",
+      "a/0/0/3 #215",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-03 -> black-04 forward state"
+    ],
+    "notes": "Arming: work[167]=2 arms the trigger covering x=24..26 at z=2; work[167] moves monotonically from 0 on black-03 to 9 on black-04. Forward transition: Script 1 plays the tower rumble line and advances work[167]=3 for the next Cheren encounter. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "black-dragonspiral-columns",
+    "title": "Cheren crosses the fallen columns",
+    "kind": "plasma",
+    "base": "black-03",
+    "map": 208,
+    "x": 15,
+    "y": 24,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "167": 3
+    },
+    "sources": [
+      "a/1/2/5 #208+0x9c: EventRec(1, val3, 0x40a7, chk0, area=(14,24,3,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #416+0x6 entry, +0x6a: 0028 40a7 0004",
+      "a/0/0/3 #216",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-03 -> black-04 forward state"
+    ],
+    "notes": "Arming: work[167]=3 arms the trigger covering x=14..16 at z=24 inside Dragonspiral Tower. Forward transition: Script 1 has Cheren say he is going after Team Plasma across the fallen columns and sets work[167]=4. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "black-dragonspiral-brycen",
+    "title": "Brycen holds off Team Plasma in the tower",
+    "kind": "plasma",
+    "base": "black-03",
+    "map": 210,
+    "x": 22,
+    "y": 15,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "167": 4
+    },
+    "sources": [
+      "a/1/2/5 #210+0x262: EventRec(1, val4, 0x40a7, chk0, area=(22,14,1,3,h160))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #420+0x2e entry, +0x73: 0028 40a7 0005",
+      "a/0/0/3 #218",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-03 -> black-04 forward state"
+    ],
+    "notes": "Arming: work[167]=4 arms the trigger at x=22, z=14..16, height16 160; base flags hiding the Plasma NPCs are clear. Forward transition: Script 1 advances work[167]=5, leading into Brycen and Cheren holding the line against Plasma. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 160
+  },
+  {
+    "id": "black-dragonspiral-cheren",
+    "title": "Cheren fights off the Plasma pursuit",
+    "kind": "plasma",
+    "base": "black-03",
+    "map": 210,
+    "x": 21,
+    "y": 15,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "167": 5
+    },
+    "sources": [
+      "a/1/2/5 #210+0x24c: EventRec(2, val5, 0x40a7, chk0, area=(21,14,1,3,h160))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #420+0x7f entry, +0xc4: 0028 40a7 0006",
+      "a/0/0/3 #218",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-03 -> black-04 forward state"
+    ],
+    "notes": "Arming: work[167]=5 arms the adjacent trigger at x=21, z=14..16, height16 160. Forward transition: Script 2 plays Cheren fighting the Plasma grunts and advances work[167]=6 toward the tower summit. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 160
+  },
+  {
+    "id": "black-desert-plasma-sighting",
+    "title": "Team Plasma sighting near the desert ruins",
+    "kind": "plasma",
+    "base": "black-03",
+    "map": 166,
+    "x": 26,
+    "y": 11,
+    "direction": 1,
+    "set": [
+      808
+    ],
+    "clear": [],
+    "work": {
+      "224": 1
+    },
+    "sources": [
+      "a/1/2/5 #166+0x54: EventRec(1, val0, 0x40e0, chk0, area=(25,11,3,1,h112))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #332+0x6 entry, +0x44: 0023 0328 0028 40e0 0001",
+      "a/0/0/3 #174",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217"
+    ],
+    "notes": "Arming: This scene stages the post-beat state, not a live gate: work[224]=0 arms the step-on trigger at x=25..27, z=11, height16 112, and staging work[224]=1 disarms it after applying flag 808. Forward transition: Script 1 sets flag 808 and stores work[224]=1 during the desert Team Plasma encounter; no recorded intermediate checkpoint captures this stage. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 112
+  },
+  {
+    "id": "black-giallo-tower",
+    "title": "Giallo rallies Team Plasma at the tower summit",
+    "kind": "plasma",
+    "base": "black-03",
+    "map": 212,
+    "x": 13,
+    "y": 12,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "167": 7
+    },
+    "sources": [
+      "a/1/2/5 #212+0x11e: EventRec(1, val7, 0x40a7, chk0, area=(13,10,1,5,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #424+0x124 entry, +0x172: 0009 8022 0008 000a",
+      "a/0/0/3 #220",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-03 -> black-04 forward state"
+    ],
+    "notes": "Arming: work[167]=7 arms the trigger covering x=13, z=10..14 at the top of Dragonspiral Tower. Forward transition: Script 1 plays Giallo declaring that N will become the hero and starts the summit battles; work[167] reaches 9 by black-04. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "black-victini-plasma",
+    "title": "Team Plasma reveals the Victini chamber",
+    "kind": "special",
+    "base": "black-05",
+    "map": 237,
+    "x": 4,
+    "y": 10,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "145": 1
+    },
+    "sources": [
+      "a/1/2/5 #237+0x78: 409100010005 = work[145]=1 selects script 5",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #474+0xc1 entry, +0x117: 0009 8010 0008 0001",
+      "a/0/0/3 #245",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040"
+    ],
+    "notes": "Arming: work[145]=1 selects the Victini chamber scene script on map load from the post-League black-05 state. Forward transition: Script 5 has Team Plasma explain the secret room built to hide Victini and leads into the Victini encounter; work[145] advances through 2..5 in this quest. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "black-keldeo-secret-sword",
+    "title": "The swords of justice teach Keldeo Secret Sword",
+    "kind": "special",
+    "base": "black-08",
+    "map": 346,
+    "x": 33,
+    "y": 20,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "185": 1
+    },
+    "sources": [
+      "a/1/2/5 #346+0x296: 40b900010002 = work[185]=1 selects script 2",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #692+0x32 entry, +0x3a: 0028 40b9 0002",
+      "a/0/0/3 #378",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040"
+    ],
+    "notes": "Arming: work[185]=1 selects the Keldeo scene script on map load from the postgame black-08 state (work[185]=0). Forward transition: Script 2 teaches Secret Sword and stores work[185]=2; no later donor checkpoint records this event. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "black-victini-juniper",
+    "title": "Juniper explains Victini after the rescue",
+    "kind": "special",
+    "base": "black-08",
+    "map": 235,
+    "x": 304,
+    "y": 755,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "145": 4
+    },
+    "sources": [
+      "a/1/2/5 #235+0x3fe: 40910004000f = work[145]=4 selects script 15",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #470+0x14e entry, +0x2cd: 0023 031b 0028 4091 0005",
+      "a/0/0/3 #243",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040"
+    ],
+    "notes": "Arming: work[145]=4 selects the post-rescue Victini explanation on map load; black-08 starts at work[145]=0. Forward transition: Script 15 sets flag 795, stores work[145]=5 and has Juniper explain Victini and its number-zero Pokedex entry; flag 795 is left clear so the script owns the transition. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 2
+  },
+  {
+    "id": "black-genesect-lab",
+    "title": "The Plasma scientist explains Genesect",
+    "kind": "special",
+    "base": "black-08",
+    "map": 239,
+    "x": 6,
+    "y": 9,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "202": 1
+    },
+    "sources": [
+      "a/1/2/5 #239+0x8c: 40ca00010004 = work[202]=1 selects script 4",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #478+0x89 entry, +0x8b: 0028 40ca 0002",
+      "a/0/0/3 #247",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040"
+    ],
+    "notes": "Arming: work[202]=1 selects the Genesect lab scene script on map load from the postgame black-08 state (work[202]=0). Forward transition: Script 4 plays the scientist's Genesect disclosure and advances work[202]=2; no later donor captures this stage. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "white-nacrene-burgh-intro",
+    "title": "Burgh is introduced at the Nacrene Museum",
+    "kind": "story",
+    "base": "white-01",
+    "map": 16,
+    "x": 644,
+    "y": 581,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "146": 3
+    },
+    "sources": [
+      "a/1/2/5 #16+0x3ce: 409200030007 = work[146]=3 selects script 7",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #32+0x484 entry, +0x70d: 0028 4092 0004 0023 0233 0024 0223",
+      "a/0/0/3 #21",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "white-01 -> white-02 forward state"
+    ],
+    "notes": "Arming: work[146]=3 selects the Nacrene Museum scene script on map load; white-01 has work[146]=0, flag 547 set and flag 563 clear. Forward transition: Script 7 introduces Burgh to Lenora, sets flag 563, clears flag 547 and stores work[146]=4; white-02 records work[146]=4, flag 547 clear and flag 563 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireSet": [
+      547
+    ],
+    "requireClear": [
+      563
+    ]
+  },
+  {
+    "id": "white-burgh-pinwheel-chase",
+    "title": "Burgh sends the player into Pinwheel Forest",
+    "kind": "plasma",
+    "base": "white-02",
+    "map": 154,
+    "x": 592,
+    "y": 584,
+    "direction": 1,
+    "set": [
+      548
+    ],
+    "clear": [],
+    "work": {
+      "140": 2,
+      "141": 1
+    },
+    "sources": [
+      "a/1/2/5 #154+0x2ec: EventRec(2, val1, 0x408c, chk0, area=(592,583,1,3,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #308+0x32 entry, +0x5a: 0023 0224 0028 408c 0002 0028 408d 0001",
+      "a/0/0/3 #162",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-02 -> white-03 forward state"
+    ],
+    "notes": "Arming: This scene stages the post-beat state, not a live gate: work[140]=1 arms the step-on EventRec at x=592, z=583..585, and staging work[140]=2 disarms it after applying flag 548 and work[141]=1. Forward transition: Script 2 has Burgh point to Pinwheel Forest, sets flag 548 and stores work[140]=2 and work[141]=1; white-03 records flag 548 set and work[140]=2. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "140": 1
+    }
+  },
+  {
+    "id": "white-pinwheel-plasma-ambush",
+    "title": "A Plasma grunt blocks the Pinwheel Forest path",
+    "kind": "plasma",
+    "base": "white-02",
+    "map": 155,
+    "x": 22,
+    "y": 53,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "170": 2
+    },
+    "sources": [
+      "a/1/2/5 #155+0x84e: EventRec(19, val2, 0x40aa, chk0, area=(22,53,1,1,h48))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #310+0x978 entry, +0x9a2: 0009 8010 0008 0001",
+      "a/0/0/3 #163",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-02 -> white-03 forward state"
+    ],
+    "notes": "Arming: work[170]=2 arms the step-on EventRec at tile (22,53), height16 48; work[170] advances from 0 on white-02 to 4 on white-03. Forward transition: Script 19 has the Plasma grunt say he will hold the player back so his friends can escape into the forest. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 48
+  },
+  {
+    "id": "white-burgh-gym-plasma",
+    "title": "Team Plasma interrupts Burgh before the gym battle",
+    "kind": "plasma",
+    "base": "white-02",
+    "map": 31,
+    "x": 24,
+    "y": 48,
+    "direction": 1,
+    "set": [],
+    "clear": [
+      640,
+      798,
+      800
+    ],
+    "work": {
+      "175": 1,
+      "211": 1
+    },
+    "sources": [
+      "a/1/2/5 #31+0x20c: EventRec(4, val0, 0x40af, chk0, area=(24,48,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #62+0xaf entry, +0x1bb: 0028 40af 0001 0024 031e 0024 0320 0028 40d3 0001 0024 0280",
+      "a/0/0/3 #36",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "white-02 -> white-03 forward state"
+    ],
+    "notes": "Arming: This scene stages the post-beat state, not a live gate: work[175]=0 arms the step-on EventRec at tile (24,48), and staging work[175]=1 disarms it after applying the script work and flag writes. Forward transition: Script 4 plays Cheren and Burgh reacting to Team Plasma arriving at the gym, stores work[175]=1 and work[211]=1, and clears flags 798, 800 and 640; white-03 records work[175]=5 and work[211]=2 and keeps flags 798/800 set after a later re-set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireSet": [
+      640,
+      798,
+      800
+    ],
+    "requireWork": {
+      "175": 0
+    }
+  },
+  {
+    "id": "white-castelia-burgh-response",
+    "title": "Burgh reports the theft of Bianca's Pokemon",
+    "kind": "plasma",
+    "base": "white-02",
+    "map": 38,
+    "x": 13,
+    "y": 1,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "211": 1
+    },
+    "sources": [
+      "a/1/2/5 #38+0xfe: 40d300010008 = work[211]=1 selects script 8",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #76+0x1fb entry, +0x253: 0009 4030 0008 0000",
+      "a/0/0/3 #43",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "white-02 -> white-03 forward state"
+    ],
+    "notes": "Arming: work[211]=1 selects the Castelia street response scene on map load; white-02 has work[211]=0 and white-03 has 2. Forward transition: Script 8 has Burgh tell the player and Iris that Team Plasma stole Bianca's Munna in Castelia City. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "white-ghetsis-clay-driftveil",
+    "title": "Ghetsis and Zinzolin confront Clay in Driftveil",
+    "kind": "plasma",
+    "base": "white-04",
+    "map": 96,
+    "x": 206,
+    "y": 405,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "143": 2
+    },
+    "sources": [
+      "a/1/2/5 #96+0x598: EventRec(9, val2, 0x408f, chk0, area=(206,404,1,4,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #192+0x280 entry, +0x43c: 0023 022b 0023 022d 0028 408f 0003",
+      "a/0/0/3 #101",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "white-04 -> white-05 forward state"
+    ],
+    "notes": "Arming: work[143]=2 arms the step-on EventRec covering x=206, z=404..407; white-04 has work[143]=0 and white-05 has 4. Forward transition: Script 9 plays Ghetsis meeting Clay and Zinzolin, sets flags 555 and 557 and stores work[143]=3; white-05 records work[143]=4. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireSet": [
+      555,
+      557
+    ]
+  },
+  {
+    "id": "white-cold-storage-zinzolin",
+    "title": "Cheren corners Zinzolin in the Cold Storage",
+    "kind": "plasma",
+    "base": "white-04",
+    "map": 193,
+    "x": 4,
+    "y": 17,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "139": 2
+    },
+    "sources": [
+      "a/1/2/5 #193+0x26a: 408b00020001 = work[139]=2 selects script 1",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #386+0xc3 entry, +0x1da: 0028 408b 0003 0023 0221",
+      "a/0/0/3 #201",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "white-04 -> white-05 forward state"
+    ],
+    "notes": "Arming: work[139]=2 selects the Zinzolin confrontation scene script on map load; white-04 has work[139]=0 and white-05 has 8. Forward transition: Script 1 plays Cheren and Zinzolin arguing over the stolen Pokemon, stores work[139]=3, sets flag 545 and clears flag 805; white-05 records flag 805 clear. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireSet": [
+      545,
+      805
+    ]
+  },
+  {
+    "id": "white-celestial-tower-bell",
+    "title": "Skyla asks the player to ring the Celestial Tower bell",
+    "kind": "story",
+    "base": "white-05",
+    "map": 342,
+    "x": 16,
+    "y": 17,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "186": 1
+    },
+    "sources": [
+      "a/1/2/5 #342+0x78: EventRec(1, val0, 0x40ba, chk0, area=(15,17,3,1,h112))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #684+0x12 entry, +0x87: 0028 40ba 0001",
+      "a/0/0/3 #374",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-05 -> white-06 forward state"
+    ],
+    "notes": "Arming: This scene stages the post-beat state, not a live gate: work[186]=0 arms the step-on EventRec covering x=15..17 at z=17, height16 112, and staging work[186]=1 disarms it after the bell-ringing beat. Forward transition: Script 1 has Skyla invite the player to ring the Celestial Tower bell and stores work[186]=1; white-06 records work[186]=2. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 112
+  },
+  {
+    "id": "white-bianca-travel-reflection",
+    "title": "Bianca reflects on her stolen Pokemon",
+    "kind": "story",
+    "base": "white-05",
+    "map": 345,
+    "x": 243,
+    "y": 180,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "203": 1
+    },
+    "sources": [
+      "a/1/2/5 #345+0x268: EventRec(8, val0, 0x40cb, chk0, area=(243,180,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #690+0x22 entry, +0x119: 0028 40cb 0001",
+      "a/0/0/3 #377",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-05 -> white-08 forward state"
+    ],
+    "notes": "Arming: This scene stages the post-beat state, not a live gate: work[203]=0 arms the step-on EventRec at tile (243,180), and staging work[203]=1 disarms it; NPC9 at +0x1B0 uses hide flag 739, which stays clear as in white-05. Forward transition: Script 8 has Bianca recall how Team Plasma took her Pokemon in Castelia City and stores work[203]=1; white-08 records work[203]=1. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "white-iris-dragon-legend",
+    "title": "Iris and Drayden tell the dragon legend",
+    "kind": "story",
+    "base": "white-07",
+    "map": 123,
+    "x": 9,
+    "y": 14,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "168": 3
+    },
+    "sources": [
+      "a/1/2/5 #123+0x80: 40a800030001 = work[168]=3 selects script 1",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #246+0xe entry, +0xce: 0028 8020 0000",
+      "a/0/0/3 #128",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "white-07 -> white-08 forward state"
+    ],
+    "notes": "Arming: work[168]=3 selects the Opelucid dragon legend scene script on map load; white-07 has work[168]=0 and white-08 has 4. Forward transition: Script 1 has Iris and Drayden recount the twin heroes and Reshiram/Zekrom before the Opelucid Gym pledge. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "white-victini-plasma",
+    "title": "Team Plasma reveals the Victini chamber",
+    "kind": "special",
+    "base": "white-08",
+    "map": 237,
+    "x": 4,
+    "y": 10,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "145": 1
+    },
+    "sources": [
+      "a/1/2/5 #237+0x78: 409100010005 = work[145]=1 selects script 5",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #474+0xc1 entry, +0x117: 0009 8010 0008 0001",
+      "a/0/0/3 #245",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040"
+    ],
+    "notes": "Arming: work[145]=1 selects the Victini chamber scene script on map load from the 8-badge white-08 state. Forward transition: Script 5 has Team Plasma explain the secret room built to hide Victini and starts the Victini event. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "white-victini-juniper",
+    "title": "Juniper explains Victini after the rescue",
+    "kind": "special",
+    "base": "white-10",
+    "map": 235,
+    "x": 304,
+    "y": 755,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "145": 4
+    },
+    "sources": [
+      "a/1/2/5 #235+0x3fe: 40910004000f = work[145]=4 selects script 15",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #470+0x14e entry, +0x2cd: 0023 031b 0028 4091 0005",
+      "a/0/0/3 #243",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040"
+    ],
+    "notes": "Arming: work[145]=4 selects the post-rescue Victini explanation on map load from the white-10 postgame state. Forward transition: Script 15 sets flag 795, stores work[145]=5 and has Juniper explain Victini and its number-zero Pokedex entry; flag 795 is left clear so the script owns the transition. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 2
+  },
+  {
+    "id": "black-nuvema-center-initialize",
+    "title": "Juniper opens the PC tutorial",
+    "kind": "story",
+    "base": "black-00",
+    "map": 398,
+    "x": 6,
+    "y": 19,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "123": 1
+    },
+    "sources": [
+      "a/1/2/5 #398+0x1ea: 407b00000001 = work[123]=0 selects script 1",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #796+0x68 entry, +0xd1: 0028 407b 0001",
+      "a/0/0/3 #437",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "black-00 -> black-trio forward state"
+    ],
+    "notes": "Arming: work[123]=0 selects the Pokemon Center initialization script on map load; staging work[123]=1 arms it for Continue. Forward transition: Script 1 stores work[123]=1 (0x407B) before the PC tour; black-trio records work[123]=3 after the tour completes. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "123": 0
+    }
+  },
+  {
+    "id": "black-nuvema-bianca-gift",
+    "title": "Bianca gives the Running Shoes",
+    "kind": "story",
+    "base": "black-00",
+    "map": 389,
+    "x": 774,
+    "y": 757,
+    "direction": 1,
+    "set": [
+      514
+    ],
+    "clear": [],
+    "work": {
+      "127": 2
+    },
+    "sources": [
+      "a/1/2/5 #389+0x1d4: 407f00010010 = work[127]=1 selects script 16",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #778+0x187 entry, +0x19f: 0028 407f 0002 0023 0202",
+      "a/0/0/3 #428",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "black-00 -> black-trio forward state"
+    ],
+    "notes": "Arming: work[127]=1 selects script 16 on map load; staging work[127]=2 and flag 514 records the settled gift branch. Forward transition: Script 16 stores work[127]=2 and sets flag 514 (0x202); black-trio records work[127]=2 and flag 514 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireClear": [
+      514
+    ],
+    "requireWork": {
+      "127": 1
+    }
+  },
+  {
+    "id": "black-nuvema-cheren-gift",
+    "title": "Cheren explains the Pokedex",
+    "kind": "story",
+    "base": "black-00",
+    "map": 389,
+    "x": 774,
+    "y": 757,
+    "direction": 1,
+    "set": [
+      513,
+      514
+    ],
+    "clear": [],
+    "work": {
+      "128": 2
+    },
+    "sources": [
+      "a/1/2/5 #389+0x1da: 40800001000c = work[128]=1 selects script 12",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #778+0x2d8 entry, +0x4e9: 0028 4080 0002 0023 02a7 0023 0201 0023 0202",
+      "a/0/0/3 #428",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "black-00 -> black-trio forward state"
+    ],
+    "notes": "Arming: work[128]=1 selects script 12 on map load from the 0-badge Nuvema state. Forward transition: Script 12 stores work[128]=2 and sets flags 513 and 514; black-trio records work[128]=3 and both flags set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireClear": [
+      514
+    ]
+  },
+  {
+    "id": "black-nuvema-lab-departure",
+    "title": "Juniper sends the player toward Striaton",
+    "kind": "story",
+    "base": "black-00",
+    "map": 397,
+    "x": 796,
+    "y": 664,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "122": 2
+    },
+    "sources": [
+      "a/1/2/5 #397+0x582: 407a0001000d = work[122]=1 selects script 13",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #794+0x38f entry, +0x3e9: 0028 407a 0002",
+      "a/0/0/3 #436",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "black-00 -> black-trio forward state"
+    ],
+    "notes": "Arming: work[122]=1 selects the lab departure script on map load. Forward transition: Script 13 stores work[122]=2 (0x407A); black-trio records work[122]=3 after the opening Trio sequence. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "black-accumula-plasma-warning",
+    "title": "Team Plasma rallies on Route 2",
+    "kind": "plasma",
+    "base": "black-trio",
+    "map": 152,
+    "x": 23,
+    "y": 26,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "148": 2
+    },
+    "sources": [
+      "a/1/2/5 #152+0x3bc: EventRec(2, val1, 0x4094, chk0, area=(23,26,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #304+0x349 entry, +0x396: 0028 4094 0002",
+      "a/0/0/3 #160",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-trio -> black-virginia forward state"
+    ],
+    "notes": "Arming: work[148]=1 arms the step-on EventRec at tile (23,26); black-trio has work[148]=1 and black-virginia has 5. Forward transition: Script 2 stores work[148]=2 (0x4094) during the Route 2 Team Plasma encounter on the way to Nacrene. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "148": 1
+    }
+  },
+  {
+    "id": "black-castelia-plasma-at-canal",
+    "title": "Plasma confronts the player at the Castelia canal",
+    "kind": "plasma",
+    "base": "black-virginia",
+    "map": 28,
+    "x": 4,
+    "y": 24,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "173": 2
+    },
+    "sources": [
+      "a/1/2/5 #28+0x43c: EventRec(19, val1, 0x40ad, chk0, area=(4,24,65531,1,h8))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #56+0x20a entry, +0x24c: 0028 40ad 0002 0023 0281 0028 40af 0002 0024 031c",
+      "a/0/0/3 #33",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-virginia -> black-bug forward state"
+    ],
+    "notes": "Arming: work[173]=1 arms the step-on EventRec at tile (4,24), height16 8; black-virginia has work[173]=0. Forward transition: Script 19 stores work[173]=2 and work[175]=2, clearing the Castelia canal Plasma standoff before the gym; black-bug records work[173]=2 and work[175]=5. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 8
+  },
+  {
+    "id": "black-castelia-canal-standoff",
+    "title": "Plasma blocks the Castelia Canal",
+    "kind": "plasma",
+    "base": "black-virginia",
+    "map": 30,
+    "x": 1,
+    "y": 6,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "175": 2
+    },
+    "sources": [
+      "a/1/2/5 #30+0x15c: EventRec(7, val1, 0x40ad, chk0, area=(0,0,65532,1,h6))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #60+0x1e entry, +0x46: 0028 40ad 0002 0023 0281 0028 40af 0002 0024 031c",
+      "a/0/0/3 #35",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-virginia -> black-bug forward state"
+    ],
+    "notes": "Arming: work[173]=1 arms the canal EventRec spanning x=-4..-1 at height16 6; black-virginia has work[173]=0. Forward transition: Script 7 stores work[173]=2 and work[175]=2 and clears flag 796; black-bug records work[173]=2 and work[175]=5. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 6
+  },
+  {
+    "id": "black-castelia-gym-plasma-arrival",
+    "title": "Team Plasma enters the Castelia Gym",
+    "kind": "plasma",
+    "base": "black-virginia",
+    "map": 31,
+    "x": 24,
+    "y": 48,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "175": 1,
+      "211": 1
+    },
+    "sources": [
+      "a/1/2/5 #31+0x20c: EventRec(4, val0, 0x40af, chk0, area=(24,48,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #62+0xaf entry, +0x1bb: 0028 40af 0001 0024 031e 0024 0320 0028 40d3 0001 0024 0280",
+      "a/0/0/3 #36",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-virginia -> black-bug forward state"
+    ],
+    "notes": "Arming: work[175]=0 arms the gym entrance EventRec at tile (24,48); black-virginia has work[175]=0 and black-bug has 5. Forward transition: Script 4 stages Cheren and Burgh reacting to Plasma, stores work[175]=1 and work[211]=1 and clears flags 798, 800 and 640; this scene records the work advance without clearing flags that black-bug still holds. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "175": 0
+    }
+  },
+  {
+    "id": "black-pinwheel-burgh-chase",
+    "title": "Burgh sends the player into Pinwheel Forest",
+    "kind": "plasma",
+    "base": "black-virginia",
+    "map": 154,
+    "x": 592,
+    "y": 583,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "140": 2,
+      "141": 1
+    },
+    "sources": [
+      "a/1/2/5 #154+0x2ec: EventRec(2, val1, 0x408c, chk0, area=(592,583,1,3,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #308+0x32 entry, +0x5e: 0028 408c 0002 0028 408d 0001",
+      "a/0/0/3 #162",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-virginia -> black-bug forward state"
+    ],
+    "notes": "Arming: work[140]=1 arms the step-on EventRec at x=592, z=583..585; black-virginia has work[140]=1. Forward transition: Script 2 has Burgh point out Pinwheel Forest, stores work[140]=2 and work[141]=1; black-bug records work[140]=2 and work[141]=3. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "140": 1
+    }
+  },
+  {
+    "id": "black-cold-storage-entry",
+    "title": "Cheren enters the Cold Storage",
+    "kind": "plasma",
+    "base": "black-bug",
+    "map": 192,
+    "x": 6,
+    "y": 8,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "139": 1
+    },
+    "sources": [
+      "a/1/2/5 #192+0x204: 408b00000001 = work[139]=0 selects script 1",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #384+0x60 entry, +0xa6: 0028 408b 0001",
+      "a/0/0/3 #200",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "black-bug -> black-01 forward state"
+    ],
+    "notes": "Arming: work[139]=0 selects the Cold Storage entry script on map load; black-bug has work[139]=0 and black-01 has 8. Forward transition: Script 1 stores work[139]=1 on entering the Cold Storage before the Zinzolin confrontation. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "139": 0
+    }
+  },
+  {
+    "id": "black-cold-storage-zinzolin",
+    "title": "Cheren corners Zinzolin in the Cold Storage",
+    "kind": "plasma",
+    "base": "black-bug",
+    "map": 193,
+    "x": 6,
+    "y": 8,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "139": 3
+    },
+    "sources": [
+      "a/1/2/5 #193+0x26a: 408b00020001 = work[139]=2 selects script 1",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #386+0xc3 entry, +0x1da: 0028 408b 0003 0023 0221",
+      "a/0/0/3 #201",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "black-bug -> black-01 forward state"
+    ],
+    "notes": "Arming: work[139]=2 selects the Zinzolin confrontation script on map load; black-bug has work[139]=0 and black-01 has 8. Forward transition: Script 1 stores work[139]=3 and sets flag 545 during Cheren and Zinzolin’s argument over stolen Pokemon; black-01 records work[139]=8 and flag 545 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "139": 0
+    }
+  },
+  {
+    "id": "black-celestial-tower-bell",
+    "title": "Skyla asks the player to ring the bell",
+    "kind": "story",
+    "base": "black-01",
+    "map": 342,
+    "x": 15,
+    "y": 17,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "186": 1
+    },
+    "sources": [
+      "a/1/2/5 #342+0x78: EventRec(1, val0, 0x40ba, chk0, area=(15,17,3,1,h112))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #684+0x12 entry, +0x87: 0028 40ba 0001",
+      "a/0/0/3 #374",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-01 -> black-02 forward state"
+    ],
+    "notes": "Arming: work[186]=0 arms the step-on EventRec covering x=15..17 at z=17, height16 112; black-01 has work[186]=0. Forward transition: Script 1 has Skyla invite the player to ring the Celestial Tower bell and stores work[186]=1; black-02 records 2. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 112,
+    "requireWork": {
+      "186": 0
+    }
+  },
+  {
+    "id": "black-nimbasa-medal-west",
+    "title": "A Castelia fan discusses the Battle Subway",
+    "kind": "story",
+    "base": "black-02",
+    "map": 29,
+    "x": 20,
+    "y": 21,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "2": 1
+    },
+    "sources": [
+      "a/1/2/5 #29+0x270: EventRec(9, val0, 0x4002, chk0, area=(20,21,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #58+0x384 entry, +0x39e: 0028 4002 0001",
+      "a/0/0/3 #34",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-02 -> black-03 forward state"
+    ],
+    "notes": "Arming: work[2]=0 arms the step-on EventRec at tile (20,21) in Castelia City; black-01 has work[2]=0. Forward transition: Script 9 stores work[2]=1 (0x4002) when the player talks to the Battle Subway fan. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "2": 0
+    }
+  },
+  {
+    "id": "black-nimbasa-medal-center",
+    "title": "A Castelia fan compares the subway lines",
+    "kind": "story",
+    "base": "black-02",
+    "map": 29,
+    "x": 32,
+    "y": 21,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "3": 1
+    },
+    "sources": [
+      "a/1/2/5 #29+0x244: EventRec(10, val0, 0x4003, chk0, area=(32,21,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #58+0x3aa entry, +0x3d0: 0028 4003 0001",
+      "a/0/0/3 #34",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-02 -> black-03 forward state"
+    ],
+    "notes": "Arming: work[3]=0 arms the step-on EventRec at tile (32,21); black-01 has work[3]=0. Forward transition: Script 10 stores work[3]=1 (0x4003) during the subway conversation. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "3": 0
+    }
+  },
+  {
+    "id": "black-nimbasa-medal-east",
+    "title": "A Castelia fan cheers for the subway",
+    "kind": "story",
+    "base": "black-02",
+    "map": 29,
+    "x": 38,
+    "y": 17,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "1": 1
+    },
+    "sources": [
+      "a/1/2/5 #29+0x2b2: EventRec(8, val0, 0x4001, chk0, area=(38,17,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #58+0x35e entry, +0x378: 0028 4001 0001",
+      "a/0/0/3 #34",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-02 -> black-03 forward state"
+    ],
+    "notes": "Arming: work[1]=0 arms the step-on EventRec at tile (38,17); black-02 has work[1]=0 and black-03 has 1. Forward transition: Script 8 stores work[1]=1 (0x4001) during the Castelia subway conversation; black-03 records work[1]=1. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "1": 0
+    }
+  },
+  {
+    "id": "black-bianca-stolen-pokemon",
+    "title": "Bianca reflects on her stolen Pokemon",
+    "kind": "story",
+    "base": "black-03",
+    "map": 345,
+    "x": 243,
+    "y": 180,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "203": 1
+    },
+    "sources": [
+      "a/1/2/5 #345+0x268: EventRec(8, val0, 0x40cb, chk0, area=(243,180,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #690+0x22 entry, +0x119: 0028 40cb 0001",
+      "a/0/0/3 #377",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-03 -> black-04 forward state"
+    ],
+    "notes": "Arming: work[203]=0 arms the step-on EventRec at tile (243,180); black-03 has work[203]=0 and black-04 has 1. Forward transition: Script 8 has Bianca recall how Team Plasma took her Pokemon in Castelia and stores work[203]=1; black-04 records work[203]=1. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "203": 0
+    }
+  },
+  {
+    "id": "black-twist-mountain-gate",
+    "title": "The Shadow Triad opens Twist Mountain",
+    "kind": "plasma",
+    "base": "black-04",
+    "map": 214,
+    "x": 13,
+    "y": 6,
+    "direction": 1,
+    "set": [
+      758
+    ],
+    "clear": [],
+    "work": {
+      "207": 1
+    },
+    "sources": [
+      "a/1/2/5 #214+0x302: EventRec(4, val0, 0x40cf, chk0, area=(13,6,65535,1,h3))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #428+0x68 entry, +0xe5: 0028 40cf 0001 0023 02f6 0024 02f7",
+      "a/0/0/3 #222",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-04 -> black-05 forward state"
+    ],
+    "notes": "Arming: work[207]=0 arms the Twist Mountain step-on EventRec; black-04 has work[207]=0 and black-05 has 1. Forward transition: Script 4 stores work[207]=1, sets flag 758 and clears flag 759 as the Shadow Triad opens the mountain route; black-05 records work[207]=1 and flag 758 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 3,
+    "requireWork": {
+      "207": 0
+    }
+  },
+  {
+    "id": "black-castle-ghetsis-hall",
+    "title": "Ghetsis addresses the throne room",
+    "kind": "plasma",
+    "base": "black-06",
+    "map": 277,
+    "x": 23,
+    "y": 9,
+    "direction": 1,
+    "set": [],
+    "clear": [
+      803
+    ],
+    "work": {},
+    "sources": [
+      "a/1/2/5 #277+0x54: EventRec(1, val0, 0x40dc, chk0, area=(23,9,3,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #554+0xa entry, +0x1e: 0024 0323",
+      "a/0/0/3 #300",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "black-06 -> black-07 forward state"
+    ],
+    "notes": "Arming: work[156]=0 arms the throne-hall trigger at x=23..25, z=9; black-06 has work[156]=0. Forward transition: Script 1 clears flag 803 as Ghetsis welcomes the stone holder; black-07 records flag 803 clear. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireSet": [
+      803
+    ]
+  },
+  {
+    "id": "black-n-throne-awakening",
+    "title": "N calls the legendary dragon",
+    "kind": "plasma",
+    "base": "black-06",
+    "map": 278,
+    "x": 14,
+    "y": 42,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "182": 2
+    },
+    "sources": [
+      "a/1/2/5 #278+0x10a: EventRec(3, val1, 0x40b6, chk0, area=(14,42,5,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #556+0x334 entry, +0x342: 0028 40b6 0002",
+      "a/0/0/3 #301",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "black-06 -> black-07 forward state"
+    ],
+    "notes": "Arming: work[182]=1 arms the throne-room step-on EventRec; black-06 has work[182]=2, so this scene models the following stone-awakening branch without reversing work. Forward transition: Script 3 stores work[182]=2 as the legendary stone awakens; black-07 records work[182]=5. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "182": 0
+    }
+  },
+  {
+    "id": "white-accumula-plasma-warning",
+    "title": "Team Plasma rallies on Route 2",
+    "kind": "plasma",
+    "base": "white-01",
+    "map": 152,
+    "x": 19,
+    "y": 45,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "148": 2
+    },
+    "sources": [
+      "a/1/2/5 #152+0x3bc: EventRec(2, val1, 0x4094, chk0, area=(23,26,1,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #304+0x349 entry, +0x396: 0028 4094 0002",
+      "a/0/0/3 #160",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-01 -> white-02 forward state"
+    ],
+    "notes": "Arming: work[148]=1 arms the step-on EventRec at tile (23,26) on the Nacrene road; white-01 has work[148]=1. Forward transition: Script 2 stores work[148]=2 during the Route 2 Plasma rally; white-02 records work[148]=5. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "148": 1
+    }
+  },
+  {
+    "id": "white-castelia-canal-standoff",
+    "title": "Plasma blocks the Castelia Canal",
+    "kind": "plasma",
+    "base": "white-02",
+    "map": 30,
+    "x": 1,
+    "y": 6,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "175": 2
+    },
+    "sources": [
+      "a/1/2/5 #30+0x15c: EventRec(7, val1, 0x40ad, chk0, area=(0,0,65532,1,h6))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #60+0x1e entry, +0x50: 0028 40af 0002 0024 031c",
+      "a/0/0/3 #35",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-02 -> white-03 forward state"
+    ],
+    "notes": "Arming: work[173]=1 arms the canal EventRec at height16 6; white-02 has work[173]=0. Forward transition: Script 7 stores work[175]=2 and clears flag 796; white-03 records work[175]=5 and flag 796 clear. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 6,
+    "requireWork": {
+      "175": 0
+    }
+  },
+  {
+    "id": "white-castelia-gym-gate-arm",
+    "title": "Burgh prepares for the Castelia Gym",
+    "kind": "plasma",
+    "base": "white-02",
+    "map": 31,
+    "x": 25,
+    "y": 52,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "175": 4
+    },
+    "sources": [
+      "a/1/2/5 #31+0x278: 40af00040003 = work[175]=4 selects script 3",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #62+0x7a entry, +0xa3: 0028 40af 0005",
+      "a/0/0/3 #36",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "white-02 -> white-03 forward state"
+    ],
+    "notes": "Arming: work[175]=4 selects the gym scene script on map load; white-02 has work[175]=0 and white-03 has 5. Forward transition: Script 3 stores work[175]=5 (0x40AF), completing the Castelia Gym Plasma sequence. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "175": 0
+    }
+  },
+  {
+    "id": "white-pinwheel-burgh-arm",
+    "title": "Burgh sends the player to Pinwheel Forest",
+    "kind": "plasma",
+    "base": "white-02",
+    "map": 154,
+    "x": 592,
+    "y": 583,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "140": 2,
+      "141": 1
+    },
+    "sources": [
+      "a/1/2/5 #154+0x2ec: EventRec(2, val1, 0x408c, chk0, area=(592,583,1,3,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #308+0x32 entry, +0x5e: 0028 408c 0002 0028 408d 0001",
+      "a/0/0/3 #162",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-02 -> white-03 forward state"
+    ],
+    "notes": "Arming: work[140]=1 arms the step-on EventRec at x=592, z=583..585; white-02 has work[140]=1. Forward transition: Script 2 stores work[140]=2 and work[141]=1; white-03 records work[140]=2 and work[141]=3. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "140": 1
+    }
+  },
+  {
+    "id": "white-driftveil-ghetsis-arm",
+    "title": "Ghetsis arrives in Driftveil",
+    "kind": "plasma",
+    "base": "white-04",
+    "map": 96,
+    "x": 206,
+    "y": 404,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "143": 2
+    },
+    "sources": [
+      "a/1/2/5 #96+0x598: EventRec(9, val2, 0x408f, chk0, area=(206,404,1,4,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #192+0x280 entry, +0x444: 0028 408f 0003",
+      "a/0/0/3 #101",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-04 -> white-05 forward state"
+    ],
+    "notes": "Arming: work[143]=2 arms the Driftveil step-on EventRec covering x=206, z=404..407; white-04 has work[143]=0. Forward transition: Script 9 stores work[143]=3 after Ghetsis and Zinzolin confront Clay; white-05 records work[143]=4. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "143": 0
+    }
+  },
+  {
+    "id": "white-cold-storage-entry",
+    "title": "Cheren enters the Cold Storage",
+    "kind": "plasma",
+    "base": "white-04",
+    "map": 192,
+    "x": 6,
+    "y": 8,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "139": 1
+    },
+    "sources": [
+      "a/1/2/5 #192+0x204: 408b00000001 = work[139]=0 selects script 1",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #384+0x60 entry, +0xa6: 0028 408b 0001",
+      "a/0/0/3 #200",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "white-04 -> white-05 forward state"
+    ],
+    "notes": "Arming: work[139]=0 selects the Cold Storage entry script on map load; white-04 has work[139]=0 and white-05 has 8. Forward transition: Script 1 stores work[139]=1 on entering the Cold Storage; white-05 records work[139]=8 after the confrontation. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "139": 0
+    }
+  },
+  {
+    "id": "white-mistralton-frame-arm",
+    "title": "Skyla prepares Mistralton City",
+    "kind": "story",
+    "base": "white-05",
+    "map": 107,
+    "x": 100,
+    "y": 295,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "153": 2
+    },
+    "sources": [
+      "a/1/2/5 #107+0x332: 40990002000d = work[153]=2 selects script 13",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #214+0x3a entry, +0x13d: 0028 4099 0003",
+      "a/0/0/3 #112",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "white-05 -> white-06 forward state"
+    ],
+    "notes": "Arming: work[153]=2 selects the Mistralton frame script on map load; white-05 has work[153]=0 and white-06 has 3. Forward transition: Script 13 stores work[153]=3 (0x4099) and sets flag 804 as Skyla opens the route to Celestial Tower. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "153": 0
+    }
+  },
+  {
+    "id": "white-route16-plasma",
+    "title": "Team Plasma blocks Route 16",
+    "kind": "plasma",
+    "base": "white-05",
+    "map": 337,
+    "x": 118,
+    "y": 252,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "231": 1
+    },
+    "sources": [
+      "a/1/2/5 #337+0x2d6: EventRec(9, val0, 0x40e7, chk0, area=(136,243,1,3,h16))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #674+0x61 entry, +0x94: 0028 40e7 0001",
+      "a/0/0/3 #369",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-05 -> white-06 forward state"
+    ],
+    "notes": "Arming: work[231]=0 arms the step-on EventRec covering x=136..138 at z=243, height16 16; white-05 has work[231]=0 and white-06 has 1. Forward transition: Script 9 stores work[231]=1 (0x40E7) during the Route 16 Plasma encounter. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 16,
+    "requireWork": {
+      "231": 0
+    }
+  },
+  {
+    "id": "white-cheren-plasma-route4",
+    "title": "Cheren challenges Team Plasma",
+    "kind": "plasma",
+    "base": "white-06",
+    "map": 202,
+    "x": 52,
+    "y": 14,
+    "direction": 1,
+    "set": [
+      677,
+      2429
+    ],
+    "clear": [],
+    "work": {
+      "151": 1,
+      "187": 1
+    },
+    "sources": [
+      "a/1/2/5 #202+0x26c: EventRec(1, val0, 0x40bb, chk0, area=(52,13,1,3,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #404+0x3f entry, +0x14a: 0028 40bb 0001 0023 02a5 0028 4097 0001 0023 097d",
+      "a/0/0/3 #210",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-06 -> white-07 forward state"
+    ],
+    "notes": "Arming: work[187]=0 arms the step-on EventRec at (52,13)..(52,15); white-06 has work[187]=0 and white-07 has 1. Forward transition: Script 1 plays Cheren and Plasma debating freedom, stores work[187]=1 and work[151]=1, and sets flags 677 and 2429; white-07 records work[187]=1 and flag 677 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0
+  },
+  {
+    "id": "white-opelucid-dragon-approach",
+    "title": "Iris prepares the Opelucid Gym",
+    "kind": "story",
+    "base": "white-07",
+    "map": 120,
+    "x": 415,
+    "y": 162,
+    "direction": 1,
+    "set": [
+      737
+    ],
+    "clear": [],
+    "work": {
+      "168": 3
+    },
+    "sources": [
+      "a/1/2/5 #120+0x5d8: EventRec(15, val2, 0x40a8, chk0, area=(415,162,7,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #240+0xdf4 entry, +0xe46: 0028 40a8 0003 0023 02e1",
+      "a/0/0/3 #125",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-07 -> white-08 forward state"
+    ],
+    "notes": "Arming: work[168]=2 arms the Opelucid City step-on EventRec at (415,162); white-07 has work[168]=0 and white-08 has 4. Forward transition: Script 15 stores work[168]=3 and sets flag 737 on the way to the Opelucid Gym dragon legend; white-08 records work[168]=4 and flag 737 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "168": 0
+    }
+  },
+  {
+    "id": "white-twist-mountain-gate",
+    "title": "The Shadow Triad opens Twist Mountain",
+    "kind": "plasma",
+    "base": "white-08",
+    "map": 214,
+    "x": 13,
+    "y": 6,
+    "direction": 1,
+    "set": [
+      758
+    ],
+    "clear": [],
+    "work": {
+      "207": 1
+    },
+    "sources": [
+      "a/1/2/5 #214+0x302: EventRec(4, val0, 0x40cf, chk0, area=(13,6,65535,1,h3))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #428+0x68 entry, +0xe5: 0028 40cf 0001 0023 02f6 0024 02f7",
+      "a/0/0/3 #222",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-08 -> white-09 forward state"
+    ],
+    "notes": "Arming: work[207]=0 arms the Twist Mountain step-on EventRec; white-08 has work[207]=0 and white-09 has 1. Forward transition: Script 4 stores work[207]=1, sets flag 758 and clears flag 759; white-09 records work[207]=1 and flag 758 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 3,
+    "requireWork": {
+      "207": 0
+    }
+  },
+  {
+    "id": "white-castle-rest-arm",
+    "title": "The Shadow Triad opens the castle corridor",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 264,
+    "x": 25,
+    "y": 19,
+    "direction": 1,
+    "set": [
+      740
+    ],
+    "clear": [
+      601
+    ],
+    "work": {
+      "165": 1
+    },
+    "sources": [
+      "a/1/2/5 #264+0x236: 40a500000001 = work[165]=0 selects script 1",
+      "aletheia/src/game/ov010/script_sys.c:536",
+      "a/0/5/7 #528+0xff entry, +0x3f9: 0028 40a5 0001 0024 029d 0023 00b9",
+      "a/0/0/3 #287",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/fldmmdl.c:470",
+      "white-09 -> white-10 forward state"
+    ],
+    "notes": "Arming: work[165]=0 selects the castle entrance frame script on map load; white-09 has work[165]=0 and white-10 has 1. Forward transition: Script 1 stores work[165]=1, clears flag 669 and sets flag 185; white-10 records work[165]=1, flag 669 clear and flag 185 set. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireSet": [
+      601
+    ],
+    "requireClear": [
+      740
+    ],
+    "requireWork": {
+      "165": 0
+    }
+  },
+  {
+    "id": "white-n-throne-awakening",
+    "title": "N calls the legendary dragon",
+    "kind": "plasma",
+    "base": "white-09",
+    "map": 278,
+    "x": 14,
+    "y": 42,
+    "direction": 1,
+    "set": [],
+    "clear": [],
+    "work": {
+      "182": 2
+    },
+    "sources": [
+      "a/1/2/5 #278+0x10a: EventRec(3, val1, 0x40b6, chk0, area=(14,42,5,1,h0))",
+      "aletheia/src/game/ov010/eventdata_system.c:660",
+      "a/0/5/7 #556+0x334 entry, +0x342: 0028 40b6 0002",
+      "a/0/0/3 #301",
+      "aletheia/src/game/ov010/script_work_cmd.c:423",
+      "aletheia/src/game/ov010/script_work_cmd.c:432",
+      "aletheia/src/game/ov010/script_work_cmd.c:520",
+      "aletheia/src/game/ov020/event_mapchange.c:758",
+      "aletheia/src/game/ov020/event_mapchange.c:2040",
+      "aletheia/src/game/ov010/eventdata_system.c:1163",
+      "aletheia/src/game/ov021/field_event_check.c:1217",
+      "white-09 -> white-10 forward state"
+    ],
+    "notes": "Arming: work[182]=1 arms the throne-room step-on EventRec; white-09 has work[182]=0 and white-10 has 5. Forward transition: Script 3 stores work[182]=2 as the legendary stone awakens; white-10 records work[182]=5. Party, boxes, clock and trainer identity come from the base checkpoint. An active script, battle or cutscene cannot be represented in a save; Continue recreates the map actors and runs the armed gate.",
+    "height16": 0,
+    "requireWork": {
+      "182": 0
+    }
+  }
+]

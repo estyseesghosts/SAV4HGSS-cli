@@ -46,7 +46,7 @@ Fill methods, cheapest first: **pin** (assert observed values on a base already 
 
 ## Presets: whole played milestones
 
-`registry/presets/` holds 18 full-state presets built by `tools/make_presets.py`. A preset overwrites every persistent flag (true for those set in the source save, false for the rest) and every writable variable, plus badges, the Key Items and TM/HM pockets, and a spawn warp at a Pokémon Center door. It leaves alone the daily flags, map-temp flags, flag `0x966` (owned by `location warp`), `VAR_PLAYER_STARTER` and a few per-session counters. A preset is absolute, so the result does not depend on the input save's progress.
+`registry/presets/` holds 28 full-state presets: 20 played milestones built by `tools/make_presets.py` and 8 SoulSilver checkpoints derived forward from them by `tools/make_scenes.py` (marked `derived: true` in `index.json`, with `derived_from`, `validated_forward_to`, and SS decomp citations on every write). A preset overwrites every persistent flag (true for those set in the source save, false for the rest) and every writable variable, plus badges, the Key Items and TM/HM pockets, and a spawn warp at a Pokémon Center door. It leaves alone the daily flags, map-temp flags, flag `0x966` (owned by `location warp`), `VAR_PLAYER_STARTER` and a few per-session counters. A preset is absolute, so the result does not depend on the input save's progress.
 
 | Preset | Game | Johto mask | Kanto mask | Source map | Flags set |
 |---|---|---|---|---|---|
@@ -69,16 +69,23 @@ Fill methods, cheapest first: **pin** (assert observed values on a base already 
 | `ss-08-badges` | SS | 255 | 0 | Blackthorn | 438 |
 | `ss-kanto-8` | SS | 255 | 255 | Route 38 gatehouse | 777 |
 
+The derived SS presets are `ss-derived-00-elms-chain`, `ss-derived-00-pokedex`,
+`ss-derived-03-plain`, `ss-derived-05-storm`, `ss-derived-06-mineral`,
+`ss-derived-06-hq`, `ss-derived-kanto-4` and `ss-derived-kanto-8`. No raw
+save backs them: their `source_sha256` is the hash of their canonical patch
+JSON, and every flag, variable and badge write is checked forward-only against
+its parent and the next real SS milestone (`docs/hgss-coverage.md`).
+
 `hg-00-cherrygrove` carries a Pokédex of 493 from its donor save, not from play. Each preset applied to a clean base boots through Continue and puts the live Location on the preset's warp tile (17 of 17 at the time of F9; `hg-00` was added later).
 
 ## Scenes: a named story point
 
-`registry/hgss-us.scenes.json` has 80 scenes: 32 gym (before and after for each of 16 gyms), 7 Elite Four and champion, 13 legendary and Red, 28 events (including the rival and executive battles). `story scene apply ID INPUT --out OUT` composes: base preset, then badge set with consequences, then the scene's own flag, variable and item writes, then a warp. It audits the result (badges, saved warp, every expected flag/variable/item, the badge rules) and exits 6 if anything fails.
+`registry/hgss-us.scenes.json` has 186 scenes: 64 gym (before and after for each of 16 gyms on both versions), 21 Elite Four and champion, 22 legendary and Red, and 79 events (including the rival and executive battles). `story scene apply ID INPUT --out OUT` composes: base preset, then badge set with consequences, then the scene's own flag, variable and item writes, then a warp. It audits the result (badges, saved warp, every expected flag/variable/item, the badge rules) and exits 6 if anything fails.
 
 - "Before gym N" is the previous milestone plus a clear of that leader's own hide flag, never a subtracted badge. Backward resets are refused.
 - Kanto gyms 9-16 are composed on `hg-champion` plus Kanto badge bits, because the corpus has no per-badge Kanto saves. The order (Boulder to Earth) is canonical, not enforced by the game.
-- Scenes are version-locked where the game is: Groudon and Latias build on `ss-kanto-8` and need an SS input; Kyogre, Latios and the rest use HG.
-- 78 scenes are HG, 2 are SS. All 80 reach their tile; per-scene results are in `docs/scene-boot-matrix.md`.
+- Scenes are version-locked where the game is: Groudon and Latias are SS-only, Kyogre and Latios are HG-only, and shared scenes have both an HG and an SS entry against a same-version preset.
+- 78 scenes are HG and 108 are SS. The 80-scene boot matrix in `docs/scene-boot-matrix.md` covers the earlier HeartGold registry; the expanded set has strict `story scene apply` coverage and `tools/registry_checks.py` validation, but live boot for the new entries is not yet proven per scene (`docs/hgss-coverage.md`).
 
 ## Fixtures
 
